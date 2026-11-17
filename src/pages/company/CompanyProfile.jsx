@@ -2,9 +2,9 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { updateCompanyProfile } from '../../services/companyService';
 import { uploadLogo } from '../../services/storageService';
-import { API_BASE_URL } from '../../config/api';
 import { FiSave, FiImage, FiBriefcase, FiUser, FiSmartphone, FiCheckCircle, FiLock } from 'react-icons/fi';
 import EmployerLoginModal from '../../components/company/EmployerLoginModal';
+import { API_BASE_URL } from '../../config/api';
 
 export default function CompanyProfile({ embedded = false }) {
     const { currentUser, userData, fetchUserData, refreshUserData } = useAuth();

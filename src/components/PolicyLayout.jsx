@@ -230,3 +230,4 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
         </div>
     );
 }
+

@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { createJob } from '../../services/jobService';
-import { API_BASE_URL } from '../../config/api';
 import { generateDynamicQuestions } from '../../utils/questionGenerator';
 import {
     FiArrowLeft, FiPlus, FiX, FiCheck, FiSave, FiEye,
@@ -10,6 +9,7 @@ import {
     FiCalendar, FiAlertCircle, FiCheckCircle, FiGlobe,
     FiFileText, FiTag, FiAward, FiPhone, FiMail, FiExternalLink, FiEdit3, FiHelpCircle, FiTrash2
 } from 'react-icons/fi';
+import { API_BASE_URL } from '../../config/api';
 
 export default function PostJob() {
     const { currentUser, userData } = useAuth();
@@ -73,7 +73,7 @@ export default function PostJob() {
     const [workingHours, setWorkingHours] = useState('8 hours/day');
 
     // Section 6: About Company (Auto-loaded from Employer Company Profile - Requirement 7)
-    const companyName = userData?.companyName || userData?.companyname || userData?.company_name || userData?.name || 'Your Company Name';
+    const companyName = userData?.companyName || 'Your Company Name';
     const companyLogo = userData?.logoURL || userData?.companyLogo || '';
     const contactPersonName = userData?.contactPersonName || userData?.hrName || 'Recruiter';
     const companyPhone = userData?.mobileNumber || userData?.companyPhone || '';
@@ -545,7 +545,7 @@ export default function PostJob() {
                         </button>
                         {quotaData && !quotaData.canPostMore ? (
                             <button type="button" onClick={() => setIsUpgradeModalOpen(true)} className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '10px 24px', background: '#dc2626', borderColor: '#dc2626' }}>
-                                ⚡ Limit Reached ({quotaData.postedCount ?? 0}/{quotaData.allowedLimit ?? 3}) — Upgrade Plan
+                                ⚡ Limit Reached ({quotaData.postedCount}/{quotaData.allowedLimit}) — Upgrade Plan
                             </button>
                         ) : (
                             <button type="button" onClick={handlePublish} className="btn btn-primary" disabled={loading} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '10px 24px' }}>
@@ -555,90 +555,175 @@ export default function PostJob() {
                     </div>
                 </div>
 
-                {/* Job Quota Status Banner */}
-                {quotaData && (
-                    <div style={{
-                        background: quotaData.canPostMore ? '#f5f3ff' : '#fef2f2',
-                        border: `1.5px solid ${quotaData.canPostMore ? '#ddd6fe' : '#fca5a5'}`,
-                        borderRadius: '18px', padding: '20px 24px', marginBottom: '24px',
-                        boxShadow: '0 4px 12px rgba(0,0,0,0.03)'
-                    }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                                <div style={{ 
-                                    width: '46px', height: '46px', borderRadius: '12px', 
-                                    background: quotaData.canPostMore ? '#ede9fe' : '#fee2e2', 
-                                    color: quotaData.canPostMore ? '#7c3aed' : '#dc2626', 
-                                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.3rem' 
-                                }}>
-                                    <FiBriefcase />
-                                </div>
-                                <div>
-                                    <strong style={{ color: '#0f172a', fontSize: '1rem', display: 'block', marginBottom: '2px' }}>
-                                        {quotaData.isUnlimited 
-                                            ? '🚀 Unlimited Job Postings Active'
-                                            : `Job Posting Quota: ${quotaData.postedCount} of ${quotaData.allowedLimit} Jobs Used`
-                                        }
-                                    </strong>
-                                    <span style={{ fontSize: '0.84rem', color: '#64748b' }}>
-                                        Current Plan: <strong style={{ color: '#7c3aed' }}>{quotaData.activePlanName}</strong>
-                                        {quotaData.isUnlimited 
-                                            ? ' • Unlimited Posts Allowed' 
-                                            : ` • ${quotaData.remainingJobs} Jobs Remaining`}
-                                        {!quotaData.isPremium && ` (Free Limit: ${quotaData.freeLimit} Jobs)`}
+                {/* Job Quota & Subscription Status Banner */}
+                <div style={{
+                    background: (quotaData && !quotaData.canPostMore) 
+                        ? 'linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%)' 
+                        : 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
+                    border: `2px solid ${(quotaData && !quotaData.canPostMore) ? '#ef4444' : '#cbd5e1'}`,
+                    borderRadius: '20px', 
+                    padding: '24px 28px', 
+                    marginBottom: '26px',
+                    boxShadow: '0 8px 24px rgba(0,0,0,0.04)'
+                }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                            <div style={{ 
+                                width: '52px', height: '52px', borderRadius: '14px', 
+                                background: (quotaData && !quotaData.canPostMore) ? '#fecaca' : '#ede9fe', 
+                                color: (quotaData && !quotaData.canPostMore) ? '#dc2626' : '#7c3aed', 
+                                display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem',
+                                flexShrink: 0,
+                                boxShadow: '0 4px 12px rgba(124, 58, 237, 0.15)'
+                            }}>
+                                <FiBriefcase />
+                            </div>
+                            <div>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
+                                    <span style={{
+                                        background: quotaData?.isPremium ? 'linear-gradient(135deg, #10b981, #059669)' : '#64748b',
+                                        color: '#ffffff',
+                                        fontSize: '0.74rem',
+                                        fontWeight: 800,
+                                        padding: '3px 10px',
+                                        borderRadius: '12px',
+                                        textTransform: 'uppercase'
+                                    }}>
+                                        {quotaData?.isPremium ? '👑 Premium Active' : '🆓 Free Starter Tier'}
                                     </span>
+                                    <strong style={{ color: '#0f172a', fontSize: '1.15rem', fontWeight: 800 }}>
+                                        {quotaData?.activePlanName || 'Free Starter'} Plan
+                                    </strong>
+                                </div>
+                                <div style={{ fontSize: '0.9rem', color: '#475569' }}>
+                                    {quotaData?.isUnlimited ? (
+                                        <span style={{ color: '#059669', fontWeight: 700 }}>
+                                            🚀 Unlimited Job Postings Allowed under this plan
+                                        </span>
+                                    ) : (
+                                        <span>
+                                            Posting Limit: <strong>{quotaData?.postedCount ?? 0} of {quotaData?.allowedLimit ?? 3} Jobs Used</strong>
+                                            {' • '}
+                                            <span style={{ color: (quotaData && !quotaData.canPostMore) ? '#dc2626' : '#059669', fontWeight: 700 }}>
+                                                {quotaData?.remainingJobs ?? Math.max(0, 3 - (quotaData?.postedCount || 0))} Jobs Remaining
+                                            </span>
+                                        </span>
+                                    )}
                                 </div>
                             </div>
+                        </div>
 
-                            {!quotaData.canPostMore ? (
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                                    <div style={{ textAlign: 'right' }}>
-                                        <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#b91c1c', display: 'block' }}>
-                                            ⚠️ Job Posting Limit Reached ({quotaData.postedCount}/{quotaData.allowedLimit} jobs posted)
-                                        </span>
-                                        {quotaData.nextPlan && (
-                                            <span style={{ fontSize: '0.78rem', color: '#7f1d1d' }}>
-                                                Next package: <strong>{quotaData.nextPlan.name}</strong> ({quotaData.nextPlan.posting_limit === -1 ? 'Unlimited Jobs' : `${quotaData.nextPlan.posting_limit} Jobs`} - ₹{Number(quotaData.nextPlan.price).toLocaleString()})
-                                            </span>
-                                        )}
-                                    </div>
-                                    <Link
-                                        to="/company/subscriptions"
-                                        style={{
-                                            background: '#dc2626', color: 'white', textDecoration: 'none',
-                                            padding: '9px 20px', borderRadius: '10px', fontWeight: 800, fontSize: '0.86rem',
-                                            boxShadow: '0 4px 12px rgba(220, 38, 38, 0.3)'
-                                        }}
-                                    >
-                                        ⚡ Upgrade Next Package
-                                    </Link>
-                                </div>
+                        {/* Upgrade / Package Actions */}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                            {quotaData && !quotaData.canPostMore ? (
+                                <Link
+                                    to="/company/subscriptions"
+                                    style={{
+                                        background: 'linear-gradient(135deg, #dc2626, #b91c1c)',
+                                        color: 'white',
+                                        textDecoration: 'none',
+                                        padding: '11px 22px',
+                                        borderRadius: '12px',
+                                        fontWeight: 800,
+                                        fontSize: '0.9rem',
+                                        boxShadow: '0 4px 14px rgba(220, 38, 38, 0.35)',
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '6px'
+                                    }}
+                                >
+                                    ⚡ Upgrade to Post More Jobs →
+                                </Link>
                             ) : (
                                 <Link
                                     to="/company/subscriptions"
-                                    style={{ 
-                                        fontSize: '0.85rem', fontWeight: 800, color: '#7c3aed', textDecoration: 'none',
-                                        background: '#ede9fe', padding: '8px 16px', borderRadius: '8px'
+                                    style={{
+                                        background: '#ffffff',
+                                        color: '#7c3aed',
+                                        textDecoration: 'none',
+                                        padding: '10px 20px',
+                                        borderRadius: '10px',
+                                        fontWeight: 800,
+                                        fontSize: '0.86rem',
+                                        border: '1.5px solid #ddd6fe',
+                                        boxShadow: '0 2px 6px rgba(124, 58, 237, 0.08)',
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '6px'
                                     }}
                                 >
-                                    View All Plans (20 Jobs, Unlimited) →
+                                    Compare All Plans &amp; Quotas →
                                 </Link>
                             )}
                         </div>
+                    </div>
 
-                        {!quotaData.isUnlimited && quotaData.allowedLimit > 0 && (
-                            <div style={{ marginTop: '14px', background: '#e2e8f0', borderRadius: '10px', height: '8px', overflow: 'hidden' }}>
+                    {/* Quota Progress Bar */}
+                    {(!quotaData?.isUnlimited) && (
+                        <div style={{ marginTop: '16px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', color: '#64748b', marginBottom: '6px' }}>
+                                <span>Used: {quotaData?.postedCount ?? 0} jobs</span>
+                                <span>Total Allowed: {quotaData?.allowedLimit ?? 3} jobs</span>
+                            </div>
+                            <div style={{ background: '#e2e8f0', borderRadius: '10px', height: '10px', overflow: 'hidden' }}>
                                 <div style={{
                                     height: '100%',
                                     borderRadius: '10px',
-                                    background: quotaData.canPostMore ? 'linear-gradient(90deg, #7c3aed, #a855f7)' : '#dc2626',
-                                    width: `${Math.min(100, (quotaData.postedCount / quotaData.allowedLimit) * 100)}%`,
+                                    background: (quotaData && !quotaData.canPostMore) 
+                                        ? '#dc2626' 
+                                        : 'linear-gradient(90deg, #7c3aed, #a855f7)',
+                                    width: `${Math.min(100, (((quotaData?.postedCount ?? 0) / (quotaData?.allowedLimit || 3)) * 100))}%`,
                                     transition: 'width 0.5s ease'
                                 }} />
                             </div>
-                        )}
-                    </div>
-                )}
+                        </div>
+                    )}
+
+                    {/* Next Recommended Package Pill */}
+                    {quotaData?.nextPlan && (
+                        <div style={{
+                            marginTop: '16px',
+                            paddingTop: '14px',
+                            borderTop: '1px solid rgba(0,0,0,0.06)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            flexWrap: 'wrap',
+                            gap: '12px'
+                        }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                <span style={{
+                                    background: 'linear-gradient(135deg, #f59e0b, #d97706)',
+                                    color: '#ffffff',
+                                    fontSize: '0.72rem',
+                                    fontWeight: 800,
+                                    padding: '3px 8px',
+                                    borderRadius: '6px',
+                                    textTransform: 'uppercase'
+                                }}>
+                                    ★ Next Recommended Package
+                                </span>
+                                <span style={{ fontSize: '0.88rem', color: '#1e293b', fontWeight: 600 }}>
+                                    <strong>{quotaData.nextPlan.name}</strong> ({quotaData.nextPlan.posting_limit === -1 ? 'Unlimited Jobs' : `${quotaData.nextPlan.posting_limit} Jobs`} • ₹{Number(quotaData.nextPlan.price).toLocaleString()})
+                                </span>
+                            </div>
+                            <Link
+                                to="/company/subscriptions"
+                                style={{
+                                    color: '#4338ca',
+                                    fontWeight: 700,
+                                    fontSize: '0.84rem',
+                                    textDecoration: 'none',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '4px'
+                                }}
+                            >
+                                Upgrade to {quotaData.nextPlan.name} →
+                            </Link>
+                        </div>
+                    )}
+                </div>
 
                 <div style={{ background: '#ffffff', borderRadius: '20px', padding: '32px', border: '1px solid #e2e8f0', boxShadow: '0 4px 16px rgba(0,0,0,0.02)', marginBottom: '28px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '12px' }}>
@@ -1546,7 +1631,7 @@ export default function PostJob() {
 
                             {quotaData && !quotaData.canPostMore ? (
                                 <button type="button" onClick={() => setIsUpgradeModalOpen(true)} className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 32px', fontSize: '1rem', fontWeight: 800, background: '#dc2626', borderColor: '#dc2626' }}>
-                                    ⚡ Free Limit Reached ({quotaData.postedCount ?? 0}/{quotaData.allowedLimit ?? 3}) — Upgrade Plan
+                                    ⚡ Free Limit Reached ({quotaData.postedCount}/{quotaData.allowedLimit}) — Upgrade Plan
                                 </button>
                             ) : (
                                 <button type="submit" className="btn btn-primary" disabled={loading} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 32px', fontSize: '1rem', fontWeight: 800 }}>

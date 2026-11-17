@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { API_BASE_URL } from '../../config/api';
 import { FaPlus, FaLaptopCode, FaCheckCircle, FaClock } from 'react-icons/fa';
+import { API_BASE_URL } from '../../config/api';
 
 const AssessmentsDashboard = () => {
   const [assessments, setAssessments] = useState([]);
@@ -21,9 +21,7 @@ const AssessmentsDashboard = () => {
       });
       if (response.ok) {
         const data = await response.json();
-        setAssessments(Array.isArray(data) ? data : []);
-      } else {
-        setAssessments([]);
+        setAssessments(data);
       }
     } catch (error) {
       console.error('Error fetching assessments', error);
@@ -58,7 +56,7 @@ const AssessmentsDashboard = () => {
 
       {loading ? (
         <div className="loading-spinner">Loading...</div>
-      ) : (!Array.isArray(assessments) || assessments.length === 0) ? (
+      ) : assessments.length === 0 ? (
         <div className="empty-state">
           <FaLaptopCode className="empty-icon" />
           <h3>No Assessments Created</h3>
@@ -66,7 +64,7 @@ const AssessmentsDashboard = () => {
         </div>
       ) : (
         <div className="assessment-grid">
-          {(Array.isArray(assessments) ? assessments : []).map((test) => (
+          {assessments.map((test) => (
             <div key={test.id} className="assessment-card">
               <div className="card-header">
                 <h3>{test.title}</h3>

@@ -5,7 +5,6 @@ import { getApplicationsByJob, updateApplicationStatus } from '../../services/ap
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { format } from 'date-fns';
 import { useAuth } from '../../contexts/AuthContext';
-import { API_BASE_URL } from '../../config/api';
 import {
     FiArrowLeft, FiDownload, FiUsers, FiFilter,
     FiCalendar, FiEye, FiSearch, FiCheck, FiVideo,
@@ -13,6 +12,7 @@ import {
     FiLock, FiUnlock, FiPhone, FiMail
 } from 'react-icons/fi';
 import { useToast } from '../../components/Toast';
+import { API_BASE_URL } from '../../config/api';
 
 export default function ViewApplicants() {
     const { currentUser, userData, token } = useAuth();

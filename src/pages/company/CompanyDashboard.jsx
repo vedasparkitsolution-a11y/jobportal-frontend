@@ -6,7 +6,7 @@ import { getApplicationsByCompany } from '../../services/applicationService';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { 
     FiPlus, FiList, FiUsers, FiClock, FiTrendingUp, FiActivity, 
-    FiBriefcase, FiZap, FiCreditCard, FiCheck, FiStar, FiArrowRight, FiShield, FiFileText 
+    FiBriefcase, FiZap, FiCreditCard, FiCheck, FiStar, FiArrowRight, FiShield, FiFileText, FiPhone, FiDownload, FiAward
 } from 'react-icons/fi';
 import { useToast } from '../../components/Toast';
 import { API_BASE_URL } from '../../config/api';
@@ -101,7 +101,22 @@ export default function CompanyDashboard() {
                 }).then(res => res.ok ? res.json() : null).catch(() => null)
             ]);
             
-            if (quotaRes) setQuotaData(quotaRes);
+            if (quotaRes) {
+                setQuotaData(quotaRes);
+                if (quotaRes.isPremium && (!subRes || !subRes.hasActiveSubscription)) {
+                    setSubscription({
+                        hasActiveSubscription: true,
+                        subscription: {
+                            planName: quotaRes.activePlanName || 'Premium Plan',
+                            expiryDate: quotaRes.expiryDate,
+                            remainingDays: quotaRes.expiryDate ? Math.max(0, Math.ceil((new Date(quotaRes.expiryDate) - new Date()) / (1000 * 60 * 60 * 24))) : 30,
+                            contactsRemaining: quotaRes.contactsRemaining,
+                            jobsRemaining: quotaRes.remainingJobs,
+                            ...(quotaRes.subscription || {})
+                        }
+                    });
+                }
+            }
 
             if (subRes && subRes.hasActiveSubscription) {
                 setSubscription(subRes);
@@ -170,6 +185,26 @@ export default function CompanyDashboard() {
 
     if (loading) return <LoadingSpinner />;
 
+    const isPremium = Boolean(subscription?.hasActiveSubscription || quotaData?.isPremium);
+    const activePlanName = subscription?.subscription?.planName || quotaData?.activePlanName || (isPremium ? 'Premium Plan' : 'Free Starter Tier');
+    const postedCount = quotaData ? quotaData.postedCount : (stats.jobs || 0);
+    const allowedLimit = quotaData ? quotaData.allowedLimit : (isPremium ? 20 : 3);
+    const isUnlimited = Boolean(quotaData?.isUnlimited || allowedLimit >= 999999);
+    const remainingJobs = isUnlimited ? 'Unlimited' : (quotaData?.remainingJobs !== undefined ? quotaData.remainingJobs : Math.max(0, allowedLimit - postedCount));
+    const quotaPercent = isUnlimited ? 0 : Math.min(100, Math.round((postedCount / (allowedLimit || 1)) * 100));
+    const contactsRemaining = quotaData?.contactsRemaining !== undefined ? quotaData.contactsRemaining : (isPremium ? 50 : 0);
+    const contactsViewed = quotaData?.contactsViewed || 0;
+    const resumeLimit = quotaData?.resumeDownloadLimit || (isPremium ? 50 : 0);
+    const subExpiryDate = subscription?.subscription?.expiryDate || quotaData?.expiryDate;
+    const subDaysLeft = subscription?.subscription?.remainingDays || (subExpiryDate ? Math.max(0, Math.ceil((new Date(subExpiryDate) - new Date()) / (1000 * 60 * 60 * 24))) : 30);
+    const nextPlan = quotaData?.nextPlan || (employerPlans.find(p => p.price > 0) ? {
+        id: employerPlans.find(p => p.price > 0).id,
+        name: employerPlans.find(p => p.price > 0).name,
+        posting_limit: employerPlans.find(p => p.price > 0).job_limit,
+        price: employerPlans.find(p => p.price > 0).price,
+        duration: '30 Days'
+    } : null);
+
     return (
         <div style={{ background: '#f8fafc', minHeight: '100vh', paddingBottom: '60px' }}>
             <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
@@ -181,19 +216,35 @@ export default function CompanyDashboard() {
                             <h1 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#1e293b', margin: '0 0 4px' }}>
                                 Hello, <span style={{ color: '#7c3aed' }}>{userData?.companyName || 'Company'} 👋</span>
                             </h1>
-                            {subscription?.hasActiveSubscription && (
+                            {isPremium ? (
                                 <span style={{
-                                    background: 'linear-gradient(135deg, #7c3aed, #6d28d9)',
+                                    background: 'linear-gradient(135deg, #10b981, #059669)',
                                     color: 'white',
                                     fontSize: '0.82rem',
                                     fontWeight: 800,
+                                    padding: '5px 16px',
+                                    borderRadius: '20px',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '6px',
+                                    boxShadow: '0 4px 12px rgba(16, 185, 129, 0.25)'
+                                }}>
+                                    👑 {activePlanName} Active
+                                </span>
+                            ) : (
+                                <span style={{
+                                    background: '#f1f5f9',
+                                    color: '#475569',
+                                    border: '1px solid #cbd5e1',
+                                    fontSize: '0.82rem',
+                                    fontWeight: 700,
                                     padding: '4px 14px',
                                     borderRadius: '20px',
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: '6px'
                                 }}>
-                                    ⭐ {subscription.subscription.planName || 'Active Pro'}
+                                    🆓 Free Starter Tier ({postedCount}/{allowedLimit} Jobs)
                                 </span>
                             )}
                         </div>
@@ -281,163 +332,267 @@ export default function CompanyDashboard() {
                     </div>
                 )}
 
-                {/* Active Subscription Banner & Upgrade Recommendations */}
-                {subscription?.hasActiveSubscription ? (
+                {/* ── ACTIVE PLAN & HIRING QUOTA SECTION ── */}
+                <div style={{
+                    background: isPremium 
+                        ? 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)' 
+                        : 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
+                    color: 'white',
+                    borderRadius: '24px',
+                    padding: '28px 32px',
+                    marginBottom: '36px',
+                    border: isPremium ? '1px solid rgba(168, 85, 247, 0.35)' : '1px solid #334155',
+                    boxShadow: isPremium ? '0 12px 30px rgba(124, 58, 237, 0.18)' : '0 10px 25px rgba(15, 23, 42, 0.12)'
+                }}>
+                    {/* Header Row */}
                     <div style={{
-                        background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
-                        color: 'white',
-                        borderRadius: '20px',
-                        padding: '24px 28px',
-                        marginBottom: '36px',
-                        border: '1px solid #334155',
-                        boxShadow: '0 10px 25px rgba(15, 23, 42, 0.12)'
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'flex-start',
+                        flexWrap: 'wrap',
+                        gap: '20px',
+                        paddingBottom: '22px',
+                        borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
                     }}>
-                        <div style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            flexWrap: 'wrap',
-                            gap: '16px'
-                        }}>
-                            <div>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                                    <span style={{ background: '#10b981', color: '#ffffff', fontSize: '0.72rem', fontWeight: 800, padding: '3px 10px', borderRadius: '10px', textTransform: 'uppercase' }}>
-                                        ✓ Currently Active Plan
+                        <div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px', flexWrap: 'wrap' }}>
+                                <span style={{
+                                    background: isPremium ? 'linear-gradient(135deg, #10b981, #059669)' : '#475569',
+                                    color: '#ffffff',
+                                    fontSize: '0.74rem',
+                                    fontWeight: 800,
+                                    padding: '4px 12px',
+                                    borderRadius: '12px',
+                                    letterSpacing: '0.5px',
+                                    textTransform: 'uppercase',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '5px'
+                                }}>
+                                    {isPremium ? '✓ Active Plan' : 'Free Starter Tier'}
+                                </span>
+                                {isPremium && subExpiryDate && (
+                                    <span style={{ color: '#94a3b8', fontSize: '0.84rem' }}>
+                                        Expires on {new Date(subExpiryDate).toLocaleDateString('en-GB')} ({subDaysLeft} days remaining)
                                     </span>
-                                    <span style={{ color: '#94a3b8', fontSize: '0.82rem' }}>
-                                        Expires on {subscription.subscription.expiryDate ? new Date(subscription.subscription.expiryDate).toLocaleDateString('en-GB') : 'Active'} ({subscription.subscription.remainingDays || 30} days left)
-                                    </span>
-                                </div>
-                                <h3 style={{ margin: '0 0 6px', fontSize: '1.45rem', fontWeight: 800, color: '#ffffff' }}>
-                                    {subscription.subscription.planName} Plan Active
-                                </h3>
-                                <p style={{ margin: 0, color: '#cbd5e1', fontSize: '0.9rem' }}>
-                                    🔓 {subscription.subscription.contactsRemaining !== undefined ? subscription.subscription.contactsRemaining : 'Unlimited'} Contact Views Remaining • {subscription.subscription.jobsRemaining !== undefined ? subscription.subscription.jobsRemaining : 'Active'} Job Postings
-                                </p>
+                                )}
                             </div>
-                            <Link to="/company/subscriptions" style={{
-                                padding: '10px 22px', background: '#7c3aed', border: 'none',
-                                borderRadius: '10px', color: 'white', textDecoration: 'none', fontWeight: 700, fontSize: '0.88rem'
-                            }}>
-                                Change / Manage Plan
-                            </Link>
+                            <h2 style={{ margin: '0 0 6px', fontSize: '1.75rem', fontWeight: 800, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                {isPremium ? `👑 ${activePlanName} Active` : `🆓 Free Starter Tier`}
+                            </h2>
+                            <p style={{ margin: 0, color: '#cbd5e1', fontSize: '0.94rem' }}>
+                                {isPremium 
+                                    ? 'Your organization is equipped with verified candidate unlocks, resume downloads, and active job postings.' 
+                                    : 'You are currently on the Free Starter Tier (limited to 3 job postings). Upgrade your plan to post more jobs and unlock direct candidate contacts.'}
+                            </p>
                         </div>
 
-                        {/* Recommended Next Upgrade Card */}
-                        {quotaData?.nextPlan && (
-                            <div style={{
-                                marginTop: '18px',
-                                paddingTop: '16px',
-                                borderTop: '1px solid rgba(255, 255, 255, 0.12)',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'space-between',
-                                flexWrap: 'wrap',
-                                gap: '12px'
-                            }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                                    <span style={{
-                                        background: 'linear-gradient(135deg, #f59e0b, #d97706)',
-                                        color: '#ffffff',
-                                        fontSize: '0.74rem',
-                                        fontWeight: 800,
-                                        padding: '4px 10px',
-                                        borderRadius: '8px',
-                                        textTransform: 'uppercase',
-                                        display: 'inline-flex',
-                                        alignItems: 'center',
-                                        gap: '4px'
-                                    }}>
-                                        ★ Recommended Next Upgrade
-                                    </span>
-                                    <span style={{ color: '#e2e8f0', fontSize: '0.92rem', fontWeight: 600 }}>
-                                        <strong>{quotaData.nextPlan.name}</strong> ({quotaData.nextPlan.posting_limit === -1 ? 'Unlimited Jobs' : `${quotaData.nextPlan.posting_limit} Jobs`} • ₹{Number(quotaData.nextPlan.price).toLocaleString()})
-                                    </span>
-                                </div>
-                                <Link 
-                                    to="/company/subscriptions" 
-                                    style={{
-                                        background: 'linear-gradient(135deg, #3b82f6, #2563eb)',
-                                        color: '#ffffff',
-                                        padding: '7px 18px',
-                                        borderRadius: '8px',
-                                        textDecoration: 'none',
-                                        fontWeight: 700,
-                                        fontSize: '0.84rem',
-                                        display: 'inline-flex',
-                                        alignItems: 'center',
-                                        gap: '6px'
-                                    }}
-                                >
-                                    Upgrade to {quotaData.nextPlan.name} →
-                                </Link>
-                            </div>
-                        )}
-                    </div>
-                ) : (
-                    <div style={{
-                        background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
-                        borderRadius: '20px',
-                        padding: '24px 28px',
-                        marginBottom: '36px',
-                        border: '1px solid #334155',
-                        boxShadow: '0 10px 25px rgba(15, 23, 42, 0.12)'
-                    }}>
-                        <div style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            color: 'white',
-                            flexWrap: 'wrap',
-                            gap: '16px'
-                        }}>
-                            <div>
-                                <span style={{ background: '#7c3aed', color: '#ffffff', fontSize: '0.72rem', fontWeight: 800, padding: '2px 8px', borderRadius: '10px', textTransform: 'uppercase', display: 'inline-block', marginBottom: '6px' }}>
-                                    Recruiter Upgrade
-                                </span>
-                                <h3 style={{ margin: '0 0 4px', fontSize: '1.3rem', fontWeight: 800 }}>Unlock Full Candidate Profiles & Direct Contacts 🚀</h3>
-                                <p style={{ margin: 0, color: '#94a3b8', fontSize: '0.92rem' }}>Subscribe to an employer plan to unlock candidate resumes, phone numbers, and export candidate lists.</p>
-                            </div>
+                        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
                             <Link to="/company/subscriptions" style={{
                                 background: 'linear-gradient(135deg, #7c3aed, #a855f7)',
-                                border: 'none', textDecoration: 'none', padding: '12px 24px',
-                                borderRadius: '12px', fontWeight: 700, color: 'white', fontSize: '0.92rem',
+                                color: 'white',
+                                textDecoration: 'none',
+                                padding: '10px 22px',
+                                borderRadius: '12px',
+                                fontWeight: 700,
+                                fontSize: '0.9rem',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '8px',
                                 boxShadow: '0 4px 14px rgba(124, 58, 237, 0.35)'
                             }}>
-                                View All Plans
+                                <FiCreditCard /> {isPremium ? 'Change / Upgrade Plan' : 'View All Plans'}
                             </Link>
                         </div>
-
-                        {/* Starter recommendation */}
-                        {quotaData?.nextPlan && (
-                            <div style={{
-                                marginTop: '16px',
-                                paddingTop: '14px',
-                                borderTop: '1px solid rgba(255, 255, 255, 0.12)',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'space-between',
-                                flexWrap: 'wrap',
-                                gap: '12px'
-                            }}>
-                                <span style={{ color: '#cbd5e1', fontSize: '0.88rem' }}>
-                                    💡 Recommended Starter Package: <strong style={{ color: '#fbbf24' }}>{quotaData.nextPlan.name}</strong> (₹{Number(quotaData.nextPlan.price).toLocaleString()})
-                                </span>
-                                <Link 
-                                    to="/company/subscriptions" 
-                                    style={{
-                                        color: '#38bdf8',
-                                        textDecoration: 'none',
-                                        fontWeight: 700,
-                                        fontSize: '0.84rem'
-                                    }}
-                                >
-                                    Get Started →
-                                </Link>
-                            </div>
-                        )}
                     </div>
-                )}
+
+                    {/* 4 Quota Metrics Grid */}
+                    <div style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                        gap: '16px',
+                        marginTop: '22px'
+                    }}>
+                        {/* Metric 1: Job Postings Quota */}
+                        <div style={{
+                            background: 'rgba(255, 255, 255, 0.05)',
+                            border: '1px solid rgba(255, 255, 255, 0.1)',
+                            borderRadius: '16px',
+                            padding: '18px 20px'
+                        }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                                <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>
+                                    Job Postings Quota
+                                </span>
+                                <span style={{
+                                    fontSize: '0.74rem',
+                                    fontWeight: 700,
+                                    color: quotaPercent >= 100 ? '#ef4444' : quotaPercent >= 80 ? '#f59e0b' : '#10b981',
+                                    background: quotaPercent >= 100 ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)',
+                                    padding: '2px 8px',
+                                    borderRadius: '8px'
+                                }}>
+                                    {isUnlimited ? 'Unlimited' : `${remainingJobs} Left`}
+                                </span>
+                            </div>
+                            <div style={{ fontSize: '1.55rem', fontWeight: 900, color: '#ffffff', marginBottom: '8px' }}>
+                                {postedCount} <span style={{ fontSize: '0.92rem', fontWeight: 600, color: '#94a3b8' }}>/ {isUnlimited ? '∞' : allowedLimit} Posted</span>
+                            </div>
+                            {!isUnlimited && (
+                                <div style={{ width: '100%', height: '7px', background: 'rgba(255, 255, 255, 0.15)', borderRadius: '10px', overflow: 'hidden' }}>
+                                    <div style={{
+                                        width: `${Math.min(quotaPercent, 100)}%`,
+                                        height: '100%',
+                                        background: quotaPercent >= 100 
+                                            ? 'linear-gradient(90deg, #ef4444, #dc2626)' 
+                                            : quotaPercent >= 80 
+                                            ? 'linear-gradient(90deg, #f59e0b, #d97706)' 
+                                            : 'linear-gradient(90deg, #10b981, #059669)',
+                                        borderRadius: '10px',
+                                        transition: 'width 0.5s ease'
+                                    }} />
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Metric 2: Candidate Contacts */}
+                        <div style={{
+                            background: 'rgba(255, 255, 255, 0.05)',
+                            border: '1px solid rgba(255, 255, 255, 0.1)',
+                            borderRadius: '16px',
+                            padding: '18px 20px'
+                        }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                                <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>
+                                    Candidate Contacts
+                                </span>
+                                <FiPhone style={{ color: '#38bdf8', fontSize: '1.1rem' }} />
+                            </div>
+                            <div style={{ fontSize: '1.55rem', fontWeight: 900, color: '#ffffff', marginBottom: '4px' }}>
+                                {contactsRemaining} <span style={{ fontSize: '0.92rem', fontWeight: 600, color: '#94a3b8' }}>Available</span>
+                            </div>
+                            <p style={{ margin: 0, fontSize: '0.78rem', color: '#94a3b8' }}>
+                                {isPremium ? `${contactsViewed} candidate contacts viewed` : 'Upgrade plan to unlock direct phone & email'}
+                            </p>
+                        </div>
+
+                        {/* Metric 3: Resume Downloads */}
+                        <div style={{
+                            background: 'rgba(255, 255, 255, 0.05)',
+                            border: '1px solid rgba(255, 255, 255, 0.1)',
+                            borderRadius: '16px',
+                            padding: '18px 20px'
+                        }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                                <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>
+                                    Resume Downloads
+                                </span>
+                                <FiDownload style={{ color: '#a855f7', fontSize: '1.1rem' }} />
+                            </div>
+                            <div style={{ fontSize: '1.55rem', fontWeight: 900, color: '#ffffff', marginBottom: '4px' }}>
+                                {resumeLimit ? `${resumeLimit}` : (isPremium ? 'Unlimited' : 'Locked')} <span style={{ fontSize: '0.92rem', fontWeight: 600, color: '#94a3b8' }}>{resumeLimit ? 'Allowed' : ''}</span>
+                            </div>
+                            <p style={{ margin: 0, fontSize: '0.78rem', color: '#94a3b8' }}>
+                                {isPremium ? 'Instant candidate resume PDF downloads' : 'Upgrade to download candidate resumes'}
+                            </p>
+                        </div>
+
+                        {/* Metric 4: Placement Priority */}
+                        <div style={{
+                            background: 'rgba(255, 255, 255, 0.05)',
+                            border: '1px solid rgba(255, 255, 255, 0.1)',
+                            borderRadius: '16px',
+                            padding: '18px 20px'
+                        }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                                <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>
+                                    Job Listing Priority
+                                </span>
+                                <FiAward style={{ color: '#fbbf24', fontSize: '1.1rem' }} />
+                            </div>
+                            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: isPremium ? '#38bdf8' : '#cbd5e1', marginBottom: '4px' }}>
+                                {isPremium ? '⚡ Priority Placement' : 'Standard Search'}
+                            </div>
+                            <p style={{ margin: 0, fontSize: '0.78rem', color: '#94a3b8' }}>
+                                {isPremium ? 'Featured placement in candidate job search' : 'Standard ranking in job searches'}
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* ── NEXT PLAN RECOMMENDATION ("Next What Plan You Podanum") ── */}
+                    {nextPlan && (
+                        <div style={{
+                            marginTop: '22px',
+                            padding: '18px 24px',
+                            background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.18) 0%, rgba(59, 130, 246, 0.15) 100%)',
+                            border: '1px solid rgba(168, 85, 247, 0.35)',
+                            borderRadius: '18px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            flexWrap: 'wrap',
+                            gap: '16px'
+                        }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+                                <div style={{
+                                    width: '46px',
+                                    height: '46px',
+                                    borderRadius: '12px',
+                                    background: 'linear-gradient(135deg, #f59e0b, #d97706)',
+                                    color: 'white',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontSize: '1.4rem',
+                                    flexShrink: 0
+                                }}>
+                                    🚀
+                                </div>
+                                <div>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                                        <span style={{
+                                            background: '#f59e0b',
+                                            color: '#000',
+                                            fontSize: '0.72rem',
+                                            fontWeight: 900,
+                                            padding: '2px 8px',
+                                            borderRadius: '6px',
+                                            textTransform: 'uppercase'
+                                        }}>
+                                            Next Recommended Plan
+                                        </span>
+                                        <h4 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 800, color: '#ffffff' }}>
+                                            {nextPlan.name} — ₹{Number(nextPlan.price).toLocaleString('en-IN')} <span style={{ fontSize: '0.82rem', fontWeight: 500, color: '#cbd5e1' }}>({nextPlan.duration || '90 Days'})</span>
+                                        </h4>
+                                    </div>
+                                    <p style={{ margin: '4px 0 0', color: '#cbd5e1', fontSize: '0.86rem' }}>
+                                        Need to post more jobs or access direct candidate contacts? Upgrade to <strong>{nextPlan.name}</strong> to get <strong>{nextPlan.posting_limit === -1 ? 'Unlimited Job Postings' : `${nextPlan.posting_limit} Job Postings`}</strong>, verified contacts & direct CV downloads.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <Link
+                                to="/company/subscriptions"
+                                style={{
+                                    background: 'linear-gradient(135deg, #10b981, #059669)',
+                                    color: '#ffffff',
+                                    padding: '11px 24px',
+                                    borderRadius: '12px',
+                                    textDecoration: 'none',
+                                    fontWeight: 800,
+                                    fontSize: '0.9rem',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '8px',
+                                    boxShadow: '0 4px 14px rgba(16, 185, 129, 0.35)',
+                                    whiteSpace: 'nowrap'
+                                }}
+                            >
+                                Upgrade to {nextPlan.name} →
+                            </Link>
+                        </div>
+                    )}
+                </div>
 
                 {/* ── STATS GRID ── */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '16px', marginBottom: '40px' }}>
@@ -492,10 +647,13 @@ export default function CompanyDashboard() {
                         gap: '20px'
                     }}>
                         {employerPlans.slice(0, 3).map((plan) => {
-                            const isCurrentActive = Boolean(subscription?.hasActiveSubscription && (
-                                String(subscription.subscription?.planId) === String(plan.id) ||
-                                (subscription.subscription?.planName && plan.name && subscription.subscription.planName.trim().toLowerCase() === plan.name.trim().toLowerCase())
-                            ));
+                            const isCurrentActive = Boolean(
+                                (isPremium && (
+                                    String(subscription?.subscription?.planId) === String(plan.id) ||
+                                    (subscription?.subscription?.planName && plan.name && subscription.subscription.planName.trim().toLowerCase() === plan.name.trim().toLowerCase()) ||
+                                    (quotaData?.activePlanName && plan.name && quotaData.activePlanName.trim().toLowerCase() === plan.name.trim().toLowerCase())
+                                )) || (!isPremium && Number(plan.price) === 0)
+                            );
                             const isFree = Number(plan.price) === 0;
                             const isPopular = plan.is_popular === 1 || plan.is_popular === true || plan.badge_text;
                             let featuresList = [];

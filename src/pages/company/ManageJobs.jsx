@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { API_BASE_URL } from '../../config/api';
 import { getJobsByCompany, deleteJob, updateJobStatus, duplicateJob } from '../../services/jobService';
 import { getApplicationsByCompany } from '../../services/applicationService';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import Modal from '../../components/Modal';
 import { format } from 'date-fns';
+import { API_BASE_URL } from '../../config/api';
 import {
     FiPlus, FiEdit3, FiTrash2, FiEye, FiUsers, FiXCircle,
     FiBriefcase, FiCopy, FiPause, FiPlay, FiAlertCircle, FiClock, FiCheckCircle
@@ -57,7 +57,22 @@ export default function ManageJobs() {
                 getApplicationsByCompany(companyId, companyName)
             ]);
 
-            setJobs(data || []);
+            // Strict double-layer isolation: filter jobs strictly belonging to this company
+            const currentCompNameLower = companyName.toLowerCase().trim();
+            const currentCompId = String(companyId || '').trim();
+
+            const scopedJobs = (data || []).filter(j => {
+                if (!currentCompNameLower && !currentCompId) return true;
+                const jCompName = (j.company_name || j.companyName || '').toLowerCase().trim();
+                const jCompId = String(j.company_id || j.companyId || '').trim();
+                const jEmpId = String(j.employer_id || j.employerId || '').trim();
+                
+                const matchesName = Boolean(currentCompNameLower && jCompName && (jCompName === currentCompNameLower));
+                const matchesId = Boolean(currentCompId && (jCompId === currentCompId || jEmpId === currentCompId));
+                return matchesName || matchesId;
+            });
+
+            setJobs(scopedJobs);
             setApplications(apps || []);
         } catch (err) {
             console.error(err);
@@ -126,7 +141,7 @@ export default function ManageJobs() {
                     </div>
                     {quotaData && !quotaData.canPostMore ? (
                         <Link to="/company/subscriptions" className="btn btn-primary" style={{ padding: '12px 24px', fontWeight: 800, background: '#dc2626', borderColor: '#dc2626' }}>
-                            ⚡ Limit Reached ({quotaData.postedCount ?? 0}/{quotaData.allowedLimit ?? 3}) — Upgrade Plan
+                            ⚡ Limit Reached ({quotaData.postedCount}/{quotaData.allowedLimit}) — Upgrade Plan
                         </Link>
                     ) : (
                         <Link to="/company/post-job" className="btn btn-primary" style={{ padding: '12px 24px', fontWeight: 800 }}>
@@ -207,12 +222,7 @@ export default function ManageJobs() {
                             </thead>
                             <tbody>
                                 {jobs.map(job => {
-                                    const jobApps = applications.filter(a => {
-                                        const aJId = String(a.jobId || a.job_id || a.jobid || '').trim();
-                                        const jId = String(job.id || '').trim();
-                                        const jJobId = String(job.jobId || job.job_id || '').trim();
-                                        return Boolean(aJId && (aJId === jId || aJId === jJobId));
-                                    });
+                                    const jobApps = applications.filter(a => a.jobId === job.id || a.jobId === job.jobId || a.jobId === job.job_id);
                                     const totalApps = jobApps.length;
                                     const badge = getStatusStyle(job.status || job.jobStatus);
 
@@ -247,7 +257,7 @@ export default function ManageJobs() {
                                             </td>
 
                                             <td style={{ padding: '16px 20px' }}>
-                                                <Link to={`/company/view-applicants/${job.job_id || job.jobId || job.id}`} style={{ textDecoration: 'none', background: '#e0f2fe', color: '#0369a1', padding: '6px 12px', borderRadius: '20px', fontWeight: 800, fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                                <Link to={`/company/view-applicants/${job.id || job.jobId}`} style={{ textDecoration: 'none', background: '#e0f2fe', color: '#0369a1', padding: '6px 12px', borderRadius: '20px', fontWeight: 800, fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                                                     <FiUsers /> {totalApps} Applications
                                                 </Link>
                                             </td>
