@@ -10,7 +10,8 @@ export default function ProtectedRoute({ children, allowedRoles }) {
     }
 
     if (!currentUser) {
-        return <Navigate to="/login" replace />;
+        const isAdminRoute = allowedRoles && allowedRoles.includes('admin') && allowedRoles.length === 1;
+        return <Navigate to={isAdminRoute ? '/admin/login' : '/login'} replace />;
     }
 
     if (allowedRoles && allowedRoles.length > 0) {

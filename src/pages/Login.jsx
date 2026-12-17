@@ -47,9 +47,13 @@ export default function Login() {
     const navigate = useNavigate();
 
     useEffect(() => {
+        if (roleParam === 'admin') {
+            navigate('/admin/login', { replace: true });
+            return;
+        }
         if (roleParam === 'company') setActiveRole('company');
         else if (roleParam === 'jobseeker') setActiveRole('jobseeker');
-    }, [roleParam]);
+    }, [roleParam, navigate]);
 
     // Countdown Timer logic
     useEffect(() => {
@@ -699,7 +703,7 @@ export default function Login() {
 
                 {/* Footer link for Admin */}
                 <div style={{ background: '#f8fafc', padding: '14px', borderTop: '1px solid #e2e8f0', textAlign: 'center', fontSize: '0.78rem', color: '#64748b' }}>
-                    System Admin? <Link to="/login?role=admin" style={{ color: '#475569', fontWeight: 700 }}>Admin Login</Link>
+                    System Admin? <Link to="/admin/login" style={{ color: '#475569', fontWeight: 700 }}>Admin Login</Link>
                 </div>
             </div>
         </div>

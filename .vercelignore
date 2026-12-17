@@ -1,0 +1,27 @@
+# Dependencies & build outputs
+node_modules
+dist
+dist-ssr
+.vercel
+
+# Environment files
+.env
+.env.*
+
+# Non-frontend directories & archives
+backend
+mobile_app
+android
+scratch
+My Carreer analyzer
+*.zip
+*.sqlite
+*.sqlite3
+*.db
+
+# Git & editor files
+.git
+.idea
+.vscode
+.DS_Store
+Thumbs.db

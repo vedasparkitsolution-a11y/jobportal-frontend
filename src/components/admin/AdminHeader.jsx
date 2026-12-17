@@ -8,9 +8,9 @@ export default function AdminHeader({ toggleSidebar, isSidebarOpen }) {
     const navigate = useNavigate();
     const [dropdownOpen, setDropdownOpen] = useState(false);
 
-    const handleLogout = () => {
-        logout();
-        navigate('/login');
+    const handleLogout = async () => {
+        await logout();
+        navigate('/admin/login');
     };
 
     return (

@@ -43,7 +43,7 @@ export default function AdminSidebar({ onClose }) {
 
     async function handleLogout() {
         await logout();
-        navigate('/login');
+        navigate('/admin/login');
     }
 
     const currentSearch = new URLSearchParams(location.search);

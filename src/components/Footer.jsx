@@ -44,7 +44,7 @@ export default function Footer() {
                             <li><Link to="/about">About us</Link></li>
                             <li><Link to="/careers">Careers</Link></li>
                             <li><Link to="/login?role=company">Employer home</Link></li>
-                            <li><Link to="/login?role=admin">Admin Portal</Link></li>
+                            <li><Link to="/admin/login">Admin Portal</Link></li>
                         </ul>
                     </div>
 

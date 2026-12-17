@@ -11,11 +11,14 @@ import AdminLayout from './components/admin/AdminLayout';
 // Public Pages
 import Home from './pages/Home';
 import Login from './pages/Login';
+import AdminLogin from './pages/AdminLogin';
 import RegisterJobSeeker from './pages/RegisterJobSeeker';
 import RegisterCompany from './pages/RegisterCompany';
 import BrowseJobs from './pages/BrowseJobs';
 import JobDetails from './pages/JobDetails';
 import Blog from './pages/Blog';
+import About from './pages/About';
+import Careers from './pages/Careers';
 import DashboardSelection from './pages/DashboardSelection';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfUse from './pages/TermsOfUse';
@@ -96,6 +99,8 @@ function App() {
                         {/* Public Routes */}
                         <Route path="/" element={<Home />} />
                         <Route path="/login" element={<Login />} />
+                        <Route path="/admin/login" element={<AdminLogin />} />
+                        <Route path="/admin-login" element={<Navigate to="/admin/login" replace />} />
                         <Route path="/register/jobseeker" element={<RegisterJobSeeker />} />
                         <Route path="/register/company" element={<RegisterCompany />} />
                         <Route path="/company/create-profile" element={<CreateCompanyProfile />} />
@@ -106,6 +111,10 @@ function App() {
                         <Route path="/pricing" element={<Pricing />} />
                         <Route path="/jobs/:id" element={<JobDetails />} />
                         <Route path="/blog" element={<Blog />} />
+                        <Route path="/about" element={<About />} />
+                        <Route path="/about-us" element={<Navigate to="/about" replace />} />
+                        <Route path="/careers" element={<Careers />} />
+                        <Route path="/career" element={<Navigate to="/careers" replace />} />
                         <Route path="/dashboard" element={<DashboardSelection />} />
 
                         {/* Legal & Compliance Routes */}
