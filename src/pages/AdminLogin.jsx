@@ -8,8 +8,7 @@ import {
     FiEyeOff,
     FiLogIn,
     FiAlertCircle,
-    FiArrowLeft,
-    FiKey
+    FiArrowLeft
 } from 'react-icons/fi';
 import { useAuth } from '../contexts/AuthContext';
 import SEOHead from '../components/SEOHead';
@@ -62,12 +61,6 @@ export default function AdminLogin() {
         }
     }
 
-    function fillDemoCredentials(demoEmail, demoPassword) {
-        setEmail(demoEmail);
-        setPassword(demoPassword);
-        setError('');
-    }
-
     const isNonAdminLoggedIn = Boolean(currentUser && userRole && userRole !== 'admin');
 
     return (
@@ -79,7 +72,7 @@ export default function AdminLogin() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: 'linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #fefce8 100%)'
+                background: '#f8fafc'
             }}
         >
             <SEOHead
@@ -91,59 +84,76 @@ export default function AdminLogin() {
             <div
                 className="auth-card"
                 style={{
-                    maxWidth: '480px',
+                    maxWidth: '460px',
                     width: '100%',
                     padding: 0,
                     overflow: 'hidden',
-                    borderRadius: '24px',
+                    borderRadius: '8px',
                     border: '1px solid #e2e8f0',
                     background: '#ffffff',
-                    boxShadow: '0 24px 48px rgba(15, 23, 42, 0.1)'
+                    boxShadow: '0 20px 40px rgba(15, 23, 42, 0.08)'
                 }}
             >
-                {/* Admin Header Banner */}
+                {/* Employer-Themed Square Portal Header */}
                 <div
                     style={{
-                        background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
-                        color: '#ffffff',
-                        padding: '28px 32px',
-                        borderBottom: '3px solid #f59e0b'
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        padding: '20px 28px',
+                        borderBottom: '1px solid #f1f5f9',
+                        background: '#ffffff'
                     }}
                 >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <Link
+                            to="/"
+                            aria-label="Back to Home"
+                            style={{
+                                color: '#64748b',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                fontSize: '1.15rem'
+                            }}
+                        >
+                            <FiArrowLeft />
+                        </Link>
+                        <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
+                            <span style={{ color: '#7c3aed' }}>Admin</span> Portal
+                        </h3>
+                    </div>
                     <div
                         style={{
-                            display: 'inline-flex',
+                            width: '34px',
+                            height: '34px',
+                            borderRadius: '8px',
+                            background: '#f5f3ff',
+                            color: '#7c3aed',
+                            display: 'flex',
                             alignItems: 'center',
-                            gap: '8px',
-                            background: 'rgba(245, 158, 11, 0.16)',
-                            color: '#fbbf24',
-                            border: '1px solid rgba(251, 191, 36, 0.3)',
-                            padding: '5px 12px',
-                            borderRadius: '999px',
-                            fontSize: '0.78rem',
-                            fontWeight: 700,
-                            marginBottom: '12px'
+                            justifyContent: 'center'
                         }}
                     >
-                        <FiShield size={14} /> Restricted Access &bull; Admin Portal
+                        <FiShield size={17} />
                     </div>
-                    <h1 style={{ fontSize: '1.6rem', fontWeight: 800, margin: '0 0 6px', color: '#ffffff' }}>
-                        Administrator Sign In
-                    </h1>
-                    <p style={{ margin: 0, fontSize: '0.9rem', color: '#cbd5e1', lineHeight: 1.5 }}>
-                        Manage companies, job approvals, users, premium plans, and platform reports.
-                    </p>
                 </div>
 
-                <div style={{ padding: '28px 32px' }}>
+                <div style={{ padding: '28px' }}>
+                    <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#1e293b', margin: '0 0 4px' }}>
+                        Admin Login
+                    </h1>
+                    <p style={{ color: '#64748b', fontSize: '0.88rem', marginBottom: '22px' }}>
+                        Sign in to access your Admin Dashboard
+                    </p>
+
                     {isNonAdminLoggedIn && (
                         <div
                             style={{
                                 padding: '12px 14px',
-                                borderRadius: '12px',
-                                background: '#fffbeb',
-                                border: '1px solid #fde68a',
-                                color: '#92400e',
+                                borderRadius: '8px',
+                                background: '#f5f3ff',
+                                border: '1px solid #ddd6fe',
+                                color: '#5b21b6',
                                 fontSize: '0.84rem',
                                 marginBottom: '18px',
                                 display: 'flex',
@@ -161,10 +171,10 @@ export default function AdminLogin() {
                                 style={{
                                     alignSelf: 'flex-start',
                                     background: '#ffffff',
-                                    border: '1px solid #f59e0b',
-                                    color: '#b45309',
+                                    border: '1px solid #c4b5fd',
+                                    color: '#6d28d9',
                                     padding: '5px 12px',
-                                    borderRadius: '8px',
+                                    borderRadius: '6px',
                                     fontSize: '0.8rem',
                                     fontWeight: 700,
                                     cursor: 'pointer'
@@ -179,7 +189,7 @@ export default function AdminLogin() {
                         <div
                             style={{
                                 padding: '12px 14px',
-                                borderRadius: '12px',
+                                borderRadius: '8px',
                                 background: '#fef2f2',
                                 border: '1px solid #fecaca',
                                 color: '#dc2626',
@@ -196,18 +206,18 @@ export default function AdminLogin() {
                     )}
 
                     <form onSubmit={handleSubmit}>
-                        <div style={{ marginBottom: '16px' }}>
+                        <div style={{ marginBottom: '14px' }}>
                             <label
                                 htmlFor="admin-email"
                                 style={{
                                     display: 'block',
-                                    fontSize: '0.85rem',
+                                    fontSize: '0.84rem',
                                     fontWeight: 700,
                                     color: '#334155',
                                     marginBottom: '6px'
                                 }}
                             >
-                                Administrator Email *
+                                Email Address *
                             </label>
                             <div style={{ position: 'relative' }}>
                                 <input
@@ -215,18 +225,20 @@ export default function AdminLogin() {
                                     type="email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    placeholder="admin@jobportal.com"
+                                    placeholder="Enter administrator email"
+                                    autoComplete="username"
                                     required
                                     autoFocus
                                     style={{
                                         width: '100%',
                                         padding: '12px 14px 12px 40px',
-                                        borderRadius: '12px',
+                                        borderRadius: '8px',
                                         border: '1.5px solid #cbd5e1',
                                         fontSize: '0.95rem',
                                         fontWeight: 600,
                                         outline: 'none',
-                                        background: '#f8fafc'
+                                        background: '#ffffff',
+                                        color: '#0f172a'
                                     }}
                                 />
                                 <FiMail
@@ -235,19 +247,19 @@ export default function AdminLogin() {
                                         left: '14px',
                                         top: '50%',
                                         transform: 'translateY(-50%)',
-                                        color: '#64748b',
+                                        color: '#94a3b8',
                                         fontSize: '1.05rem'
                                     }}
                                 />
                             </div>
                         </div>
 
-                        <div style={{ marginBottom: '22px' }}>
+                        <div style={{ marginBottom: '20px' }}>
                             <label
                                 htmlFor="admin-password"
                                 style={{
                                     display: 'block',
-                                    fontSize: '0.85rem',
+                                    fontSize: '0.84rem',
                                     fontWeight: 700,
                                     color: '#334155',
                                     marginBottom: '6px'
@@ -262,16 +274,18 @@ export default function AdminLogin() {
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     placeholder="••••••••"
+                                    autoComplete="current-password"
                                     required
                                     style={{
                                         width: '100%',
                                         padding: '12px 44px 12px 40px',
-                                        borderRadius: '12px',
+                                        borderRadius: '8px',
                                         border: '1.5px solid #cbd5e1',
                                         fontSize: '0.95rem',
                                         fontWeight: 600,
                                         outline: 'none',
-                                        background: '#f8fafc'
+                                        background: '#ffffff',
+                                        color: '#0f172a'
                                     }}
                                 />
                                 <FiLock
@@ -280,7 +294,7 @@ export default function AdminLogin() {
                                         left: '14px',
                                         top: '50%',
                                         transform: 'translateY(-50%)',
-                                        color: '#64748b',
+                                        color: '#94a3b8',
                                         fontSize: '1.05rem'
                                     }}
                                 />
@@ -296,7 +310,7 @@ export default function AdminLogin() {
                                         background: 'none',
                                         border: 'none',
                                         cursor: 'pointer',
-                                        color: '#64748b',
+                                        color: '#94a3b8',
                                         display: 'flex',
                                         alignItems: 'center'
                                     }}
@@ -312,14 +326,14 @@ export default function AdminLogin() {
                             style={{
                                 width: '100%',
                                 padding: '14px',
-                                borderRadius: '12px',
-                                background: 'linear-gradient(135deg, #0f172a, #334155)',
+                                borderRadius: '8px',
+                                background: 'linear-gradient(135deg, #7c3aed, #6d28d9)',
                                 color: '#ffffff',
                                 fontWeight: 700,
                                 fontSize: '1rem',
                                 border: 'none',
                                 cursor: loading ? 'not-allowed' : 'pointer',
-                                boxShadow: '0 10px 20px rgba(15, 23, 42, 0.2)',
+                                boxShadow: '0 8px 16px rgba(124, 58, 237, 0.25)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -327,67 +341,9 @@ export default function AdminLogin() {
                             }}
                         >
                             <FiLogIn size={18} />
-                            {loading ? 'Signing in...' : 'Sign In to Admin Portal'}
+                            {loading ? 'Logging in...' : 'Login to Admin Dashboard'}
                         </button>
                     </form>
-
-                    {/* Demo Admin Helper */}
-                    <div
-                        style={{
-                            marginTop: '22px',
-                            padding: '14px 16px',
-                            borderRadius: '12px',
-                            background: '#f8fafc',
-                            border: '1px dashed #cbd5e1'
-                        }}
-                    >
-                        <div
-                            style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'space-between',
-                                gap: '10px',
-                                marginBottom: '8px'
-                            }}
-                        >
-                            <span
-                                style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '6px',
-                                    fontSize: '0.8rem',
-                                    fontWeight: 700,
-                                    color: '#334155'
-                                }}
-                            >
-                                <FiKey size={13} color="#d97706" /> Demo Admin Credentials
-                            </span>
-                            <button
-                                type="button"
-                                onClick={() => fillDemoCredentials('admin@jobportal.com', 'admin123')}
-                                style={{
-                                    background: '#fef3c7',
-                                    color: '#b45309',
-                                    border: '1px solid #fcd34d',
-                                    borderRadius: '8px',
-                                    padding: '4px 10px',
-                                    fontSize: '0.76rem',
-                                    fontWeight: 700,
-                                    cursor: 'pointer'
-                                }}
-                            >
-                                Auto-Fill
-                            </button>
-                        </div>
-                        <div style={{ fontSize: '0.8rem', color: '#475569', lineHeight: 1.6 }}>
-                            <div>
-                                Email: <code>admin@jobportal.com</code> &bull; Password: <code>admin123</code>
-                            </div>
-                            <div>
-                                Alt: <code>admin@test.com</code> &bull; Password: <code>password</code>
-                            </div>
-                        </div>
-                    </div>
 
                     {/* Navigation Links */}
                     <div
@@ -400,7 +356,7 @@ export default function AdminLogin() {
                             alignItems: 'center',
                             flexWrap: 'wrap',
                             gap: '10px',
-                            fontSize: '0.85rem'
+                            fontSize: '0.86rem'
                         }}
                     >
                         <Link
@@ -415,7 +371,7 @@ export default function AdminLogin() {
                         >
                             <FiArrowLeft size={14} /> Back to Home
                         </Link>
-                        <Link to="/login" style={{ color: '#0ea5e9', fontWeight: 700 }}>
+                        <Link to="/login" style={{ color: '#7c3aed', fontWeight: 800 }}>
                             Candidate / Employer Login &rarr;
                         </Link>
                     </div>
