@@ -81,7 +81,7 @@ export default function CandidateMatches() {
 
     return (
         <div style={{ padding: '24px', maxWidth: '1280px', margin: '0 auto', fontFamily: 'Inter, sans-serif' }}>
-            {/* ── HEADER ── */}
+            {/* â”€â”€ HEADER â”€â”€ */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '16px' }}>
                 <div>
                     <h1 style={{ fontSize: '2rem', fontWeight: 800, color: '#1e293b', margin: '0 0 8px 0' }}>Candidate & Student Matches</h1>
@@ -107,7 +107,7 @@ export default function CandidateMatches() {
                 </button>
             </div>
 
-            {/* ── UNLOCK QUOTA BANNER ── */}
+            {/* â”€â”€ UNLOCK QUOTA BANNER â”€â”€ */}
             {quotaData && (
                 <div style={{
                     background: '#f8fafc',
@@ -122,16 +122,16 @@ export default function CandidateMatches() {
                     gap: '12px'
                 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                        <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#e0f2fe', color: '#0284c7', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>
+                        <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#ede9fe', color: '#5b21b6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>
                             <FiUnlock />
                         </div>
                         <div>
-                            <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0284c7', textTransform: 'uppercase' }}>
+                            <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#5b21b6', textTransform: 'uppercase' }}>
                                 Plan: {quotaData.activePlanName}
                             </span>
                             <strong style={{ display: 'block', color: '#0f172a', fontSize: '0.98rem' }}>
                                 Student Contact & Resume Unlocks: {quotaData.contactViewLimit === -1 
-                                    ? 'Unlimited Unlocks Enabled 🚀' 
+                                    ? 'Unlimited Unlocks Enabled ðŸš€' 
                                     : `${quotaData.contactsViewed || 0} of ${quotaData.contactViewLimit || 50} Used (${quotaData.contactsRemaining !== undefined ? quotaData.contactsRemaining : 'N/A'} Remaining)`}
                             </strong>
                         </div>
@@ -149,7 +149,7 @@ export default function CandidateMatches() {
                             cursor: 'pointer'
                         }}
                     >
-                        {quotaData.contactViewLimit === -1 ? 'Manage Plan' : 'Get More Student Unlocks (100 / Unlimited) →'}
+                        {quotaData.contactViewLimit === -1 ? 'Manage Plan' : 'Get More Student Unlocks (100 / Unlimited) â†’'}
                     </button>
                 </div>
             )}
@@ -178,7 +178,7 @@ export default function CandidateMatches() {
                                         {candidate.name}
                                     </h3>
                                     <p style={{ color: '#64748b', margin: 0, fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                        <FiBriefcase /> {candidate.experience} • <FiMapPin /> {candidate.city}
+                                        <FiBriefcase /> {candidate.experience} â€¢ <FiMapPin /> {candidate.city}
                                     </p>
                                 </div>
                                 <div style={{ 
@@ -263,7 +263,7 @@ export default function CandidateMatches() {
                                                 justifyContent: 'center',
                                                 gap: '8px',
                                                 padding: '9px 16px',
-                                                background: '#0284c7',
+                                                background: '#5b21b6',
                                                 color: 'white',
                                                 borderRadius: '10px',
                                                 textDecoration: 'none',

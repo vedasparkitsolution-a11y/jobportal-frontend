@@ -44,7 +44,7 @@ const Step1Profile = ({ formData, setFormData }) => {
         flex: 1,
         padding: '1rem',
         border: isSelected ? '1px solid var(--primary)' : '1px solid var(--border)',
-        backgroundColor: isSelected ? 'rgba(14, 165, 233, 0.05)' : 'var(--white)',
+        backgroundColor: isSelected ? 'rgba(109, 40, 217, 0.05)' : 'var(--white)',
         borderRadius: 'var(--radius)',
         cursor: 'pointer',
         transition: 'all 0.2s',

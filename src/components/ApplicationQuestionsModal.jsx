@@ -142,7 +142,7 @@ export default function ApplicationQuestionsModal({
                         <span style={{
                             fontSize: '0.78rem',
                             fontWeight: 800,
-                            color: '#0284c7',
+                            color: '#5b21b6',
                             textTransform: 'uppercase',
                             letterSpacing: '0.05em',
                             display: 'inline-block',
@@ -317,7 +317,7 @@ export default function ApplicationQuestionsModal({
                                                     lineHeight: 1.4
                                                 }}>
                                                     <span style={{
-                                                        color: '#0284c7',
+                                                        color: '#5b21b6',
                                                         marginRight: '6px',
                                                         fontWeight: 800
                                                     }}>
@@ -362,8 +362,8 @@ export default function ApplicationQuestionsModal({
                                                                     gap: '10px',
                                                                     padding: '10px 14px',
                                                                     borderRadius: '12px',
-                                                                    border: isSelected ? '1.5px solid #0ea5e9' : '1px solid #cbd5e1',
-                                                                    backgroundColor: isSelected ? '#f0f9ff' : '#ffffff',
+                                                                    border: isSelected ? '1.5px solid #6d28d9' : '1px solid #cbd5e1',
+                                                                    backgroundColor: isSelected ? '#f5f3ff' : '#ffffff',
                                                                     cursor: 'pointer',
                                                                     userSelect: 'none',
                                                                     transition: 'all 0.15s ease'
@@ -373,8 +373,8 @@ export default function ApplicationQuestionsModal({
                                                                     width: '18px',
                                                                     height: '18px',
                                                                     borderRadius: '4px',
-                                                                    border: isSelected ? '2px solid #0ea5e9' : '2px solid #94a3b8',
-                                                                    backgroundColor: isSelected ? '#0ea5e9' : 'transparent',
+                                                                    border: isSelected ? '2px solid #6d28d9' : '2px solid #94a3b8',
+                                                                    backgroundColor: isSelected ? '#6d28d9' : 'transparent',
                                                                     display: 'flex',
                                                                     alignItems: 'center',
                                                                     justifyContent: 'center',
@@ -387,7 +387,7 @@ export default function ApplicationQuestionsModal({
                                                                 <span style={{
                                                                     fontSize: '0.88rem',
                                                                     fontWeight: isSelected ? 700 : 500,
-                                                                    color: isSelected ? '#0369a1' : '#334155'
+                                                                    color: isSelected ? '#5b21b6' : '#334155'
                                                                 }}>
                                                                     {opt}
                                                                 </span>
@@ -431,8 +431,8 @@ export default function ApplicationQuestionsModal({
                                                                     gap: '12px',
                                                                     padding: '12px 16px',
                                                                     borderRadius: '12px',
-                                                                    border: isSelected ? '1.5px solid #0ea5e9' : '1px solid #e2e8f0',
-                                                                    backgroundColor: isSelected ? '#f0f9ff' : '#ffffff',
+                                                                    border: isSelected ? '1.5px solid #6d28d9' : '1px solid #e2e8f0',
+                                                                    backgroundColor: isSelected ? '#f5f3ff' : '#ffffff',
                                                                     cursor: 'pointer',
                                                                     userSelect: 'none',
                                                                     transition: 'all 0.15s ease'
@@ -442,14 +442,14 @@ export default function ApplicationQuestionsModal({
                                                                     width: '18px',
                                                                     height: '18px',
                                                                     borderRadius: '50%',
-                                                                    border: isSelected ? '5px solid #0ea5e9' : '2px solid #94a3b8',
+                                                                    border: isSelected ? '5px solid #6d28d9' : '2px solid #94a3b8',
                                                                     backgroundColor: '#ffffff',
                                                                     flexShrink: 0
                                                                 }} />
                                                                 <span style={{
                                                                     fontSize: '0.9rem',
                                                                     fontWeight: isSelected ? 700 : 500,
-                                                                    color: isSelected ? '#0369a1' : '#334155'
+                                                                    color: isSelected ? '#5b21b6' : '#334155'
                                                                 }}>
                                                                     {opt}
                                                                 </span>
@@ -489,7 +489,7 @@ export default function ApplicationQuestionsModal({
                                 gap: '16px'
                             }}>
                                 <div style={{ fontSize: '0.82rem', color: '#64748b' }}>
-                                    🔒 Your contact details will remain private & secure.
+                                    ðŸ”’ Your contact details will remain private & secure.
                                 </div>
 
                                 <div style={{ display: 'flex', gap: '12px' }}>

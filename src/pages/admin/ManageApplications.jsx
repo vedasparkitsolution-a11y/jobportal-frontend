@@ -116,9 +116,9 @@ export default function ManageApplications() {
         if (s === 'shortlisted') return { label: 'Shortlisted', bg: '#dcfce7', color: '#15803d' };
         if (s === 'under review') return { label: 'Under Review', bg: '#fef3c7', color: '#b45309' };
         if (s === 'interview scheduled') return { label: 'Interview Scheduled', bg: '#f3e8ff', color: '#7e22ce' };
-        if (s === 'selected' || s === 'hired') return { label: 'Selected 🎉', bg: '#10b981', color: '#ffffff' };
+        if (s === 'selected' || s === 'hired') return { label: 'Selected ðŸŽ‰', bg: '#10b981', color: '#ffffff' };
         if (s === 'rejected') return { label: 'Rejected', bg: '#fee2e2', color: '#b91c1c' };
-        return { label: 'New / Applied', bg: '#e0f2fe', color: '#0369a1' };
+        return { label: 'New / Applied', bg: '#ede9fe', color: '#5b21b6' };
     };
 
     if (loading) return <LoadingSpinner />;
@@ -198,8 +198,8 @@ export default function ManageApplications() {
                     textAlign: 'center', border: '1px solid #e2e8f0'
                 }}>
                     <div style={{
-                        width: '64px', height: '64px', borderRadius: '50%', background: '#f0f9ff',
-                        color: '#0ea5e9', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        width: '64px', height: '64px', borderRadius: '50%', background: '#f5f3ff',
+                        color: '#6d28d9', display: 'flex', alignItems: 'center', justifyContent: 'center',
                         fontSize: '2rem', margin: '0 auto 16px'
                     }}>
                         <FiFileText />
@@ -244,7 +244,7 @@ export default function ManageApplications() {
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                                                     <div style={{
                                                         width: '40px', height: '40px', borderRadius: '50%',
-                                                        background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                                                        background: 'linear-gradient(135deg, #6d28d9, #5b21b6)',
                                                         color: '#ffffff', fontWeight: 800, fontSize: '1rem',
                                                         display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
                                                     }}>
@@ -271,7 +271,7 @@ export default function ManageApplications() {
                                             {/* Qualifications & Skills */}
                                             <td style={{ padding: '18px 20px' }}>
                                                 <div style={{ fontSize: '0.85rem', color: '#334155', fontWeight: 600, marginBottom: '4px' }}>
-                                                    🎓 {app.education || 'Graduate'} • 💼 {app.experience || 'Fresher'}
+                                                    ðŸŽ“ {app.education || 'Graduate'} â€¢ ðŸ’¼ {app.experience || 'Fresher'}
                                                 </div>
                                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                                                     {(typeof app.skills === 'string' ? app.skills.split(',') : (app.skills || [])).slice(0, 3).map((s, idx) => (
@@ -284,11 +284,11 @@ export default function ManageApplications() {
 
                                             {/* Joining & Interview Availability */}
                                             <td style={{ padding: '18px 20px' }}>
-                                                <div style={{ fontSize: '0.82rem', color: '#0284c7', fontWeight: 700 }}>
-                                                    ⚡ Join: {app.joiningAvailability}
+                                                <div style={{ fontSize: '0.82rem', color: '#5b21b6', fontWeight: 700 }}>
+                                                    âš¡ Join: {app.joiningAvailability}
                                                 </div>
                                                 <div style={{ fontSize: '0.78rem', color: '#7c3aed', fontWeight: 600 }}>
-                                                    📅 Int: {app.interviewAvailability}
+                                                    ðŸ“… Int: {app.interviewAvailability}
                                                 </div>
                                             </td>
 
@@ -334,7 +334,7 @@ export default function ManageApplications() {
                 </div>
             )}
 
-            {/* ── CANDIDATE SCREENING ANSWERS & DETAILS MODAL ── */}
+            {/* â”€â”€ CANDIDATE SCREENING ANSWERS & DETAILS MODAL â”€â”€ */}
             {selectedCandidate && (
                 <div style={{
                     position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.7)',
@@ -349,9 +349,9 @@ export default function ManageApplications() {
                         {/* Modal Header */}
                         <div style={{ padding: '20px 24px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f8fafc', borderTopLeftRadius: '24px', borderTopRightRadius: '24px' }}>
                             <div>
-                                <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0284c7', textTransform: 'uppercase' }}>Candidate Application</span>
+                                <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#5b21b6', textTransform: 'uppercase' }}>Candidate Application</span>
                                 <h3 style={{ margin: '2px 0 0', fontSize: '1.35rem', fontWeight: 800, color: '#0f172a' }}>
-                                    {selectedCandidate.candidateName} — {selectedCandidate.jobTitle}
+                                    {selectedCandidate.candidateName} â€” {selectedCandidate.jobTitle}
                                 </h3>
                             </div>
                             <button onClick={() => setSelectedCandidate(null)} style={{ border: 'none', background: '#ffffff', borderRadius: '50%', width: '36px', height: '36px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 6px rgba(0,0,0,0.06)' }}>
@@ -380,7 +380,7 @@ export default function ManageApplications() {
                                 </div>
                                 <div>
                                     <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block' }}>Expected Joining</span>
-                                    <strong style={{ fontSize: '0.92rem', color: '#0284c7' }}>{selectedCandidate.joiningAvailability}</strong>
+                                    <strong style={{ fontSize: '0.92rem', color: '#5b21b6' }}>{selectedCandidate.joiningAvailability}</strong>
                                 </div>
                                 <div>
                                     <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block' }}>Interview Availability</span>
@@ -393,17 +393,17 @@ export default function ManageApplications() {
                                 <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '6px' }}>Key Skills</span>
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                                     {(typeof selectedCandidate.skills === 'string' ? selectedCandidate.skills.split(',') : (selectedCandidate.skills || [])).map((s, i) => (
-                                        <span key={i} style={{ background: '#e0f2fe', color: '#0369a1', padding: '4px 10px', borderRadius: '16px', fontSize: '0.8rem', fontWeight: 700 }}>
+                                        <span key={i} style={{ background: '#ede9fe', color: '#5b21b6', padding: '4px 10px', borderRadius: '16px', fontSize: '0.8rem', fontWeight: 700 }}>
                                             {String(s).trim()}
                                         </span>
                                     ))}
                                 </div>
                             </div>
 
-                            {/* ── JOB SCREENING QUESTIONS & ANSWERS SECTION ── */}
+                            {/* â”€â”€ JOB SCREENING QUESTIONS & ANSWERS SECTION â”€â”€ */}
                             <div style={{ background: '#ffffff', borderRadius: '16px', border: '1.5px solid #e2e8f0', padding: '20px' }}>
                                 <h4 style={{ margin: '0 0 16px 0', fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <FiHelpCircle style={{ color: '#0284c7' }} /> Candidate's Screening Answers
+                                    <FiHelpCircle style={{ color: '#5b21b6' }} /> Candidate's Screening Answers
                                 </h4>
 
                                 {selectedCandidate.applicationQuestions && selectedCandidate.applicationQuestions.length > 0 ? (
@@ -413,7 +413,7 @@ export default function ManageApplications() {
                                             return (
                                                 <div key={q.id || qIdx} style={{ background: '#f8fafc', padding: '14px 16px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
                                                     <p style={{ margin: '0 0 8px 0', fontSize: '0.9rem', fontWeight: 700, color: '#1e293b' }}>
-                                                        <span style={{ color: '#0284c7', marginRight: '6px' }}>Q{qIdx + 1}:</span>
+                                                        <span style={{ color: '#5b21b6', marginRight: '6px' }}>Q{qIdx + 1}:</span>
                                                         {q.question}
                                                     </p>
                                                     <div style={{ background: '#ffffff', padding: '10px 14px', borderRadius: '8px', border: '1px solid #cbd5e1' }}>
@@ -421,12 +421,12 @@ export default function ManageApplications() {
                                                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                                                                 {ans.map((item, itemIdx) => (
                                                                     <span key={itemIdx} style={{ background: '#f0fdf4', color: '#15803d', border: '1px solid #bbf7d0', padding: '2px 8px', borderRadius: '6px', fontSize: '0.82rem', fontWeight: 700 }}>
-                                                                        ✓ {item}
+                                                                        âœ“ {item}
                                                                     </span>
                                                                 ))}
                                                             </div>
                                                         ) : (
-                                                            <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0369a1' }}>
+                                                            <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#5b21b6' }}>
                                                                 {ans ? String(ans) : (q.id === 'q_joining' ? selectedCandidate.joiningAvailability : q.id === 'q_interview' ? selectedCandidate.interviewAvailability : 'Not specified')}
                                                             </span>
                                                         )}
@@ -439,7 +439,7 @@ export default function ManageApplications() {
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                                         <div style={{ background: '#f8fafc', padding: '12px 16px', borderRadius: '10px' }}>
                                             <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block' }}>Joining Availability:</span>
-                                            <strong style={{ color: '#0369a1' }}>{selectedCandidate.joiningAvailability}</strong>
+                                            <strong style={{ color: '#5b21b6' }}>{selectedCandidate.joiningAvailability}</strong>
                                         </div>
                                         <div style={{ background: '#f8fafc', padding: '12px 16px', borderRadius: '10px' }}>
                                             <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', display: 'block' }}>Interview Availability:</span>

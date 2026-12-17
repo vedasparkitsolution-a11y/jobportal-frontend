@@ -60,7 +60,7 @@ export default function JobCard({ job }) {
                             width: '48px',
                             height: '48px',
                             borderRadius: '12px',
-                            background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                            background: 'linear-gradient(135deg, #6d28d9, #5b21b6)',
                             color: '#ffffff',
                             fontWeight: 800,
                             fontSize: '1.2rem',
@@ -79,7 +79,7 @@ export default function JobCard({ job }) {
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                     {(job.hiring_priority === 'Urgent' || job.hiringPriority === 'Urgent') && (
                         <span style={{ background: '#fef2f2', color: '#ef4444', border: '1px solid #fecaca', padding: '2px 8px', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 800 }}>
-                            🔥 Urgent
+                            ðŸ”¥ Urgent
                         </span>
                     )}
                     <span className={`job-type-badge ${(job.jobType || job.job_type || 'fulltime')?.toLowerCase().replace(/[\s-]/g, '')}`}>
@@ -89,10 +89,10 @@ export default function JobCard({ job }) {
             </div>
 
             <div className="job-card-meta" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                <span className="meta-pill"><FiMapPin style={{ color: '#0ea5e9' }} /> {job.location || job.job_location || 'Location Not Specified'}</span>
+                <span className="meta-pill"><FiMapPin style={{ color: '#6d28d9' }} /> {job.location || job.job_location || 'Location Not Specified'}</span>
                 {job.distance_km !== undefined && job.distance_km !== null && (
                     <span className="meta-pill" style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', fontWeight: 700 }}>
-                        <FiMapPin style={{ color: '#2563eb' }} /> {job.distance_km === 0 ? '📍 Nearby (< 1 km)' : `📍 ${job.distance_km} km away`}
+                        <FiMapPin style={{ color: '#2563eb' }} /> {job.distance_km === 0 ? 'ðŸ“ Nearby (< 1 km)' : `ðŸ“ ${job.distance_km} km away`}
                     </span>
                 )}
                 <span className="meta-pill"><FiBriefcase style={{ color: '#6366f1' }} /> {job.experience || job.experience_type || 'Any Experience'}</span>
@@ -109,7 +109,7 @@ export default function JobCard({ job }) {
 
             <div className="job-card-footer">
                 <span className={`job-card-deadline ${isExpired ? 'expired-text' : ''}`}>
-                    <FiCalendar style={{ color: isExpired ? '#ef4444' : '#0ea5e9' }} />
+                    <FiCalendar style={{ color: isExpired ? '#ef4444' : '#6d28d9' }} />
                     {!deadline ? 'Open Position' : isExpired ? 'Expired' : `Deadline: ${format(deadline, 'MMM dd, yyyy')}`}
                 </span>
                 <Link to={`/jobs/${jobIdTarget}`} className="btn btn-sm btn-primary view-details-btn">

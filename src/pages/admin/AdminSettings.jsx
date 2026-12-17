@@ -46,7 +46,7 @@ export default function AdminSettings() {
         site_tagline: 'JOB | CONSULTANCY | PLACEMENT',
         site_email: 'support@vedaspark.pro',
         site_phone: '+91 98765 43210',
-        currency_symbol: '₹',
+        currency_symbol: 'â‚¹',
         currency_code: 'INR',
         timezone: 'Asia/Kolkata',
         date_format: 'DD/MM/YYYY',
@@ -91,7 +91,7 @@ export default function AdminSettings() {
         mail_host: 'smtp.gmail.com',
         mail_port: '587',
         mail_username: 'notifications@vedaspark.pro',
-        mail_password: '••••••••••••••••',
+        mail_password: 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢',
         mail_encryption: 'tls',
         mail_from_address: 'no-reply@vedaspark.pro',
         mail_from_name: 'Vedaspark.pro Portal',
@@ -133,7 +133,7 @@ export default function AdminSettings() {
         facebook_pixel_id: 'fb_px_9876543210',
 
         // 8. Manage frontend
-        hero_badge_text: '🔥 #1 Job Portal in 2026',
+        hero_badge_text: 'ðŸ”¥ #1 Job Portal in 2026',
         hero_title: 'Find Your Next Dream Career with AI Matching',
         hero_subtitle: 'Over 10,000+ active job openings from top tier companies and unicorn startups.',
         hero_cta_primary: 'Explore Jobs',
@@ -144,7 +144,7 @@ export default function AdminSettings() {
         stat_hired_rate: '98.4%',
         show_featured_companies: 'true',
         show_testimonials: 'true',
-        footer_copyright: '© 2026 Vedaspark.pro | JOB • CONSULTANCY • PLACEMENT. All rights reserved.',
+        footer_copyright: 'Â© 2026 Vedaspark.pro | JOB â€¢ CONSULTANCY â€¢ PLACEMENT. All rights reserved.',
 
         // 9. Manage pages
         pages_json: JSON.stringify([
@@ -172,12 +172,12 @@ export default function AdminSettings() {
         enable_multilingual: 'true',
         rtl_support: 'false',
         available_languages: JSON.stringify([
-            { code: 'en', name: 'English (US)', flag: '🇺🇸', status: 'active', is_default: true },
-            { code: 'hi', name: 'Hindi (हिंदी)', flag: '🇮🇳', status: 'active', is_default: false },
-            { code: 'es', name: 'Spanish (Español)', flag: '🇪🇸', status: 'active', is_default: false },
-            { code: 'fr', name: 'French (Français)', flag: '🇫🇷', status: 'inactive', is_default: false },
-            { code: 'de', name: 'German (Deutsch)', flag: '🇩🇪', status: 'inactive', is_default: false },
-            { code: 'ar', name: 'Arabic (العربية)', flag: '🇸🇦', status: 'inactive', is_default: false }
+            { code: 'en', name: 'English (US)', flag: 'ðŸ‡ºðŸ‡¸', status: 'active', is_default: true },
+            { code: 'hi', name: 'Hindi (à¤¹à¤¿à¤‚à¤¦à¥€)', flag: 'ðŸ‡®ðŸ‡³', status: 'active', is_default: false },
+            { code: 'es', name: 'Spanish (EspaÃ±ol)', flag: 'ðŸ‡ªðŸ‡¸', status: 'active', is_default: false },
+            { code: 'fr', name: 'French (FranÃ§ais)', flag: 'ðŸ‡«ðŸ‡·', status: 'inactive', is_default: false },
+            { code: 'de', name: 'German (Deutsch)', flag: 'ðŸ‡©ðŸ‡ª', status: 'inactive', is_default: false },
+            { code: 'ar', name: 'Arabic (Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©)', flag: 'ðŸ‡¸ðŸ‡¦', status: 'inactive', is_default: false }
         ]),
         translations_json: JSON.stringify({
             find_job: 'Find Jobs',
@@ -614,7 +614,7 @@ export default function AdminSettings() {
                         }}>
                             Global Settings Engine
                         </span>
-                        <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>• 19 Configurable Modules</span>
+                        <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>â€¢ 19 Configurable Modules</span>
                     </div>
                     <h1 style={{ fontSize: '1.9rem', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
                         System Settings Hub
@@ -868,7 +868,7 @@ export default function AdminSettings() {
                                 {renderInput('site_tagline', 'Site Tagline / Slogan', 'text', 'e.g. JOB | CONSULTANCY | PLACEMENT')}
                                 {renderInput('site_email', 'Official Support Email', 'email', 'support@vedaspark.pro')}
                                 {renderInput('site_phone', 'Support Phone / Helpline', 'text', '+91 98765 43210')}
-                                {renderInput('currency_symbol', 'Currency Symbol', 'text', '₹ or $')}
+                                {renderInput('currency_symbol', 'Currency Symbol', 'text', 'â‚¹ or $')}
                                 {renderInput('currency_code', 'Currency ISO Code', 'text', 'INR or USD')}
                                 
                                 <div style={{ marginBottom: '18px' }}>
@@ -1130,7 +1130,7 @@ export default function AdminSettings() {
                                     {renderInput('mail_host', 'SMTP Host', 'text', 'smtp.gmail.com')}
                                     {renderInput('mail_port', 'SMTP Port', 'text', '587 or 465')}
                                     {renderInput('mail_username', 'SMTP Username / Email', 'text', 'notifications@vedaspark.pro')}
-                                    {renderInput('mail_password', 'SMTP Password / App Key', 'password', '••••••••••••••••')}
+                                    {renderInput('mail_password', 'SMTP Password / App Key', 'password', 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢')}
                                     {renderInput('mail_from_address', 'Sender "From" Email Address', 'email', 'no-reply@vedaspark.pro')}
                                     {renderInput('mail_from_name', 'Sender "From" Display Name', 'text', 'Vedaspark.pro Notifications')}
                                 </div>
@@ -1192,7 +1192,7 @@ export default function AdminSettings() {
                                         </select>
                                     </div>
                                     {renderInput('sms_sender_id', 'SMS Sender Header / ID', 'text', 'JOBCON (6 chars)')}
-                                    {renderInput('sms_api_key', 'SMS Gateway API Key / Auth Token', 'password', 'tw_live_••••••••')}
+                                    {renderInput('sms_api_key', 'SMS Gateway API Key / Auth Token', 'password', 'tw_live_â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢')}
                                 </div>
                             </div>
 
@@ -1232,7 +1232,7 @@ export default function AdminSettings() {
                                 {renderToggle('razorpay_enabled', 'Enable Razorpay Gateway')}
                                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
                                     {renderInput('razorpay_key_id', 'Razorpay Key ID', 'text', 'rzp_live_... or rzp_test_...')}
-                                    {renderInput('razorpay_key_secret', 'Razorpay Key Secret', 'password', '••••••••••••••••')}
+                                    {renderInput('razorpay_key_secret', 'Razorpay Key Secret', 'password', 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢')}
                                     <div style={{ marginBottom: '18px' }}>
                                         <label style={{ display: 'block', fontSize: '0.86rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                                             Gateway Environment
@@ -1301,7 +1301,7 @@ export default function AdminSettings() {
                                 <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', maxWidth: '650px' }}>
                                     <div style={{ fontSize: '0.8rem', color: '#202124', marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                                         <span style={{ color: '#202124', fontWeight: 600 }}>vedaspark.pro</span>
-                                        <span style={{ color: '#5f6368' }}>› jobs › portal</span>
+                                        <span style={{ color: '#5f6368' }}>â€º jobs â€º portal</span>
                                     </div>
                                     <div style={{ fontSize: '1.25rem', color: '#1a0dab', fontWeight: 500, marginBottom: '4px', cursor: 'pointer', lineHeight: 1.3 }}>
                                         {settings.meta_title || 'Vedaspark.pro | JOB | CONSULTANCY | PLACEMENT'}
@@ -1333,7 +1333,7 @@ export default function AdminSettings() {
                         <div>
                             <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', margin: '0 0 16px' }}>Hero Section Customization</h3>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '18px' }}>
-                                {renderInput('hero_badge_text', 'Hero Badge Ribbon Text', 'text', '🔥 #1 Job Portal in 2026')}
+                                {renderInput('hero_badge_text', 'Hero Badge Ribbon Text', 'text', 'ðŸ”¥ #1 Job Portal in 2026')}
                                 {renderInput('hero_title', 'Hero Main Heading Title', 'text', 'Find Your Next Dream Career with AI Matching')}
                                 {renderInput('hero_cta_primary', 'Primary Button Label', 'text', 'Explore Jobs')}
                                 {renderInput('hero_cta_secondary', 'Secondary Button Label', 'text', 'Post a Job (Free)')}
@@ -1351,7 +1351,7 @@ export default function AdminSettings() {
                             <div style={{ marginTop: '16px' }}>
                                 {renderToggle('show_featured_companies', 'Display "Top Hiring Companies" Carousel on Homepage')}
                                 {renderToggle('show_testimonials', 'Display "Jobseeker Reviews & Testimonials" on Homepage')}
-                                {renderInput('footer_copyright', 'Footer Copyright Line', 'text', '© 2026 Vedaspark.pro | JOB • CONSULTANCY • PLACEMENT. All rights reserved.')}
+                                {renderInput('footer_copyright', 'Footer Copyright Line', 'text', 'Â© 2026 Vedaspark.pro | JOB â€¢ CONSULTANCY â€¢ PLACEMENT. All rights reserved.')}
                             </div>
                         </div>
                     )}
@@ -1497,7 +1497,7 @@ export default function AdminSettings() {
                                 {renderToggle('linkedin_login_enabled', 'Enable LinkedIn Recruiter / Candidate Login')}
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                                     {renderInput('linkedin_client_id', 'LinkedIn Client ID', 'text', '78mock...')}
-                                    {renderInput('linkedin_client_secret', 'LinkedIn Client Secret', 'password', '••••••••••••••••')}
+                                    {renderInput('linkedin_client_secret', 'LinkedIn Client Secret', 'password', 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢')}
                                 </div>
                             </div>
 
@@ -1523,7 +1523,7 @@ export default function AdminSettings() {
                         <div>
                             {/* Live Language Status Banner */}
                             <div style={{
-                                background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                                background: 'linear-gradient(135deg, #6d28d9, #5b21b6)',
                                 color: '#ffffff',
                                 borderRadius: '16px',
                                 padding: '20px 24px',
@@ -1533,22 +1533,22 @@ export default function AdminSettings() {
                                 justifyContent: 'space-between',
                                 flexWrap: 'wrap',
                                 gap: '14px',
-                                boxShadow: '0 4px 14px rgba(14, 165, 233, 0.25)'
+                                boxShadow: '0 4px 14px rgba(109, 40, 217, 0.25)'
                             }}>
                                 <div>
                                     <div style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px', background: 'rgba(255,255,255,0.2)', padding: '2px 8px', borderRadius: '10px', display: 'inline-block', marginBottom: '6px' }}>
                                         Active Website Language
                                     </div>
                                     <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800 }}>
-                                        {language === 'ta' ? 'தமிழ் (Tamil)' : (language === 'hi' ? 'हिंदी (Hindi)' : (language === 'te' ? 'తెలుగు (Telugu)' : 'English (Global)'))}
+                                        {language === 'ta' ? 'à®¤à®®à®¿à®´à¯ (Tamil)' : (language === 'hi' ? 'à¤¹à¤¿à¤‚à¤¦à¥€ (Hindi)' : (language === 'te' ? 'à°¤à±†à°²à±à°—à± (Telugu)' : 'English (Global)'))}
                                     </h3>
                                     <p style={{ margin: '4px 0 0', fontSize: '0.86rem', opacity: 0.95 }}>
                                         {language === 'ta' 
-                                            ? 'முழு இணையதளமும் இப்போது தமிழில் காட்சியளிக்கிறது.' 
+                                            ? 'à®®à¯à®´à¯ à®‡à®£à¯ˆà®¯à®¤à®³à®®à¯à®®à¯ à®‡à®ªà¯à®ªà¯‹à®¤à¯ à®¤à®®à®¿à®´à®¿à®²à¯ à®•à®¾à®Ÿà¯à®šà®¿à®¯à®³à®¿à®•à¯à®•à®¿à®±à®¤à¯.' 
                                             : (language === 'hi' 
-                                                ? 'संपूर्ण वेबसाइट अब हिंदी में प्रदर्शित हो रही है।' 
+                                                ? 'à¤¸à¤‚à¤ªà¥‚à¤°à¥à¤£ à¤µà¥‡à¤¬à¤¸à¤¾à¤‡à¤Ÿ à¤…à¤¬ à¤¹à¤¿à¤‚à¤¦à¥€ à¤®à¥‡à¤‚ à¤ªà¥à¤°à¤¦à¤°à¥à¤¶à¤¿à¤¤ à¤¹à¥‹ à¤°à¤¹à¥€ à¤¹à¥ˆà¥¤' 
                                                 : (language === 'te'
-                                                    ? 'మొత్తం వెబ్‌సైట్ ఇప్పుడు తెలుగులో ప్రదర్శించబడుతోంది.'
+                                                    ? 'à°®à±Šà°¤à±à°¤à°‚ à°µà±†à°¬à±â€Œà°¸à±ˆà°Ÿà± à°‡à°ªà±à°ªà±à°¡à± à°¤à±†à°²à±à°—à±à°²à±‹ à°ªà±à°°à°¦à°°à±à°¶à°¿à°‚à°šà°¬à°¡à±à°¤à±‹à°‚à°¦à°¿.'
                                                     : 'The entire website and dashboards are currently rendered in English.'))}
                                     </p>
                                 </div>
@@ -1559,11 +1559,11 @@ export default function AdminSettings() {
                                         onClick={() => {
                                             handleSettingChange('default_language', 'ta');
                                             setLanguage('ta');
-                                            addToast('success', 'இணையதள மொழி தமிழுக்கு மாற்றப்பட்டது! (Switched to Tamil)');
+                                            addToast('success', 'à®‡à®£à¯ˆà®¯à®¤à®³ à®®à¯Šà®´à®¿ à®¤à®®à®¿à®´à¯à®•à¯à®•à¯ à®®à®¾à®±à¯à®±à®ªà¯à®ªà®Ÿà¯à®Ÿà®¤à¯! (Switched to Tamil)');
                                         }}
                                         style={{
                                             background: language === 'ta' ? '#ffffff' : 'rgba(255,255,255,0.2)',
-                                            color: language === 'ta' ? '#0284c7' : '#ffffff',
+                                            color: language === 'ta' ? '#5b21b6' : '#ffffff',
                                             border: 'none',
                                             padding: '8px 14px',
                                             borderRadius: '8px',
@@ -1572,18 +1572,18 @@ export default function AdminSettings() {
                                             cursor: 'pointer'
                                         }}
                                     >
-                                        🇮🇳 தமிழ் (Tamil)
+                                        ðŸ‡®ðŸ‡³ à®¤à®®à®¿à®´à¯ (Tamil)
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => {
                                             handleSettingChange('default_language', 'te');
                                             setLanguage('te');
-                                            addToast('success', 'వెబ్‌సైట్ భాష తెలుగుకు మార్చబడింది! (Switched to Telugu)');
+                                            addToast('success', 'à°µà±†à°¬à±â€Œà°¸à±ˆà°Ÿà± à°­à°¾à°· à°¤à±†à°²à±à°—à±à°•à± à°®à°¾à°°à±à°šà°¬à°¡à°¿à°‚à°¦à°¿! (Switched to Telugu)');
                                         }}
                                         style={{
                                             background: language === 'te' ? '#ffffff' : 'rgba(255,255,255,0.2)',
-                                            color: language === 'te' ? '#0284c7' : '#ffffff',
+                                            color: language === 'te' ? '#5b21b6' : '#ffffff',
                                             border: 'none',
                                             padding: '8px 14px',
                                             borderRadius: '8px',
@@ -1592,18 +1592,18 @@ export default function AdminSettings() {
                                             cursor: 'pointer'
                                         }}
                                     >
-                                        🇮🇳 తెలుగు (Telugu)
+                                        ðŸ‡®ðŸ‡³ à°¤à±†à°²à±à°—à± (Telugu)
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => {
                                             handleSettingChange('default_language', 'hi');
                                             setLanguage('hi');
-                                            addToast('success', 'वेबसाइट भाषा हिंदी में बदल दी गई है! (Switched to Hindi)');
+                                            addToast('success', 'à¤µà¥‡à¤¬à¤¸à¤¾à¤‡à¤Ÿ à¤­à¤¾à¤·à¤¾ à¤¹à¤¿à¤‚à¤¦à¥€ à¤®à¥‡à¤‚ à¤¬à¤¦à¤² à¤¦à¥€ à¤—à¤ˆ à¤¹à¥ˆ! (Switched to Hindi)');
                                         }}
                                         style={{
                                             background: language === 'hi' ? '#ffffff' : 'rgba(255,255,255,0.2)',
-                                            color: language === 'hi' ? '#0284c7' : '#ffffff',
+                                            color: language === 'hi' ? '#5b21b6' : '#ffffff',
                                             border: 'none',
                                             padding: '8px 14px',
                                             borderRadius: '8px',
@@ -1612,7 +1612,7 @@ export default function AdminSettings() {
                                             cursor: 'pointer'
                                         }}
                                     >
-                                        🇮🇳 हिंदी (Hindi)
+                                        ðŸ‡®ðŸ‡³ à¤¹à¤¿à¤‚à¤¦à¥€ (Hindi)
                                     </button>
                                     <button
                                         type="button"
@@ -1623,7 +1623,7 @@ export default function AdminSettings() {
                                         }}
                                         style={{
                                             background: language === 'en' ? '#ffffff' : 'rgba(255,255,255,0.2)',
-                                            color: language === 'en' ? '#0284c7' : '#ffffff',
+                                            color: language === 'en' ? '#5b21b6' : '#ffffff',
                                             border: 'none',
                                             padding: '8px 14px',
                                             borderRadius: '8px',
@@ -1632,7 +1632,7 @@ export default function AdminSettings() {
                                             cursor: 'pointer'
                                         }}
                                     >
-                                        🇬🇧 English
+                                        ðŸ‡¬ðŸ‡§ English
                                     </button>
                                 </div>
                             </div>
@@ -1648,15 +1648,15 @@ export default function AdminSettings() {
                                             const newLang = e.target.value;
                                             handleSettingChange('default_language', newLang);
                                             setLanguage(newLang);
-                                            const langNames = { en: 'English', ta: 'Tamil (தமிழ்)', hi: 'Hindi (हिंदी)', te: 'Telugu (తెలుగు)' };
+                                            const langNames = { en: 'English', ta: 'Tamil (à®¤à®®à®¿à®´à¯)', hi: 'Hindi (à¤¹à¤¿à¤‚à¤¦à¥€)', te: 'Telugu (à°¤à±†à°²à±à°—à±)' };
                                             addToast('success', `Website language switched to ${langNames[newLang] || newLang}`);
                                         }}
-                                        style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1.5px solid #0ea5e9', fontSize: '0.92rem', fontWeight: 700, background: '#f0f9ff' }}
+                                        style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1.5px solid #6d28d9', fontSize: '0.92rem', fontWeight: 700, background: '#f5f3ff' }}
                                     >
-                                        <option value="en">🇬🇧 English (Global Default)</option>
-                                        <option value="ta">🇮🇳 Tamil (தமிழ் - இந்தியா)</option>
-                                        <option value="te">🇮🇳 Telugu (తెలుగు - ఆంధ్ర & తెలంగాణ)</option>
-                                        <option value="hi">🇮🇳 Hindi (हिंदी - भारत)</option>
+                                        <option value="en">ðŸ‡¬ðŸ‡§ English (Global Default)</option>
+                                        <option value="ta">ðŸ‡®ðŸ‡³ Tamil (à®¤à®®à®¿à®´à¯ - à®‡à®¨à¯à®¤à®¿à®¯à®¾)</option>
+                                        <option value="te">ðŸ‡®ðŸ‡³ Telugu (à°¤à±†à°²à±à°—à± - à°†à°‚à°§à±à°° & à°¤à±†à°²à°‚à°—à°¾à°£)</option>
+                                        <option value="hi">ðŸ‡®ðŸ‡³ Hindi (à¤¹à¤¿à¤‚à¤¦à¥€ - à¤­à¤¾à¤°à¤¤)</option>
                                     </select>
                                     <span style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '4px', display: 'block' }}>
                                         Selecting Tamil, Telugu, Hindi, or English will dynamically translate the whole portal and header navigation.
@@ -1674,34 +1674,34 @@ export default function AdminSettings() {
                                 {[
                                     {
                                         code: 'ta',
-                                        name: 'Tamil (தமிழ்)',
-                                        nativeTitle: 'தமிழ் மொழி',
-                                        flag: '🇮🇳',
-                                        desc: 'முழு இணையதளமும் (வேலை தேடல், சுயவிவரம், டாஷ்போர்டு) தமிழில் காட்சியளிக்கும்.',
+                                        name: 'Tamil (à®¤à®®à®¿à®´à¯)',
+                                        nativeTitle: 'à®¤à®®à®¿à®´à¯ à®®à¯Šà®´à®¿',
+                                        flag: 'ðŸ‡®ðŸ‡³',
+                                        desc: 'à®®à¯à®´à¯ à®‡à®£à¯ˆà®¯à®¤à®³à®®à¯à®®à¯ (à®µà¯‡à®²à¯ˆ à®¤à¯‡à®Ÿà®²à¯, à®šà¯à®¯à®µà®¿à®µà®°à®®à¯, à®Ÿà®¾à®·à¯à®ªà¯‹à®°à¯à®Ÿà¯) à®¤à®®à®¿à®´à®¿à®²à¯ à®•à®¾à®Ÿà¯à®šà®¿à®¯à®³à®¿à®•à¯à®•à¯à®®à¯.',
                                         active: true
                                     },
                                     {
                                         code: 'te',
-                                        name: 'Telugu (తెలుగు)',
-                                        nativeTitle: 'తెలుగు భాష',
-                                        flag: '🇮🇳',
-                                        desc: 'మొత్తం వెబ్‌సైట్ (ఉద్యోగ శోధన, ప్రొఫైల్ మరియు డ్యాష్‌బోర్డ్) తెలుగులో ప్రదర్శించబడుతుంది.',
+                                        name: 'Telugu (à°¤à±†à°²à±à°—à±)',
+                                        nativeTitle: 'à°¤à±†à°²à±à°—à± à°­à°¾à°·',
+                                        flag: 'ðŸ‡®ðŸ‡³',
+                                        desc: 'à°®à±Šà°¤à±à°¤à°‚ à°µà±†à°¬à±â€Œà°¸à±ˆà°Ÿà± (à°‰à°¦à±à°¯à±‹à°— à°¶à±‹à°§à°¨, à°ªà±à°°à±Šà°«à±ˆà°²à± à°®à°°à°¿à°¯à± à°¡à±à°¯à°¾à°·à±â€Œà°¬à±‹à°°à±à°¡à±) à°¤à±†à°²à±à°—à±à°²à±‹ à°ªà±à°°à°¦à°°à±à°¶à°¿à°‚à°šà°¬à°¡à±à°¤à±à°‚à°¦à°¿.',
                                         active: true
                                     },
                                     {
                                         code: 'en',
                                         name: 'English',
                                         nativeTitle: 'English (US / Global)',
-                                        flag: '🇬🇧',
+                                        flag: 'ðŸ‡¬ðŸ‡§',
                                         desc: 'Standard international language across all candidate and employer workflows.',
                                         active: true
                                     },
                                     {
                                         code: 'hi',
-                                        name: 'Hindi (हिंदी)',
-                                        nativeTitle: 'हिंदी भाषा',
-                                        flag: '🇮🇳',
-                                        desc: 'संपूर्ण वेबसाइट (जॉब सर्च, प्रोफाइल और डैशबोर्ड) हिंदी में अनुवादित होगी।',
+                                        name: 'Hindi (à¤¹à¤¿à¤‚à¤¦à¥€)',
+                                        nativeTitle: 'à¤¹à¤¿à¤‚à¤¦à¥€ à¤­à¤¾à¤·à¤¾',
+                                        flag: 'ðŸ‡®ðŸ‡³',
+                                        desc: 'à¤¸à¤‚à¤ªà¥‚à¤°à¥à¤£ à¤µà¥‡à¤¬à¤¸à¤¾à¤‡à¤Ÿ (à¤œà¥‰à¤¬ à¤¸à¤°à¥à¤š, à¤ªà¥à¤°à¥‹à¤«à¤¾à¤‡à¤² à¤”à¤° à¤¡à¥ˆà¤¶à¤¬à¥‹à¤°à¥à¤¡) à¤¹à¤¿à¤‚à¤¦à¥€ à¤®à¥‡à¤‚ à¤…à¤¨à¥à¤µà¤¾à¤¦à¤¿à¤¤ à¤¹à¥‹à¤—à¥€à¥¤',
                                         active: true
                                     }
                                 ].map(l => {
@@ -1712,12 +1712,12 @@ export default function AdminSettings() {
                                             style={{
                                                 padding: '20px',
                                                 borderRadius: '16px',
-                                                border: isCurrent ? '2px solid #0ea5e9' : '1px solid #e2e8f0',
-                                                background: isCurrent ? '#f0f9ff' : '#ffffff',
+                                                border: isCurrent ? '2px solid #6d28d9' : '1px solid #e2e8f0',
+                                                background: isCurrent ? '#f5f3ff' : '#ffffff',
                                                 display: 'flex',
                                                 flexDirection: 'column',
                                                 gap: '12px',
-                                                boxShadow: isCurrent ? '0 4px 14px rgba(14, 165, 233, 0.12)' : '0 2px 6px rgba(0,0,0,0.02)'
+                                                boxShadow: isCurrent ? '0 4px 14px rgba(109, 40, 217, 0.12)' : '0 2px 6px rgba(0,0,0,0.02)'
                                             }}
                                         >
                                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -1725,7 +1725,7 @@ export default function AdminSettings() {
                                                     <span style={{ fontSize: '1.8rem' }}>{l.flag}</span>
                                                     <div>
                                                         <div style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>{l.name}</div>
-                                                        <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{l.nativeTitle} · Code: <strong>{l.code}</strong></div>
+                                                        <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{l.nativeTitle} Â· Code: <strong>{l.code}</strong></div>
                                                     </div>
                                                 </div>
                                                 <span style={{
@@ -1756,8 +1756,8 @@ export default function AdminSettings() {
                                                     marginTop: 'auto',
                                                     padding: '8px 14px',
                                                     borderRadius: '10px',
-                                                    border: isCurrent ? '1.5px solid #0ea5e9' : '1px solid #cbd5e1',
-                                                    background: isCurrent ? '#0ea5e9' : '#ffffff',
+                                                    border: isCurrent ? '1.5px solid #6d28d9' : '1px solid #cbd5e1',
+                                                    background: isCurrent ? '#6d28d9' : '#ffffff',
                                                     color: isCurrent ? '#ffffff' : '#334155',
                                                     fontWeight: 700,
                                                     fontSize: '0.84rem',
@@ -1815,7 +1815,7 @@ export default function AdminSettings() {
                                 {renderToggle('zoom_meeting_enabled', 'Auto-Generate Zoom Meeting Links for Scheduled Interviews')}
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                                     {renderInput('zoom_api_key', 'Zoom JWT / SDK API Key', 'text', 'zoom_key_...')}
-                                    {renderInput('zoom_api_secret', 'Zoom API Secret', 'password', '••••••••••••••••')}
+                                    {renderInput('zoom_api_secret', 'Zoom API Secret', 'password', 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢')}
                                 </div>
                             </div>
                         </div>
@@ -2056,7 +2056,7 @@ export default function AdminSettings() {
                                     value={settings.custom_header_css || ''}
                                     onChange={e => handleSettingChange('custom_header_css', e.target.value)}
                                     placeholder="/* .my-custom-class { color: #2563eb; } */"
-                                    style={{ width: '100%', padding: '14px', borderRadius: '12px', border: '1px solid #cbd5e1', fontFamily: 'monospace', fontSize: '0.86rem', background: '#0f172a', color: '#38bdf8', lineHeight: 1.4, boxSizing: 'border-box' }}
+                                    style={{ width: '100%', padding: '14px', borderRadius: '12px', border: '1px solid #cbd5e1', fontFamily: 'monospace', fontSize: '0.86rem', background: '#0f172a', color: '#8b5cf6', lineHeight: 1.4, boxSizing: 'border-box' }}
                                 />
                             </div>
 
@@ -2296,7 +2296,7 @@ export default function AdminSettings() {
 
                                 {renderToggle('geotag_candidate_access', 'Grant Candidate Access to Location-Based Jobs ("Jobs Near Me")', 'Permits jobseekers to browse and filter jobs by distance radius from their current location', 'Core Access')}
                                 {renderToggle('geotag_auto_detect_location', 'Allow 1-Click GPS Browser Location Auto-Detection', 'Prompts candidate browser for instant geolocation coordinates on search')}
-                                {renderToggle('geotag_show_distance_badge', 'Display Distance Badges (e.g. "📍 4.2 km away") on Job Cards', 'Shows exact calculated distance from candidate location to job site')}
+                                {renderToggle('geotag_show_distance_badge', 'Display Distance Badges (e.g. "ðŸ“ 4.2 km away") on Job Cards', 'Shows exact calculated distance from candidate location to job site')}
                             </div>
 
                             {/* Section 2: Employer Access Permissions */}
@@ -2364,7 +2364,7 @@ export default function AdminSettings() {
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
                                     <div>
                                         <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>
-                                            📍 Live Admin Geo-Location & Distance Match Simulator
+                                            ðŸ“ Live Admin Geo-Location & Distance Match Simulator
                                         </h4>
                                         <p style={{ margin: '2px 0 0', fontSize: '0.8rem', color: '#64748b' }}>
                                             Test real-time Haversine distance calculations and check matching jobs within radius.
@@ -2429,10 +2429,10 @@ export default function AdminSettings() {
                                                 <div key={j.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: '#f8fafc', borderRadius: '8px', fontSize: '0.84rem' }}>
                                                     <div>
                                                         <strong style={{ color: '#0f172a' }}>{j.title || j.job_title}</strong>
-                                                        <div style={{ fontSize: '0.76rem', color: '#64748b' }}>{j.company_name || 'Tech Company'} • {j.job_location || j.location}</div>
+                                                        <div style={{ fontSize: '0.76rem', color: '#64748b' }}>{j.company_name || 'Tech Company'} â€¢ {j.job_location || j.location}</div>
                                                     </div>
                                                     <span style={{ padding: '3px 9px', borderRadius: '12px', background: '#eff6ff', color: '#2563eb', fontWeight: 800, fontSize: '0.78rem' }}>
-                                                        📍 {j.distance_km} km away
+                                                        ðŸ“ {j.distance_km} km away
                                                     </span>
                                                 </div>
                                             ))}

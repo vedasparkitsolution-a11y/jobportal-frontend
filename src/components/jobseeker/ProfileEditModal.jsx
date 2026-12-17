@@ -334,8 +334,8 @@ export default function ProfileEditModal({ isOpen, onClose, sectionKey, sectionT
                             type="submit"
                             style={{
                                 padding: '10px 22px', borderRadius: '10px', border: 'none',
-                                background: '#0ea5e9', color: '#ffffff', fontWeight: 700,
-                                boxShadow: '0 4px 12px rgba(14, 165, 233, 0.25)', cursor: 'pointer',
+                                background: '#6d28d9', color: '#ffffff', fontWeight: 700,
+                                boxShadow: '0 4px 12px rgba(109, 40, 217, 0.25)', cursor: 'pointer',
                                 display: 'flex', alignItems: 'center', gap: '6px'
                             }}
                         >

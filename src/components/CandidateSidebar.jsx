@@ -45,7 +45,7 @@ export default function CandidateSidebar({ children }) {
                 />
             )}
 
-            {/* ── WHITE & SKYBLUE SIDEBAR ── */}
+            {/* â”€â”€ WHITE & SKYBLUE SIDEBAR â”€â”€ */}
             <div className={`candidate-sidebar-wrapper ${sidebarOpen ? 'open' : 'closed'}`}>
                 <aside className="candidate-sidebar" style={{ padding: 0, display: 'flex', flexDirection: 'column', height: '100vh', boxSizing: 'border-box' }}>
                     {/* Header Brand (72px aligned with Topbar) */}
@@ -190,9 +190,9 @@ export default function CandidateSidebar({ children }) {
                                 fontSize: '1.15rem'
                             }}
                             onMouseEnter={e => {
-                                e.currentTarget.style.background = '#e0f2fe';
-                                e.currentTarget.style.borderColor = '#bae6fd';
-                                e.currentTarget.style.color = '#0284c7';
+                                e.currentTarget.style.background = '#ede9fe';
+                                e.currentTarget.style.borderColor = '#ddd6fe';
+                                e.currentTarget.style.color = '#5b21b6';
                             }}
                             onMouseLeave={e => {
                                 e.currentTarget.style.background = '#f8fafc';
@@ -228,7 +228,7 @@ export default function CandidateSidebar({ children }) {
                             to="/jobs" 
                             style={{
                                 textDecoration: 'none',
-                                color: '#0ea5e9',
+                                color: '#6d28d9',
                                 fontSize: '0.88rem',
                                 fontWeight: 700,
                                 display: 'flex',
@@ -252,7 +252,7 @@ export default function CandidateSidebar({ children }) {
                             >
                                 <div style={{
                                     width: '34px', height: '34px', borderRadius: '10px',
-                                    background: 'linear-gradient(135deg, #0ea5e9, #0284c7)', color: 'white',
+                                    background: 'linear-gradient(135deg, #6d28d9, #5b21b6)', color: 'white',
                                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                                     fontWeight: 700, fontSize: '0.95rem'
                                 }}>
@@ -262,7 +262,7 @@ export default function CandidateSidebar({ children }) {
                                     <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#1e293b', lineHeight: 1.2 }}>
                                         {userData?.name || 'Candidate'}
                                     </div>
-                                    <div style={{ fontSize: '0.7rem', color: '#0ea5e9', fontWeight: 700 }}>
+                                    <div style={{ fontSize: '0.7rem', color: '#6d28d9', fontWeight: 700 }}>
                                         Job Seeker
                                     </div>
                                 </div>
@@ -277,10 +277,10 @@ export default function CandidateSidebar({ children }) {
                                         boxShadow: '0 10px 25px rgba(0,0,0,0.1)', border: '1px solid #e2e8f0',
                                         padding: '8px'
                                     }}>
-                                        <Link to="/jobseeker/profile" style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, borderRadius: '8px', transition: 'background 0.2s' }} onMouseEnter={e => e.currentTarget.style.background = '#f0f9ff'} onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                                        <Link to="/jobseeker/profile" style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, borderRadius: '8px', transition: 'background 0.2s' }} onMouseEnter={e => e.currentTarget.style.background = '#f5f3ff'} onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
                                             <FiUser /> Profile
                                         </Link>
-                                        <Link to="/jobseeker/settings" style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, borderRadius: '8px', transition: 'background 0.2s' }} onMouseEnter={e => e.currentTarget.style.background = '#f0f9ff'} onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                                        <Link to="/jobseeker/settings" style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, borderRadius: '8px', transition: 'background 0.2s' }} onMouseEnter={e => e.currentTarget.style.background = '#f5f3ff'} onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
                                             <FiSettings /> Settings
                                         </Link>
                                         <div style={{ height: '1px', background: '#f1f5f9', margin: '4px 0' }} />

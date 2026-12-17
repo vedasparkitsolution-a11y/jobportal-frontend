@@ -129,8 +129,8 @@ export default function Pricing() {
                         });
                         const verifyData = await verifyRes.json();
                         if (verifyRes.ok) {
-                            if (addToast) addToast(verifyData.message || `🎉 Payment successful! "${planDisplayName}" activated!`, 'success');
-                            else alert(verifyData.message || `🎉 Payment successful! "${planDisplayName}" activated!`);
+                            if (addToast) addToast(verifyData.message || `ðŸŽ‰ Payment successful! "${planDisplayName}" activated!`, 'success');
+                            else alert(verifyData.message || `ðŸŽ‰ Payment successful! "${planDisplayName}" activated!`);
                             await fetchPlansAndStatus();
                             if (activeRoleTab === 'employer') navigate('/company');
                             else navigate('/jobseeker');
@@ -160,7 +160,7 @@ export default function Pricing() {
             />
             <div className="container" style={{ maxWidth: '1240px', margin: '0 auto', textAlign: 'center' }}>
                 
-                {/* ── HEADER ── */}
+                {/* â”€â”€ HEADER â”€â”€ */}
                 <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
                     <span style={{
                         fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase',
@@ -177,7 +177,7 @@ export default function Pricing() {
                     </p>
                 </motion.div>
 
-                {/* ── ROLE SWITCHER TABS ── */}
+                {/* â”€â”€ ROLE SWITCHER TABS â”€â”€ */}
                 <div style={{ display: 'inline-flex', gap: '8px', background: '#e2e8f0', padding: '6px', borderRadius: '16px', marginBottom: '48px' }}>
                     <button
                         onClick={() => setActiveRoleTab('employer')}
@@ -205,7 +205,7 @@ export default function Pricing() {
                     </button>
                 </div>
 
-                {/* ── CARDS GRID ── */}
+                {/* â”€â”€ CARDS GRID â”€â”€ */}
                 {loading ? (
                     <div style={{ padding: '60px 0' }}><LoadingSpinner /></div>
                 ) : (
@@ -255,7 +255,7 @@ export default function Pricing() {
                                             color: '#ffffff', fontSize: '0.74rem', fontWeight: 900, padding: '4px 16px',
                                             borderRadius: '20px', boxShadow: '0 4px 10px rgba(0,0,0,0.15)', textTransform: 'uppercase'
                                         }}>
-                                            {isActivePlan ? '✓ CURRENT ACTIVE PLAN' : (plan.badge_text || (isPopular ? 'MOST POPULAR' : 'RECOMMENDED'))}
+                                            {isActivePlan ? 'âœ“ CURRENT ACTIVE PLAN' : (plan.badge_text || (isPopular ? 'MOST POPULAR' : 'RECOMMENDED'))}
                                         </div>
                                     )}
 
@@ -264,11 +264,11 @@ export default function Pricing() {
 
                                     <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '16px' }}>
                                         <span style={{ fontSize: '2.4rem', fontWeight: 900, color: '#0f172a' }}>
-                                            {isFree ? '₹0' : `₹${Number(plan.offer_price).toLocaleString()}`}
+                                            {isFree ? 'â‚¹0' : `â‚¹${Number(plan.offer_price).toLocaleString()}`}
                                         </span>
                                         {plan.original_price > plan.offer_price && (
                                             <span style={{ fontSize: '1.1rem', color: '#94a3b8', textDecoration: 'line-through', fontWeight: 600 }}>
-                                                ₹{Number(plan.original_price).toLocaleString()}
+                                                â‚¹{Number(plan.original_price).toLocaleString()}
                                             </span>
                                         )}
                                         {plan.discount_percentage > 0 && (
@@ -280,14 +280,14 @@ export default function Pricing() {
 
                                     <div style={{ display: 'flex', gap: '8px', marginBottom: '20px', flexWrap: 'wrap' }}>
                                         <span style={{ fontSize: '0.78rem', fontWeight: 800, background: '#eff6ff', color: '#1d4ed8', padding: '4px 10px', borderRadius: '8px' }}>
-                                            🎯 {plan.posting_limit === -1 ? 'Unlimited' : plan.posting_limit} {activeRoleTab === 'employer' ? 'Job Postings' : 'Applications'}
+                                            ðŸŽ¯ {plan.posting_limit === -1 ? 'Unlimited' : plan.posting_limit} {activeRoleTab === 'employer' ? 'Job Postings' : 'Applications'}
                                         </span>
                                         <span style={{ fontSize: '0.78rem', fontWeight: 700, background: '#f8fafc', color: '#475569', padding: '4px 10px', borderRadius: '8px' }}>
-                                            ⏰ {plan.duration}
+                                            â° {plan.duration}
                                         </span>
                                         {activeRoleTab === 'employer' && (plan.candidate_views_limit !== undefined || plan.contact_views !== undefined) && (
                                             <span style={{ fontSize: '0.78rem', fontWeight: 800, background: '#f0fdf4', color: '#15803d', padding: '4px 10px', borderRadius: '8px' }}>
-                                                🎓 {(plan.candidate_views_limit === -1 || plan.candidate_views_limit >= 999999) ? 'Unlimited' : (plan.candidate_views_limit || plan.contact_views || 50)} Student Resumes & Contacts
+                                                ðŸŽ“ {(plan.candidate_views_limit === -1 || plan.candidate_views_limit >= 999999) ? 'Unlimited' : (plan.candidate_views_limit || plan.contact_views || 50)} Student Resumes & Contacts
                                             </span>
                                         )}
                                     </div>
@@ -323,14 +323,14 @@ export default function Pricing() {
                                             {features.map((feat, idx) => (
                                                 <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.88rem' }}>
                                                     {feat.included ? (
-                                                        <span style={{ color: '#10b981', fontWeight: 900 }}>✓</span>
+                                                        <span style={{ color: '#10b981', fontWeight: 900 }}>âœ“</span>
                                                     ) : (
-                                                        <span style={{ color: '#94a3b8', fontWeight: 900 }}>✕</span>
+                                                        <span style={{ color: '#94a3b8', fontWeight: 900 }}>âœ•</span>
                                                     )}
                                                     <span style={{ color: feat.included ? '#1e293b' : '#94a3b8', fontWeight: feat.included ? 600 : 400 }}>
                                                         {feat.feature_name}
                                                         {feat.feature_value && (
-                                                            <span style={{ marginLeft: '6px', fontSize: '0.72rem', fontWeight: 700, color: '#0284c7', background: '#e0f2fe', padding: '1px 5px', borderRadius: '4px' }}>
+                                                            <span style={{ marginLeft: '6px', fontSize: '0.72rem', fontWeight: 700, color: '#5b21b6', background: '#ede9fe', padding: '1px 5px', borderRadius: '4px' }}>
                                                                 {feat.feature_value}
                                                             </span>
                                                         )}
@@ -345,7 +345,7 @@ export default function Pricing() {
                     </div>
                 )}
 
-                {/* ── UPI / RAZORPAY MODAL ── */}
+                {/* â”€â”€ UPI / RAZORPAY MODAL â”€â”€ */}
                 {mockPaymentData && (
                     <PremiumPaymentModal
                         isOpen={true}

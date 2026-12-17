@@ -77,9 +77,9 @@ export default function MyApplications({ filterMode = 'all' }) {
         if (s === 'under review') return { label: 'Under Review', bg: '#fef3c7', color: '#b45309' };
         if (s === 'interview scheduled' || s === 'interview_scheduled') return { label: 'Interview Scheduled', bg: '#f3e8ff', color: '#7e22ce' };
         if (s === 'interview completed' || s === 'interview_completed') return { label: 'Interview Completed', bg: '#e0e7ff', color: '#4338ca' };
-        if (s === 'selected' || s === 'hired') return { label: 'Selected 🎉', bg: '#10b981', color: '#ffffff' };
+        if (s === 'selected' || s === 'hired') return { label: 'Selected ðŸŽ‰', bg: '#10b981', color: '#ffffff' };
         if (s === 'rejected') return { label: 'Rejected', bg: '#fee2e2', color: '#b91c1c' };
-        return { label: 'Applied', bg: '#e0f2fe', color: '#0369a1' };
+        return { label: 'Applied', bg: '#ede9fe', color: '#5b21b6' };
     };
 
     if (loading) return <LoadingSpinner />;
@@ -95,17 +95,17 @@ export default function MyApplications({ filterMode = 'all' }) {
                 {/* Notifications Alert Banner */}
                 {notifications.length > 0 && (
                     <div style={{
-                        background: 'linear-gradient(135deg, #f0f9ff, #e0f2fe)',
-                        border: '1px solid #bae6fd', borderRadius: '16px',
+                        background: 'linear-gradient(135deg, #f5f3ff, #ede9fe)',
+                        border: '1px solid #ddd6fe', borderRadius: '16px',
                         padding: '16px 20px', marginBottom: '24px'
                     }}>
-                        <h4 style={{ margin: '0 0 8px 0', fontSize: '0.95rem', fontWeight: 800, color: '#0369a1', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <h4 style={{ margin: '0 0 8px 0', fontSize: '0.95rem', fontWeight: 800, color: '#5b21b6', display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <FiInfo /> Application Notifications
                         </h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                             {notifications.slice(0, 3).map(n => (
                                 <p key={n.id} style={{ margin: 0, fontSize: '0.88rem', color: '#0c4a6e', fontWeight: 600 }}>
-                                    • {n.message} <span style={{ fontSize: '0.75rem', color: '#0284c7', opacity: 0.8 }}>({new Date(n.time).toLocaleDateString()})</span>
+                                    â€¢ {n.message} <span style={{ fontSize: '0.75rem', color: '#5b21b6', opacity: 0.8 }}>({new Date(n.time).toLocaleDateString()})</span>
                                 </p>
                             ))}
                         </div>
@@ -119,8 +119,8 @@ export default function MyApplications({ filterMode = 'all' }) {
                         textAlign: 'center', border: '1px solid #e2e8f0', boxShadow: '0 4px 12px rgba(0,0,0,0.02)'
                     }}>
                         <div style={{
-                            width: '72px', height: '72px', borderRadius: '50%', background: '#f0f9ff',
-                            color: '#0ea5e9', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                            width: '72px', height: '72px', borderRadius: '50%', background: '#f5f3ff',
+                            color: '#6d28d9', display: 'flex', alignItems: 'center', justifyContent: 'center',
                             fontSize: '2.2rem', margin: '0 auto 16px'
                         }}>
                             <FiFileText />
@@ -177,7 +177,7 @@ export default function MyApplications({ filterMode = 'all' }) {
                                                     {badge.label}
                                                 </span>
                                             </div>
-                                            <p style={{ margin: '0 0 6px 0', fontSize: '0.95rem', fontWeight: 700, color: '#0ea5e9' }}>
+                                            <p style={{ margin: '0 0 6px 0', fontSize: '0.95rem', fontWeight: 700, color: '#6d28d9' }}>
                                                 {app.companyName}
                                             </p>
                                             <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', fontSize: '0.82rem', color: '#64748b' }}>
@@ -254,9 +254,9 @@ export default function MyApplications({ filterMode = 'all' }) {
                         }}>
                             <div style={{ padding: '20px 24px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f8fafc', borderTopLeftRadius: '24px', borderTopRightRadius: '24px' }}>
                                 <div>
-                                    <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0284c7', textTransform: 'uppercase' }}>Submitted Application Answers</span>
+                                    <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#5b21b6', textTransform: 'uppercase' }}>Submitted Application Answers</span>
                                     <h3 style={{ margin: '2px 0 0', fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
-                                        {selectedAnswersApp.jobTitle} – {selectedAnswersApp.companyName}
+                                        {selectedAnswersApp.jobTitle} â€“ {selectedAnswersApp.companyName}
                                     </h3>
                                 </div>
                                 <button onClick={() => setSelectedAnswersApp(null)} style={{ border: 'none', background: '#ffffff', borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 6px rgba(0,0,0,0.06)' }}>
@@ -271,7 +271,7 @@ export default function MyApplications({ filterMode = 'all' }) {
                                         return (
                                             <div key={q.id || idx} style={{ background: '#f8fafc', padding: '16px', borderRadius: '14px', border: '1px solid #e2e8f0' }}>
                                                 <p style={{ margin: '0 0 8px 0', fontSize: '0.92rem', fontWeight: 700, color: '#1e293b' }}>
-                                                    <span style={{ color: '#0284c7', marginRight: '6px' }}>Q{idx + 1}:</span>
+                                                    <span style={{ color: '#5b21b6', marginRight: '6px' }}>Q{idx + 1}:</span>
                                                     {q.question}
                                                 </p>
                                                 <div style={{ background: '#ffffff', padding: '10px 14px', borderRadius: '8px', border: '1px solid #cbd5e1' }}>
@@ -279,12 +279,12 @@ export default function MyApplications({ filterMode = 'all' }) {
                                                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                                                             {ans.map((item, itemIdx) => (
                                                                 <span key={itemIdx} style={{ background: '#f0fdf4', color: '#15803d', border: '1px solid #bbf7d0', padding: '2px 8px', borderRadius: '6px', fontSize: '0.82rem', fontWeight: 700 }}>
-                                                                    ✓ {item}
+                                                                    âœ“ {item}
                                                                 </span>
                                                             ))}
                                                         </div>
                                                     ) : (
-                                                        <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0369a1' }}>
+                                                        <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#5b21b6' }}>
                                                             {ans ? String(ans) : (q.id === 'q_joining' ? selectedAnswersApp.joiningAvailability : q.id === 'q_interview' ? selectedAnswersApp.interviewAvailability : 'Not answered')}
                                                         </span>
                                                     )}
@@ -296,7 +296,7 @@ export default function MyApplications({ filterMode = 'all' }) {
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                                         <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '12px' }}>
                                             <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '4px' }}>Joining Availability:</span>
-                                            <strong style={{ color: '#0369a1' }}>{selectedAnswersApp.joiningAvailability || 'Immediately'}</strong>
+                                            <strong style={{ color: '#5b21b6' }}>{selectedAnswersApp.joiningAvailability || 'Immediately'}</strong>
                                         </div>
                                         <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '12px' }}>
                                             <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '4px' }}>Interview Availability:</span>

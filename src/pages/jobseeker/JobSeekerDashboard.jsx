@@ -195,7 +195,7 @@ export default function JobSeekerDashboard() {
                     <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                             <h1 style={{ fontSize: '2.4rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
-                                Welcome, <span style={{ color: '#0ea5e9' }}>{userData?.name || currentUser?.displayName || 'Candidate'} 👋</span>
+                                Welcome, <span style={{ color: '#6d28d9' }}>{userData?.name || currentUser?.displayName || 'Candidate'} ðŸ‘‹</span>
                             </h1>
                             {candidatePerks?.isPremium && (
                                 <span style={{
@@ -210,7 +210,7 @@ export default function JobSeekerDashboard() {
                                     alignItems: 'center',
                                     gap: '4px'
                                 }}>
-                                    ⭐ {candidatePerks.planName}
+                                    â­ {candidatePerks.planName}
                                 </span>
                             )}
                         </div>
@@ -224,9 +224,9 @@ export default function JobSeekerDashboard() {
                         style={{
                             display: 'inline-flex', alignItems: 'center', gap: '8px',
                             padding: '11px 22px', borderRadius: '12px',
-                            background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                            background: 'linear-gradient(135deg, #6d28d9, #5b21b6)',
                             color: '#ffffff', fontWeight: 700, fontSize: '0.92rem',
-                            textDecoration: 'none', boxShadow: '0 4px 12px rgba(14, 165, 233, 0.25)'
+                            textDecoration: 'none', boxShadow: '0 4px 12px rgba(109, 40, 217, 0.25)'
                         }}
                     >
                         <FiStar style={{ color: '#fef08a' }} /> View Subscription Plans
@@ -234,7 +234,7 @@ export default function JobSeekerDashboard() {
                 </div>
             </div>
 
-            {/* ── DYNAMIC JOB APPLICATION LIMIT PROGRESS BAR & WARNING (Requirement 2 & 13) ── */}
+            {/* â”€â”€ DYNAMIC JOB APPLICATION LIMIT PROGRESS BAR & WARNING (Requirement 2 & 13) â”€â”€ */}
             <div style={{
                 background: isLimitReached ? '#fff1f2' : '#ffffff',
                 border: isLimitReached ? '1.5px solid #fecdd3' : '1px solid #e2e8f0',
@@ -245,10 +245,10 @@ export default function JobSeekerDashboard() {
             }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '10px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span style={{ fontSize: '1.25rem' }}>🎯</span>
+                        <span style={{ fontSize: '1.25rem' }}>ðŸŽ¯</span>
                         <div>
                             <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
-                                Job Applications Quota: <span style={{ color: isLimitReached ? '#e11d48' : '#0284c7' }}>
+                                Job Applications Quota: <span style={{ color: isLimitReached ? '#e11d48' : '#5b21b6' }}>
                                     {currentUsed} / {isUnlimited ? 'Unlimited' : currentLimit} Used
                                 </span>
                             </h3>
@@ -262,7 +262,7 @@ export default function JobSeekerDashboard() {
                         to="/jobseeker/subscriptions"
                         style={{
                             background: isLimitReached ? '#e11d48' : '#eff6ff',
-                            color: isLimitReached ? '#ffffff' : '#0284c7',
+                            color: isLimitReached ? '#ffffff' : '#5b21b6',
                             border: isLimitReached ? 'none' : '1px solid #bfdbfe',
                             padding: '8px 16px',
                             borderRadius: '10px',
@@ -284,7 +284,7 @@ export default function JobSeekerDashboard() {
                         <div style={{
                             width: `${percentUsed}%`,
                             height: '100%',
-                            background: isLimitReached ? '#e11d48' : (percentUsed > 75 ? '#f59e0b' : '#0ea5e9'),
+                            background: isLimitReached ? '#e11d48' : (percentUsed > 75 ? '#f59e0b' : '#6d28d9'),
                             borderRadius: '5px',
                             transition: 'width 0.3s ease'
                         }} />
@@ -311,7 +311,7 @@ export default function JobSeekerDashboard() {
                 )}
             </div>
 
-            {/* ── DEDICATED MENTOR & CAREER GUIDANCE DESK (Requirement 5 & 6) ── */}
+            {/* â”€â”€ DEDICATED MENTOR & CAREER GUIDANCE DESK (Requirement 5 & 6) â”€â”€ */}
             {(candidatePerks?.dedicated_support || candidatePerks?.isPremium || candidatePerks?.mentor_guidance) && (
                 <div style={{
                     background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
@@ -368,7 +368,7 @@ export default function JobSeekerDashboard() {
             {/* Candidate Stats Cards */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginBottom: '36px' }}>
                 <div style={statCardStyle}>
-                    <div style={{ ...iconWrapperStyle, background: '#f0f9ff', color: '#0ea5e9' }}>
+                    <div style={{ ...iconWrapperStyle, background: '#f5f3ff', color: '#6d28d9' }}>
                         <FiCheckCircle />
                     </div>
                     <div>
@@ -408,7 +408,7 @@ export default function JobSeekerDashboard() {
                 </div>
             </div>
 
-            {/* ── MATCHING & LATEST JOB OPPORTUNITIES (FRONT & CENTER) ── */}
+            {/* â”€â”€ MATCHING & LATEST JOB OPPORTUNITIES (FRONT & CENTER) â”€â”€ */}
             <div style={{ marginBottom: '44px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '14px' }}>
                     <div>
@@ -419,10 +419,10 @@ export default function JobSeekerDashboard() {
                             <span style={{ fontSize: '0.85rem', color: '#64748b' }}>Latest job postings from verified employers</span>
                         </div>
                         <h2 style={{ fontSize: '1.6rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
-                            Matching <span style={{ color: '#0ea5e9' }}>Job Opportunities</span>
+                            Matching <span style={{ color: '#6d28d9' }}>Job Opportunities</span>
                         </h2>
                     </div>
-                    <Link to="/jobs" style={{ color: '#0ea5e9', textDecoration: 'none', fontWeight: 700, fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Link to="/jobs" style={{ color: '#6d28d9', textDecoration: 'none', fontWeight: 700, fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         Browse All Jobs ({recentJobs.length}) <FiArrowRight />
                     </Link>
                 </div>
@@ -480,7 +480,7 @@ export default function JobSeekerDashboard() {
                                     fontSize: '0.8rem',
                                     fontWeight: 700,
                                     cursor: 'pointer',
-                                    background: filterType === ft ? '#0ea5e9' : '#f1f5f9',
+                                    background: filterType === ft ? '#6d28d9' : '#f1f5f9',
                                     color: filterType === ft ? '#ffffff' : '#64748b',
                                     transition: 'all 0.2s'
                                 }}
@@ -524,7 +524,7 @@ export default function JobSeekerDashboard() {
                                     style={{
                                         padding: '8px 18px',
                                         borderRadius: '10px',
-                                        background: '#0ea5e9',
+                                        background: '#6d28d9',
                                         color: 'white',
                                         border: 'none',
                                         fontWeight: 700,
@@ -548,7 +548,7 @@ export default function JobSeekerDashboard() {
                 })()}
             </div>
 
-            {/* ── DYNAMIC CANDIDATE SUBSCRIPTION PLANS (Posted by Admin) ── */}
+            {/* â”€â”€ DYNAMIC CANDIDATE SUBSCRIPTION PLANS (Posted by Admin) â”€â”€ */}
             <div style={{
                 marginBottom: '48px',
                 padding: '32px',
@@ -560,16 +560,16 @@ export default function JobSeekerDashboard() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
                     <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                            <span style={{ background: '#f0f9ff', color: '#0284c7', fontSize: '0.78rem', fontWeight: 800, padding: '3px 10px', borderRadius: '12px' }}>
+                            <span style={{ background: '#f5f3ff', color: '#5b21b6', fontSize: '0.78rem', fontWeight: 800, padding: '3px 10px', borderRadius: '12px' }}>
                                 Admin Curated Plans
                             </span>
                             <span style={{ fontSize: '0.85rem', color: '#64748b' }}>Boost Application Visibility</span>
                         </div>
                         <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-                            Candidate <span style={{ color: '#0ea5e9' }}>Subscription Plans</span>
+                            Candidate <span style={{ color: '#6d28d9' }}>Subscription Plans</span>
                         </h2>
                     </div>
-                    <Link to="/jobseeker/subscriptions" style={{ color: '#0ea5e9', textDecoration: 'none', fontWeight: 700, fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <Link to="/jobseeker/subscriptions" style={{ color: '#6d28d9', textDecoration: 'none', fontWeight: 700, fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         Compare All Plans <FiArrowRight />
                     </Link>
                 </div>
@@ -603,10 +603,10 @@ export default function JobSeekerDashboard() {
                             <div
                                 key={plan.id}
                                 style={{
-                                    background: isPopular ? '#f0f9ff' : '#ffffff',
+                                    background: isPopular ? '#f5f3ff' : '#ffffff',
                                     borderRadius: '18px',
                                     padding: '24px',
-                                    border: isPopular ? '2px solid #38bdf8' : '1px solid #e2e8f0',
+                                    border: isPopular ? '2px solid #8b5cf6' : '1px solid #e2e8f0',
                                     display: 'flex',
                                     flexDirection: 'column',
                                     position: 'relative'
@@ -615,7 +615,7 @@ export default function JobSeekerDashboard() {
                                 {isPopular && (
                                     <div style={{
                                         position: 'absolute', top: '-11px', right: '20px',
-                                        background: '#0ea5e9', color: 'white', fontSize: '0.72rem',
+                                        background: '#6d28d9', color: 'white', fontSize: '0.72rem',
                                         fontWeight: 800, padding: '3px 10px', borderRadius: '12px', textTransform: 'uppercase'
                                     }}>
                                         {plan.badge_text || 'Popular'}
@@ -628,7 +628,7 @@ export default function JobSeekerDashboard() {
 
                                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', marginBottom: '16px' }}>
                                     <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#0f172a' }}>
-                                        {isFree ? 'Free' : `₹${Number(plan.price).toLocaleString('en-IN')}`}
+                                        {isFree ? 'Free' : `â‚¹${Number(plan.price).toLocaleString('en-IN')}`}
                                     </span>
                                     {!isFree && <span style={{ color: '#64748b', fontSize: '0.85rem' }}>/ month</span>}
                                 </div>
@@ -637,7 +637,7 @@ export default function JobSeekerDashboard() {
                                     <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                                         {featuresList.map((f, i) => (
                                             <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: '#475569' }}>
-                                                <FiCheck style={{ color: '#0ea5e9', flexShrink: 0 }} />
+                                                <FiCheck style={{ color: '#6d28d9', flexShrink: 0 }} />
                                                 <span>{f}</span>
                                             </li>
                                         ))}
@@ -674,7 +674,7 @@ export default function JobSeekerDashboard() {
                                             padding: '10px',
                                             borderRadius: '10px',
                                             border: 'none',
-                                            background: isPopular ? '#0ea5e9' : (isFree ? '#f1f5f9' : '#0f172a'),
+                                            background: isPopular ? '#6d28d9' : (isFree ? '#f1f5f9' : '#0f172a'),
                                             color: isFree ? '#334155' : '#ffffff',
                                             fontWeight: 700,
                                             fontSize: '0.88rem',
@@ -690,7 +690,7 @@ export default function JobSeekerDashboard() {
                 </div>
             </div>
 
-            {/* ── MODAL: REQUEST MENTOR GUIDANCE SESSION ── */}
+            {/* â”€â”€ MODAL: REQUEST MENTOR GUIDANCE SESSION â”€â”€ */}
             {showMentorModal && (
                 <div style={{ position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.65)', backdropFilter: 'blur(3px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '20px' }}>
                     <div style={{ background: '#ffffff', width: '100%', maxWidth: '520px', borderRadius: '24px', padding: '30px', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
@@ -752,7 +752,7 @@ export default function JobSeekerDashboard() {
                                 <button type="button" onClick={() => setShowMentorModal(false)} style={{ background: '#f8fafc', border: '1px solid #cbd5e1', padding: '10px 18px', borderRadius: '10px', fontWeight: 700, cursor: 'pointer' }}>
                                     Cancel
                                 </button>
-                                <button type="submit" disabled={submittingRequest} style={{ background: 'linear-gradient(135deg, #0ea5e9, #0284c7)', color: '#ffffff', border: 'none', padding: '10px 22px', borderRadius: '10px', fontWeight: 800, cursor: 'pointer' }}>
+                                <button type="submit" disabled={submittingRequest} style={{ background: 'linear-gradient(135deg, #6d28d9, #5b21b6)', color: '#ffffff', border: 'none', padding: '10px 22px', borderRadius: '10px', fontWeight: 800, cursor: 'pointer' }}>
                                     {submittingRequest ? 'Submitting...' : 'Submit Request'}
                                 </button>
                             </div>

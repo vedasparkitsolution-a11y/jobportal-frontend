@@ -55,7 +55,7 @@ export default function ShortlistedJobs() {
     const getStatusBadge = (status) => {
         const s = String(status || 'Shortlisted').toLowerCase();
         if (s === 'selected' || s === 'hired') {
-            return { label: 'Selected / Hired 🎉', bg: '#dcfce7', color: '#15803d', border: '#bbf7d0' };
+            return { label: 'Selected / Hired ðŸŽ‰', bg: '#dcfce7', color: '#15803d', border: '#bbf7d0' };
         }
         if (s.includes('interview')) {
             return { label: 'Interview Stage', bg: '#f3e8ff', color: '#7e22ce', border: '#d8b4fe' };
@@ -199,7 +199,7 @@ export default function ShortlistedJobs() {
                                                     <FiCheckSquare /> {badge.label}
                                                 </span>
                                             </div>
-                                            <p style={{ margin: '0 0 6px 0', fontSize: '1rem', fontWeight: 700, color: '#0ea5e9' }}>
+                                            <p style={{ margin: '0 0 6px 0', fontSize: '1rem', fontWeight: 700, color: '#6d28d9' }}>
                                                 {app.companyName}
                                             </p>
                                             <div style={{ display: 'flex', gap: '18px', flexWrap: 'wrap', fontSize: '0.84rem', color: '#64748b' }}>

@@ -12,8 +12,8 @@ const Step5AIQuestions = ({ formData, setFormData }) => {
         const cardStyle = {
             padding: '20px',
             borderRadius: '16px',
-            border: isSelected ? '2px solid #0ea5e9' : '1px solid #e2e8f0',
-            backgroundColor: isSelected ? '#f0f9ff' : '#ffffff',
+            border: isSelected ? '2px solid #6d28d9' : '1px solid #e2e8f0',
+            backgroundColor: isSelected ? '#f5f3ff' : '#ffffff',
             cursor: 'pointer',
             transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
             display: 'flex',
@@ -22,7 +22,7 @@ const Step5AIQuestions = ({ formData, setFormData }) => {
             textAlign: 'left',
             height: '100%',
             position: 'relative',
-            boxShadow: isSelected ? '0 4px 12px rgba(14, 165, 233, 0.15)' : '0 2px 8px rgba(0,0,0,0.04)',
+            boxShadow: isSelected ? '0 4px 12px rgba(109, 40, 217, 0.15)' : '0 2px 8px rgba(0,0,0,0.04)',
             transform: isSelected ? 'translateY(-2px)' : 'translateY(0)'
         };
 
@@ -32,7 +32,7 @@ const Step5AIQuestions = ({ formData, setFormData }) => {
                 style={cardStyle}
                 onMouseEnter={(e) => {
                     if (!isSelected) {
-                        e.currentTarget.style.borderColor = '#bae6fd';
+                        e.currentTarget.style.borderColor = '#ddd6fe';
                         e.currentTarget.style.transform = 'translateY(-2px)';
                         e.currentTarget.style.boxShadow = '0 6px 16px rgba(0,0,0,0.06)';
                     }
@@ -46,7 +46,7 @@ const Step5AIQuestions = ({ formData, setFormData }) => {
                 }}
             >
                 {isSelected && (
-                    <div style={{ position: 'absolute', top: '16px', right: '16px', color: '#0ea5e9', fontSize: '1.2rem' }}>
+                    <div style={{ position: 'absolute', top: '16px', right: '16px', color: '#6d28d9', fontSize: '1.2rem' }}>
                         <FiCheckCircle />
                     </div>
                 )}
@@ -97,8 +97,8 @@ const Step5AIQuestions = ({ formData, setFormData }) => {
     return (
         <div className="animate-fadeIn" style={{ maxWidth: '900px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-                <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: '#e0f2fe', color: '#0ea5e9', padding: '10px 20px', borderRadius: '30px', fontWeight: '700', fontSize: '0.9rem', marginBottom: '16px' }}>
-                    ✨ AI Profiling
+                <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: '#ede9fe', color: '#6d28d9', padding: '10px 20px', borderRadius: '30px', fontWeight: '700', fontSize: '0.9rem', marginBottom: '16px' }}>
+                    âœ¨ AI Profiling
                 </div>
                 <h2 style={{ fontSize: '2.2rem', fontWeight: '900', color: '#0f172a', marginBottom: '12px' }}>
                     Career Intelligence Analysis
@@ -113,10 +113,10 @@ const Step5AIQuestions = ({ formData, setFormData }) => {
                 <label style={labelStyle}>What kind of work do you enjoy most?</label>
                 <p style={subtitleStyle}>Select the core activity that drives your professional satisfaction.</p>
                 <div style={gridStyle}>
-                    <OptionCard category="enjoyWork" value="Problem Solving" label="Problem Solving" description="Tackling complex challenges and finding logical solutions." emoji="🧩" currentValue={formData.enjoyWork} />
-                    <OptionCard category="enjoyWork" value="Creative" label="Creative Design" description="Innovating, designing, and thinking outside the box." emoji="🎨" currentValue={formData.enjoyWork} />
-                    <OptionCard category="enjoyWork" value="People" label="Helping People" description="Mentoring, supporting, and interacting with others." emoji="🤝" currentValue={formData.enjoyWork} />
-                    <OptionCard category="enjoyWork" value="Data" label="Analyzing Data" description="Working with numbers, trends, and analytics." emoji="📊" currentValue={formData.enjoyWork} />
+                    <OptionCard category="enjoyWork" value="Problem Solving" label="Problem Solving" description="Tackling complex challenges and finding logical solutions." emoji="ðŸ§©" currentValue={formData.enjoyWork} />
+                    <OptionCard category="enjoyWork" value="Creative" label="Creative Design" description="Innovating, designing, and thinking outside the box." emoji="ðŸŽ¨" currentValue={formData.enjoyWork} />
+                    <OptionCard category="enjoyWork" value="People" label="Helping People" description="Mentoring, supporting, and interacting with others." emoji="ðŸ¤" currentValue={formData.enjoyWork} />
+                    <OptionCard category="enjoyWork" value="Data" label="Analyzing Data" description="Working with numbers, trends, and analytics." emoji="ðŸ“Š" currentValue={formData.enjoyWork} />
                 </div>
             </div>
 
@@ -125,8 +125,8 @@ const Step5AIQuestions = ({ formData, setFormData }) => {
                 <label style={labelStyle}>Preferred Work Style</label>
                 <p style={subtitleStyle}>How do you prefer to execute your daily tasks?</p>
                 <div style={gridStyle}>
-                    <OptionCard category="workStyle" value="Team" label="Team Collaboration" description="Thrive in group settings and collective brainstorming." emoji="👥" currentValue={formData.workStyle} />
-                    <OptionCard category="workStyle" value="Independent" label="Independent Contributor" description="Excel when given autonomy and deep-focus time." emoji="👤" currentValue={formData.workStyle} />
+                    <OptionCard category="workStyle" value="Team" label="Team Collaboration" description="Thrive in group settings and collective brainstorming." emoji="ðŸ‘¥" currentValue={formData.workStyle} />
+                    <OptionCard category="workStyle" value="Independent" label="Independent Contributor" description="Excel when given autonomy and deep-focus time." emoji="ðŸ‘¤" currentValue={formData.workStyle} />
                 </div>
             </div>
 
@@ -135,10 +135,10 @@ const Step5AIQuestions = ({ formData, setFormData }) => {
                 <label style={labelStyle}>Primary Career Goal</label>
                 <p style={subtitleStyle}>What is your main objective for the next 3-5 years?</p>
                 <div style={gridStyle}>
-                    <OptionCard category="careerGoal" value="Growth" label="Fast Career Growth" description="Rapid promotions and climbing the corporate ladder." emoji="🚀" currentValue={formData.careerGoal} />
-                    <OptionCard category="careerGoal" value="Stability" label="Work-Life Balance" description="Predictable hours and time for personal pursuits." emoji="⚖️" currentValue={formData.careerGoal} />
-                    <OptionCard category="careerGoal" value="Leadership" label="Leadership Role" description="Managing teams and guiding company strategy." emoji="👑" currentValue={formData.careerGoal} />
-                    <OptionCard category="careerGoal" value="Expertise" label="Deep Technology" description="Becoming an elite subject matter expert." emoji="🧠" currentValue={formData.careerGoal} />
+                    <OptionCard category="careerGoal" value="Growth" label="Fast Career Growth" description="Rapid promotions and climbing the corporate ladder." emoji="ðŸš€" currentValue={formData.careerGoal} />
+                    <OptionCard category="careerGoal" value="Stability" label="Work-Life Balance" description="Predictable hours and time for personal pursuits." emoji="âš–ï¸" currentValue={formData.careerGoal} />
+                    <OptionCard category="careerGoal" value="Leadership" label="Leadership Role" description="Managing teams and guiding company strategy." emoji="ðŸ‘‘" currentValue={formData.careerGoal} />
+                    <OptionCard category="careerGoal" value="Expertise" label="Deep Technology" description="Becoming an elite subject matter expert." emoji="ðŸ§ " currentValue={formData.careerGoal} />
                 </div>
             </div>
 
@@ -147,8 +147,8 @@ const Step5AIQuestions = ({ formData, setFormData }) => {
                 <label style={labelStyle}>What do you want to learn next?</label>
                 <p style={subtitleStyle}>Where do you want to focus your upskilling efforts?</p>
                 <div style={gridStyle}>
-                    <OptionCard category="learningInterest" value="Technical" label="New Technologies" description="Mastering new frameworks, languages, or tools." emoji="💻" currentValue={formData.learningInterest} />
-                    <OptionCard category="learningInterest" value="Management" label="Management Skills" description="Improving soft skills, agile, and leadership." emoji="📈" currentValue={formData.learningInterest} />
+                    <OptionCard category="learningInterest" value="Technical" label="New Technologies" description="Mastering new frameworks, languages, or tools." emoji="ðŸ’»" currentValue={formData.learningInterest} />
+                    <OptionCard category="learningInterest" value="Management" label="Management Skills" description="Improving soft skills, agile, and leadership." emoji="ðŸ“ˆ" currentValue={formData.learningInterest} />
                 </div>
             </div>
         </div>

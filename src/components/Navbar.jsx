@@ -52,16 +52,16 @@ export default function Navbar() {
     }, []);
     
     const activeBtnStyle = {
-        background: '#0ea5e9', color: 'white', textDecoration: 'none',
+        background: 'linear-gradient(135deg, #6d28d9, #7c3aed)', color: 'white', textDecoration: 'none',
         padding: '8px 20px', borderRadius: '10px', fontWeight: 700,
-        fontSize: '0.92rem', boxShadow: '0 4px 12px rgba(14, 165, 233, 0.2)',
-        transition: 'all 0.2s', border: '2px solid #0ea5e9', display: 'inline-flex', alignItems: 'center', gap: '6px'
+        fontSize: '0.92rem', boxShadow: '0 4px 12px rgba(109, 40, 217, 0.22)',
+        transition: 'all 0.2s', border: '2px solid #6d28d9', display: 'inline-flex', alignItems: 'center', gap: '6px'
     };
     
     const inactiveBtnStyle = {
-        color: '#0ea5e9', fontWeight: 700, textDecoration: 'none', background: 'transparent',
+        color: '#6d28d9', fontWeight: 700, textDecoration: 'none', background: 'transparent',
         fontSize: '0.92rem', padding: '8px 20px', borderRadius: '10px',
-        border: '2px solid #0ea5e9', transition: 'all 0.2s', display: 'inline-flex', alignItems: 'center', gap: '6px'
+        border: '2px solid #6d28d9', transition: 'all 0.2s', display: 'inline-flex', alignItems: 'center', gap: '6px'
     };
 
     const [scrolled, setScrolled] = useState(false);
@@ -156,22 +156,22 @@ export default function Navbar() {
                                     display: 'flex',
                                     alignItems: 'center',
                                     gap: '8px',
-                                    background: profileDropdownOpen ? '#f0f9ff' : '#f8fafc',
-                                    border: '1.5px solid #38bdf8',
+                                    background: profileDropdownOpen ? '#f5f3ff' : '#f8fafc',
+                                    border: '1.5px solid #8b5cf6',
                                     padding: '5px 12px 5px 6px',
                                     borderRadius: '30px',
                                     cursor: 'pointer',
                                     transition: 'all 0.2s',
-                                    boxShadow: profileDropdownOpen ? '0 0 0 3px rgba(14, 165, 233, 0.2)' : 'none'
+                                    boxShadow: profileDropdownOpen ? '0 0 0 3px rgba(109, 40, 217, 0.2)' : 'none'
                                 }}
                             >
                                 <div style={{
                                     width: '36px', height: '36px', borderRadius: '50%',
-                                    background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                                    background: 'linear-gradient(135deg, #6d28d9, #5b21b6)',
                                     color: 'white', fontWeight: 800, fontSize: '1rem',
                                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                                     overflow: 'hidden', border: '2px solid #ffffff',
-                                    boxShadow: '0 2px 6px rgba(14, 165, 233, 0.3)'
+                                    boxShadow: '0 2px 6px rgba(109, 40, 217, 0.3)'
                                 }}>
                                     {userData?.profilePictureURL ? (
                                         <img src={userData.profilePictureURL} alt="User Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -203,7 +203,7 @@ export default function Navbar() {
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingBottom: '12px', borderBottom: '1px solid #f1f5f9' }}>
                                         <div style={{
                                             width: '46px', height: '46px', borderRadius: '50%',
-                                            background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                                            background: 'linear-gradient(135deg, #6d28d9, #5b21b6)',
                                             color: 'white', fontWeight: 800, fontSize: '1.2rem',
                                             display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden'
                                         }}>
@@ -224,13 +224,13 @@ export default function Navbar() {
                                     </div>
 
                                     {/* Profile Strength Progress Bar */}
-                                    <div style={{ margin: '12px 0', padding: '10px 12px', background: '#f0f9ff', borderRadius: '10px', border: '1px solid #bae6fd' }}>
+                                    <div style={{ margin: '12px 0', padding: '10px 12px', background: '#f5f3ff', borderRadius: '10px', border: '1px solid #ddd6fe' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.75rem', fontWeight: 700 }}>
-                                            <span style={{ color: '#0ea5e9' }}>Profile Completion</span>
-                                            <span style={{ color: '#0284c7' }}>{profileStrength}%</span>
+                                            <span style={{ color: '#6d28d9' }}>Profile Completion</span>
+                                            <span style={{ color: '#5b21b6' }}>{profileStrength}%</span>
                                         </div>
-                                        <div style={{ height: '6px', background: '#e0f2fe', borderRadius: '10px', overflow: 'hidden' }}>
-                                            <div style={{ width: `${profileStrength}%`, height: '100%', background: '#0ea5e9', borderRadius: '10px', transition: 'width 0.5s' }} />
+                                        <div style={{ height: '6px', background: '#ede9fe', borderRadius: '10px', overflow: 'hidden' }}>
+                                            <div style={{ width: `${profileStrength}%`, height: '100%', background: '#6d28d9', borderRadius: '10px', transition: 'width 0.5s' }} />
                                         </div>
                                     </div>
 
@@ -249,7 +249,7 @@ export default function Navbar() {
                                             onMouseEnter={e => e.currentTarget.style.background = '#f8fafc'}
                                             onMouseLeave={e => e.currentTarget.style.background = location.pathname === '/jobseeker/profile' ? '#f1f5f9' : 'transparent'}
                                         >
-                                            <FiUser style={{ color: '#0ea5e9' }} /> View & Edit Profile
+                                            <FiUser style={{ color: '#6d28d9' }} /> View & Edit Profile
                                         </Link>
                                         <Link 
                                             to="/jobseeker/applications" 
@@ -340,7 +340,7 @@ export default function Navbar() {
                             <Link 
                                 to="/jobseeker/profile" 
                                 onClick={() => setMenuOpen(false)} 
-                                style={{ color: '#0ea5e9', fontWeight: 700, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}
+                                style={{ color: '#6d28d9', fontWeight: 700, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}
                             >
                                 <FiUser /> {t('nav.profile', 'My Profile')} ({userData?.name || 'Candidate'})
                             </Link>
@@ -354,7 +354,7 @@ export default function Navbar() {
                                     setIsCandidateModalOpen(true);
                                 }
                             }} 
-                            style={{ color: '#0ea5e9', fontWeight: 700, textDecoration: 'none' }}
+                            style={{ color: '#6d28d9', fontWeight: 700, textDecoration: 'none' }}
                         >
                             {t('nav.candidateLogin', 'Candidate Login')}
                         </Link>
@@ -367,7 +367,7 @@ export default function Navbar() {
                                     setIsEmployerModalOpen(true);
                                 }
                             }} 
-                            style={{ color: '#0ea5e9', fontWeight: 700, textDecoration: 'none' }}
+                            style={{ color: '#6d28d9', fontWeight: 700, textDecoration: 'none' }}
                         >
                             {t('nav.employerLogin', 'Employer Login')}
                         </Link>

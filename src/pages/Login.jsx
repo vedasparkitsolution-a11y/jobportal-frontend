@@ -10,12 +10,12 @@ import { FcGoogle } from 'react-icons/fc';
 import { sendCandidateOtp, verifyCandidateOtp } from '../services/candidateService';
 
 const COUNTRY_CODES = [
-    { code: '+91', name: 'India', flag: '🇮🇳' },
-    { code: '+1', name: 'USA / Canada', flag: '🇺🇸' },
-    { code: '+44', name: 'UK', flag: '🇬🇧' },
-    { code: '+971', name: 'UAE', flag: '🇦🇪' },
-    { code: '+65', name: 'Singapore', flag: '🇸🇬' },
-    { code: '+61', name: 'Australia', flag: '🇦🇺' },
+    { code: '+91', name: 'India', flag: 'ðŸ‡®ðŸ‡³' },
+    { code: '+1', name: 'USA / Canada', flag: 'ðŸ‡ºðŸ‡¸' },
+    { code: '+44', name: 'UK', flag: 'ðŸ‡¬ðŸ‡§' },
+    { code: '+971', name: 'UAE', flag: 'ðŸ‡¦ðŸ‡ª' },
+    { code: '+65', name: 'Singapore', flag: 'ðŸ‡¸ðŸ‡¬' },
+    { code: '+61', name: 'Australia', flag: 'ðŸ‡¦ðŸ‡º' },
 ];
 
 export default function Login() {
@@ -73,12 +73,12 @@ export default function Login() {
     const isEmployer = activeRole === 'company';
     const isCandidate = activeRole === 'jobseeker';
 
-    const brandColor = isEmployer ? '#7c3aed' : '#0ea5e9';
+    const brandColor = isEmployer ? '#7c3aed' : '#6d28d9';
     const brandGradient = isEmployer 
         ? 'linear-gradient(135deg, #7c3aed, #6d28d9)' 
-        : 'linear-gradient(135deg, #0ea5e9, #0284c7)';
-    const lightBg = isEmployer ? '#f5f3ff' : '#f0f9ff';
-    const lightBorder = isEmployer ? '#ddd6fe' : '#bae6fd';
+        : 'linear-gradient(135deg, #6d28d9, #5b21b6)';
+    const lightBg = isEmployer ? '#f5f3ff' : '#f5f3ff';
+    const lightBorder = isEmployer ? '#ddd6fe' : '#ddd6fe';
 
     function handleSwitchRole(role) {
         setActiveRole(role);
@@ -278,8 +278,8 @@ export default function Login() {
                         onClick={() => handleSwitchRole('jobseeker')}
                         style={{
                             flex: 1, padding: '16px 12px', border: 'none', background: isCandidate ? '#ffffff' : 'transparent',
-                            color: isCandidate ? '#0ea5e9' : '#64748b', fontWeight: 800, fontSize: '0.98rem',
-                            cursor: 'pointer', borderBottom: isCandidate ? '3px solid #0ea5e9' : '3px solid transparent',
+                            color: isCandidate ? '#6d28d9' : '#64748b', fontWeight: 800, fontSize: '0.98rem',
+                            cursor: 'pointer', borderBottom: isCandidate ? '3px solid #6d28d9' : '3px solid transparent',
                             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
                             transition: 'all 0.2s'
                         }}
@@ -399,7 +399,7 @@ export default function Login() {
                                         width: '100%', padding: '14px', borderRadius: '12px',
                                         background: brandGradient, color: '#ffffff', fontWeight: 700,
                                         fontSize: '1rem', border: 'none', cursor: loading ? 'not-allowed' : 'pointer',
-                                        boxShadow: `0 8px 16px ${isEmployer ? 'rgba(124, 58, 237, 0.25)' : 'rgba(14, 165, 233, 0.25)'}`,
+                                        boxShadow: `0 8px 16px ${isEmployer ? 'rgba(124, 58, 237, 0.25)' : 'rgba(109, 40, 217, 0.25)'}`,
                                         transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
                                     }}
                                 >
@@ -467,7 +467,7 @@ export default function Login() {
                                         width: '100%', padding: '14px', borderRadius: '12px',
                                         background: brandGradient, color: '#ffffff', fontWeight: 700,
                                         fontSize: '1rem', border: 'none', cursor: loading ? 'not-allowed' : 'pointer',
-                                        boxShadow: `0 8px 16px ${isEmployer ? 'rgba(124, 58, 237, 0.25)' : 'rgba(14, 165, 233, 0.25)'}`,
+                                        boxShadow: `0 8px 16px ${isEmployer ? 'rgba(124, 58, 237, 0.25)' : 'rgba(109, 40, 217, 0.25)'}`,
                                         marginBottom: '16px'
                                     }}
                                 >
@@ -523,7 +523,7 @@ export default function Login() {
                                     style={{
                                         width: '100%', padding: '18px 20px', borderRadius: '16px',
                                         background: brandGradient, color: '#ffffff', border: 'none', textAlign: 'left',
-                                        cursor: 'pointer', boxShadow: `0 8px 20px ${isEmployer ? 'rgba(124, 58, 237, 0.25)' : 'rgba(14, 165, 233, 0.25)'}`,
+                                        cursor: 'pointer', boxShadow: `0 8px 20px ${isEmployer ? 'rgba(124, 58, 237, 0.25)' : 'rgba(109, 40, 217, 0.25)'}`,
                                         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                                         transition: 'all 0.2s'
                                     }}
@@ -572,7 +572,7 @@ export default function Login() {
                                     onClick={() => { setError(''); setStep('MOBILE'); }}
                                     style={{ background: 'none', border: 'none', color: '#64748b', fontWeight: 600, cursor: 'pointer', fontSize: '0.85rem' }}
                                 >
-                                    ← Use different mobile number
+                                    â† Use different mobile number
                                 </button>
                             </div>
                         </div>
@@ -627,7 +627,7 @@ export default function Login() {
                                             type={showPassword ? 'text' : 'password'}
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
-                                            placeholder="••••••••"
+                                            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                                             required
                                             style={{
                                                 width: '100%', padding: '12px 44px 12px 40px', borderRadius: '12px',
@@ -652,7 +652,7 @@ export default function Login() {
                                         width: '100%', padding: '14px', borderRadius: '12px',
                                         background: brandGradient, color: '#ffffff', fontWeight: 700,
                                         fontSize: '1rem', border: 'none', cursor: loading ? 'not-allowed' : 'pointer',
-                                        boxShadow: `0 8px 16px ${isEmployer ? 'rgba(124, 58, 237, 0.25)' : 'rgba(14, 165, 233, 0.25)'}`,
+                                        boxShadow: `0 8px 16px ${isEmployer ? 'rgba(124, 58, 237, 0.25)' : 'rgba(109, 40, 217, 0.25)'}`,
                                         marginBottom: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
                                     }}
                                 >
@@ -687,14 +687,14 @@ export default function Login() {
                                     onClick={handleGoToCreateAccount}
                                     style={{ background: 'none', border: 'none', color: brandColor, fontWeight: 800, cursor: 'pointer', fontSize: '0.88rem' }}
                                 >
-                                    Don't have an account? Create Account →
+                                    Don't have an account? Create Account â†’
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => { setError(''); setStep('CHOICE'); }}
                                     style={{ background: 'none', border: 'none', color: '#64748b', fontWeight: 600, cursor: 'pointer', fontSize: '0.82rem' }}
                                 >
-                                    ← Back to Options
+                                    â† Back to Options
                                 </button>
                             </div>
                         </div>

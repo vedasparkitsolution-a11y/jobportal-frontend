@@ -285,7 +285,7 @@ export default function CandidateSubscriptions() {
                     contact: userData?.phone || ''
                 },
                 theme: {
-                    color: '#0ea5e9'
+                    color: '#6d28d9'
                 },
                 handler: async function (response) {
                     try {
@@ -307,7 +307,7 @@ export default function CandidateSubscriptions() {
 
                         const verifyData = await verifyRes.json();
                         if (verifyRes.ok) {
-                            addToast('success', verifyData.message || `🎉 Payment successful! Plan "${planDisplayName}" is now active!`);
+                            addToast('success', verifyData.message || `ðŸŽ‰ Payment successful! Plan "${planDisplayName}" is now active!`);
                             await fetchPlansAndPerks();
                             navigate('/jobseeker');
                         } else {
@@ -367,7 +367,7 @@ export default function CandidateSubscriptions() {
         <CandidateSidebar>
             <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
 
-                {/* ── TOP HEADER ── */}
+                {/* â”€â”€ TOP HEADER â”€â”€ */}
                 <div style={{ textAlign: 'center', marginBottom: '32px' }}>
                     <span style={{
                         fontSize: '0.82rem',
@@ -391,7 +391,7 @@ export default function CandidateSubscriptions() {
                     </p>
                 </div>
 
-                {/* ── INTERACTIVE APPLICATION FILTER TABS ── */}
+                {/* â”€â”€ INTERACTIVE APPLICATION FILTER TABS â”€â”€ */}
                 <div style={{ textAlign: 'center', marginBottom: '36px' }}>
                     <div style={{ fontSize: '0.94rem', fontWeight: 700, color: '#334155', marginBottom: '12px' }}>
                         How many job applications do you need?
@@ -426,7 +426,7 @@ export default function CandidateSubscriptions() {
                     </div>
                 </div>
 
-                {/* ── DYNAMIC CANDIDATE PLAN CARDS ── */}
+                {/* â”€â”€ DYNAMIC CANDIDATE PLAN CARDS â”€â”€ */}
                 {filteredPlans.length === 0 ? (
                     <div style={{ background: '#ffffff', borderRadius: '20px', border: '1px dashed #cbd5e1', padding: '50px 20px', textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}>
                         <FiAward size={36} color="#94a3b8" style={{ marginBottom: '10px' }} />
@@ -483,7 +483,7 @@ export default function CandidateSubscriptions() {
                                             transform: 'translateX(-50%)',
                                             background: isPopular
                                                 ? 'linear-gradient(135deg, #f59e0b, #d97706)'
-                                                : (isRecommended ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' : '#0ea5e9'),
+                                                : (isRecommended ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' : '#6d28d9'),
                                             color: '#ffffff',
                                             fontSize: '0.74rem',
                                             fontWeight: 900,
@@ -511,11 +511,11 @@ export default function CandidateSubscriptions() {
                                     {/* Price Box */}
                                     <div style={{ margin: '12px 0 20px', display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
                                         <span style={{ fontSize: '2.4rem', fontWeight: 900, color: '#0f172a' }}>
-                                            {isFree ? '₹0' : `₹${Number(plan.offer_price).toLocaleString()}`}
+                                            {isFree ? 'â‚¹0' : `â‚¹${Number(plan.offer_price).toLocaleString()}`}
                                         </span>
                                         {plan.original_price > plan.offer_price && (
                                             <span style={{ fontSize: '1.1rem', color: '#94a3b8', textDecoration: 'line-through', fontWeight: 600 }}>
-                                                ₹${Number(plan.original_price).toLocaleString()}
+                                                â‚¹${Number(plan.original_price).toLocaleString()}
                                             </span>
                                         )}
                                         {plan.discount_percentage > 0 && (
@@ -528,10 +528,10 @@ export default function CandidateSubscriptions() {
                                     {/* Quota & Duration Highlight */}
                                     <div style={{ display: 'flex', gap: '8px', marginBottom: '22px', flexWrap: 'wrap' }}>
                                         <span style={{ fontSize: '0.8rem', fontWeight: 800, background: '#eff6ff', color: '#1d4ed8', padding: '5px 12px', borderRadius: '10px', border: '1px solid #bfdbfe' }}>
-                                            🎯 {plan.posting_limit === -1 ? 'Unlimited' : plan.posting_limit} Applications / Month
+                                            ðŸŽ¯ {plan.posting_limit === -1 ? 'Unlimited' : plan.posting_limit} Applications / Month
                                         </span>
                                         <span style={{ fontSize: '0.8rem', fontWeight: 700, background: '#f8fafc', color: '#475569', padding: '5px 12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                                            ⏰ {plan.duration}
+                                            â° {plan.duration}
                                         </span>
                                     </div>
 
@@ -563,7 +563,7 @@ export default function CandidateSubscriptions() {
                                         {isFree ? 'Current / Free Plan' : 'Buy Now'} <FiChevronRight />
                                     </button>
 
-                                    {/* Dynamic Features List (✓ Included / ✕ Not Included) */}
+                                    {/* Dynamic Features List (âœ“ Included / âœ• Not Included) */}
                                     <div style={{ flex: 1, borderTop: '1px solid #f1f5f9', paddingTop: '18px' }}>
                                         <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', marginBottom: '12px', letterSpacing: '0.5px' }}>
                                             What's Included:
@@ -572,9 +572,9 @@ export default function CandidateSubscriptions() {
                                             {features.map((feat, idx) => (
                                                 <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '0.9rem' }}>
                                                     {feat.included ? (
-                                                        <span style={{ color: '#10b981', fontWeight: 900, fontSize: '1.15rem', lineHeight: '1.2' }}>✓</span>
+                                                        <span style={{ color: '#10b981', fontWeight: 900, fontSize: '1.15rem', lineHeight: '1.2' }}>âœ“</span>
                                                     ) : (
-                                                        <span style={{ color: '#94a3b8', fontWeight: 900, fontSize: '1.15rem', lineHeight: '1.2' }}>✕</span>
+                                                        <span style={{ color: '#94a3b8', fontWeight: 900, fontSize: '1.15rem', lineHeight: '1.2' }}>âœ•</span>
                                                     )}
                                                     <div style={{ flex: 1, color: feat.included ? '#1e293b' : '#94a3b8', fontWeight: feat.included ? 600 : 400, lineHeight: 1.35 }}>
                                                         {feat.feature_name}
@@ -583,8 +583,8 @@ export default function CandidateSubscriptions() {
                                                                 marginLeft: '6px',
                                                                 fontSize: '0.74rem',
                                                                 fontWeight: 700,
-                                                                color: feat.included ? '#0284c7' : '#94a3b8',
-                                                                background: feat.included ? '#e0f2fe' : '#f1f5f9',
+                                                                color: feat.included ? '#5b21b6' : '#94a3b8',
+                                                                background: feat.included ? '#ede9fe' : '#f1f5f9',
                                                                 padding: '2px 6px',
                                                                 borderRadius: '4px'
                                                             }}>
@@ -603,7 +603,7 @@ export default function CandidateSubscriptions() {
                     </div>
                 )}
 
-                {/* ── UPI / RAZORPAY PAYMENT MODAL ── */}
+                {/* â”€â”€ UPI / RAZORPAY PAYMENT MODAL â”€â”€ */}
                 {mockPaymentData && (
                     <PremiumPaymentModal
                         isOpen={true}

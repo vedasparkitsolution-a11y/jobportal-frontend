@@ -209,12 +209,12 @@ export default function CompanyDashboard() {
         <div style={{ background: '#f8fafc', minHeight: '100vh', paddingBottom: '60px' }}>
             <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
                 
-                {/* ── HEADER ── */}
+                {/* â”€â”€ HEADER â”€â”€ */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '36px', paddingTop: '28px', flexWrap: 'wrap', gap: '16px' }}>
                     <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                             <h1 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#1e293b', margin: '0 0 4px' }}>
-                                Hello, <span style={{ color: '#7c3aed' }}>{userData?.companyName || 'Company'} 👋</span>
+                                Hello, <span style={{ color: '#7c3aed' }}>{userData?.companyName || 'Company'} ðŸ‘‹</span>
                             </h1>
                             {isPremium ? (
                                 <span style={{
@@ -229,7 +229,7 @@ export default function CompanyDashboard() {
                                     gap: '6px',
                                     boxShadow: '0 4px 12px rgba(16, 185, 129, 0.25)'
                                 }}>
-                                    👑 {activePlanName} Active
+                                    ðŸ‘‘ {activePlanName} Active
                                 </span>
                             ) : (
                                 <span style={{
@@ -244,7 +244,7 @@ export default function CompanyDashboard() {
                                     alignItems: 'center',
                                     gap: '6px'
                                 }}>
-                                    🆓 Free Starter Tier ({postedCount}/{allowedLimit} Jobs)
+                                    ðŸ†“ Free Starter Tier ({postedCount}/{allowedLimit} Jobs)
                                 </span>
                             )}
                         </div>
@@ -260,7 +260,7 @@ export default function CompanyDashboard() {
                                 fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px',
                                 boxShadow: '0 8px 18px rgba(220, 38, 38, 0.25)'
                             }}>
-                                ⚡ Limit Reached ({quotaData.postedCount}/{quotaData.allowedLimit}) — Upgrade Plan
+                                âš¡ Limit Reached ({quotaData.postedCount}/{quotaData.allowedLimit}) â€” Upgrade Plan
                             </Link>
                         ) : (
                             <Link to="/company/post-job" style={{
@@ -276,7 +276,7 @@ export default function CompanyDashboard() {
                     </div>
                 </div>
 
-                {/* ── PLAN LIMIT REACHED ALERT BANNER ── */}
+                {/* â”€â”€ PLAN LIMIT REACHED ALERT BANNER â”€â”€ */}
                 {quotaData && !quotaData.canPostMore && (
                     <div style={{
                         background: '#fef2f2',
@@ -298,7 +298,7 @@ export default function CompanyDashboard() {
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                                 fontSize: '1.5rem', flexShrink: 0
                             }}>
-                                ⚠️
+                                âš ï¸
                             </div>
                             <div>
                                 <h4 style={{ margin: '0 0 4px', fontSize: '1.1rem', fontWeight: 800, color: '#991b1b' }}>
@@ -306,7 +306,7 @@ export default function CompanyDashboard() {
                                 </h4>
                                 <p style={{ margin: 0, color: '#b91c1c', fontSize: '0.88rem' }}>
                                     {quotaData.nextPlan ? (
-                                        <>Next recommended package: <strong>{quotaData.nextPlan.name}</strong> ({quotaData.nextPlan.posting_limit === -1 ? 'Unlimited Jobs' : `${quotaData.nextPlan.posting_limit} Jobs`} - ₹{Number(quotaData.nextPlan.price).toLocaleString()}). Upgrade now to post more jobs.</>
+                                        <>Next recommended package: <strong>{quotaData.nextPlan.name}</strong> ({quotaData.nextPlan.posting_limit === -1 ? 'Unlimited Jobs' : `${quotaData.nextPlan.posting_limit} Jobs`} - â‚¹{Number(quotaData.nextPlan.price).toLocaleString()}). Upgrade now to post more jobs.</>
                                     ) : (
                                         <>You have reached the maximum job limit for your current package. Please upgrade to post more jobs.</>
                                     )}
@@ -327,12 +327,12 @@ export default function CompanyDashboard() {
                                 whiteSpace: 'nowrap'
                             }}
                         >
-                            Upgrade to Next Package →
+                            Upgrade to Next Package â†’
                         </Link>
                     </div>
                 )}
 
-                {/* ── ACTIVE PLAN & HIRING QUOTA SECTION ── */}
+                {/* â”€â”€ ACTIVE PLAN & HIRING QUOTA SECTION â”€â”€ */}
                 <div style={{
                     background: isPremium 
                         ? 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)' 
@@ -369,7 +369,7 @@ export default function CompanyDashboard() {
                                     alignItems: 'center',
                                     gap: '5px'
                                 }}>
-                                    {isPremium ? '✓ Active Plan' : 'Free Starter Tier'}
+                                    {isPremium ? 'âœ“ Active Plan' : 'Free Starter Tier'}
                                 </span>
                                 {isPremium && subExpiryDate && (
                                     <span style={{ color: '#94a3b8', fontSize: '0.84rem' }}>
@@ -378,7 +378,7 @@ export default function CompanyDashboard() {
                                 )}
                             </div>
                             <h2 style={{ margin: '0 0 6px', fontSize: '1.75rem', fontWeight: 800, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                {isPremium ? `👑 ${activePlanName} Active` : `🆓 Free Starter Tier`}
+                                {isPremium ? `ðŸ‘‘ ${activePlanName} Active` : `ðŸ†“ Free Starter Tier`}
                             </h2>
                             <p style={{ margin: 0, color: '#cbd5e1', fontSize: '0.94rem' }}>
                                 {isPremium 
@@ -436,7 +436,7 @@ export default function CompanyDashboard() {
                                 </span>
                             </div>
                             <div style={{ fontSize: '1.55rem', fontWeight: 900, color: '#ffffff', marginBottom: '8px' }}>
-                                {postedCount} <span style={{ fontSize: '0.92rem', fontWeight: 600, color: '#94a3b8' }}>/ {isUnlimited ? '∞' : allowedLimit} Posted</span>
+                                {postedCount} <span style={{ fontSize: '0.92rem', fontWeight: 600, color: '#94a3b8' }}>/ {isUnlimited ? 'âˆž' : allowedLimit} Posted</span>
                             </div>
                             {!isUnlimited && (
                                 <div style={{ width: '100%', height: '7px', background: 'rgba(255, 255, 255, 0.15)', borderRadius: '10px', overflow: 'hidden' }}>
@@ -466,7 +466,7 @@ export default function CompanyDashboard() {
                                 <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase' }}>
                                     Candidate Contacts
                                 </span>
-                                <FiPhone style={{ color: '#38bdf8', fontSize: '1.1rem' }} />
+                                <FiPhone style={{ color: '#8b5cf6', fontSize: '1.1rem' }} />
                             </div>
                             <div style={{ fontSize: '1.55rem', fontWeight: 900, color: '#ffffff', marginBottom: '4px' }}>
                                 {contactsRemaining} <span style={{ fontSize: '0.92rem', fontWeight: 600, color: '#94a3b8' }}>Available</span>
@@ -510,8 +510,8 @@ export default function CompanyDashboard() {
                                 </span>
                                 <FiAward style={{ color: '#fbbf24', fontSize: '1.1rem' }} />
                             </div>
-                            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: isPremium ? '#38bdf8' : '#cbd5e1', marginBottom: '4px' }}>
-                                {isPremium ? '⚡ Priority Placement' : 'Standard Search'}
+                            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: isPremium ? '#8b5cf6' : '#cbd5e1', marginBottom: '4px' }}>
+                                {isPremium ? 'âš¡ Priority Placement' : 'Standard Search'}
                             </div>
                             <p style={{ margin: 0, fontSize: '0.78rem', color: '#94a3b8' }}>
                                 {isPremium ? 'Featured placement in candidate job search' : 'Standard ranking in job searches'}
@@ -519,7 +519,7 @@ export default function CompanyDashboard() {
                         </div>
                     </div>
 
-                    {/* ── NEXT PLAN RECOMMENDATION ("Next What Plan You Podanum") ── */}
+                    {/* â”€â”€ NEXT PLAN RECOMMENDATION ("Next What Plan You Podanum") â”€â”€ */}
                     {nextPlan && (
                         <div style={{
                             marginTop: '22px',
@@ -546,7 +546,7 @@ export default function CompanyDashboard() {
                                     fontSize: '1.4rem',
                                     flexShrink: 0
                                 }}>
-                                    🚀
+                                    ðŸš€
                                 </div>
                                 <div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -562,7 +562,7 @@ export default function CompanyDashboard() {
                                             Next Recommended Plan
                                         </span>
                                         <h4 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 800, color: '#ffffff' }}>
-                                            {nextPlan.name} — ₹{Number(nextPlan.price).toLocaleString('en-IN')} <span style={{ fontSize: '0.82rem', fontWeight: 500, color: '#cbd5e1' }}>({nextPlan.duration || '90 Days'})</span>
+                                            {nextPlan.name} â€” â‚¹{Number(nextPlan.price).toLocaleString('en-IN')} <span style={{ fontSize: '0.82rem', fontWeight: 500, color: '#cbd5e1' }}>({nextPlan.duration || '90 Days'})</span>
                                         </h4>
                                     </div>
                                     <p style={{ margin: '4px 0 0', color: '#cbd5e1', fontSize: '0.86rem' }}>
@@ -588,19 +588,19 @@ export default function CompanyDashboard() {
                                     whiteSpace: 'nowrap'
                                 }}
                             >
-                                Upgrade to {nextPlan.name} →
+                                Upgrade to {nextPlan.name} â†’
                             </Link>
                         </div>
                     )}
                 </div>
 
-                {/* ── STATS GRID ── */}
+                {/* â”€â”€ STATS GRID â”€â”€ */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '16px', marginBottom: '40px' }}>
                     {[
                         { label: 'Total Jobs', value: stats.jobs, color: '#64748b', icon: <FiBriefcase /> },
                         { label: 'Active Jobs', value: stats.active, color: '#7c3aed', icon: <FiBriefcase /> },
                         { label: 'Total Applications', value: stats.apps, color: '#3b82f6', icon: <FiUsers /> },
-                        { label: 'New Applications', value: stats.newApps || 0, color: '#0ea5e9', icon: <FiClock /> },
+                        { label: 'New Applications', value: stats.newApps || 0, color: '#6d28d9', icon: <FiClock /> },
                         { label: 'Suitable Candidates', value: stats.suitable || 0, color: '#059669', icon: <FiZap /> },
                         { label: 'Shortlisted', value: stats.short, color: '#8b5cf6', icon: <FiTrendingUp /> },
                         { label: 'Interviews', value: stats.interviews, color: '#f59e0b', icon: <FiClock /> },
@@ -615,7 +615,7 @@ export default function CompanyDashboard() {
                     ))}
                 </div>
 
-                {/* ── DYNAMIC EMPLOYER SUBSCRIPTION PLANS (Posted by Admin) ── */}
+                {/* â”€â”€ DYNAMIC EMPLOYER SUBSCRIPTION PLANS (Posted by Admin) â”€â”€ */}
                 <div style={{
                     marginBottom: '44px',
                     padding: '32px',
@@ -702,7 +702,7 @@ export default function CompanyDashboard() {
 
                                     <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', marginBottom: '16px' }}>
                                         <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#0f172a' }}>
-                                            {isFree ? 'Free' : `₹${Number(plan.price).toLocaleString('en-IN')}`}
+                                            {isFree ? 'Free' : `â‚¹${Number(plan.price).toLocaleString('en-IN')}`}
                                         </span>
                                         {!isFree && (
                                             <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>
@@ -748,13 +748,13 @@ export default function CompanyDashboard() {
                     </div>
                 </div>
 
-                {/* ── RECENT JOBS & APPLICANTS ── */}
+                {/* â”€â”€ RECENT JOBS & APPLICANTS â”€â”€ */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '24px', marginBottom: '40px' }}>
                     {/* Recent Jobs */}
                     <div style={{ backgroundColor: 'white', borderRadius: '24px', padding: '32px', border: '1px solid #e2e8f0' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
                             <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, color: '#1e293b' }}>Recent Postings</h3>
-                            <Link to="/company/manage-jobs" style={{ fontSize: '0.85rem', color: '#7c3aed', fontWeight: 700, textDecoration: 'none' }}>View All →</Link>
+                            <Link to="/company/manage-jobs" style={{ fontSize: '0.85rem', color: '#7c3aed', fontWeight: 700, textDecoration: 'none' }}>View All â†’</Link>
                         </div>
                         {recentJobs.length === 0 ? <p style={{ color: '#94a3b8' }}>No jobs posted yet.</p> : (
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -762,7 +762,7 @@ export default function CompanyDashboard() {
                                     <div key={job.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '16px', borderBottom: '1px solid #f1f5f9' }}>
                                         <div>
                                             <div style={{ fontWeight: 700, color: '#1e293b', fontSize: '0.95rem' }}>{job.title}</div>
-                                            <div style={{ fontSize: '0.8rem', color: '#64748b' }}>{job.jobType} • {job.location}</div>
+                                            <div style={{ fontSize: '0.8rem', color: '#64748b' }}>{job.jobType} â€¢ {job.location}</div>
                                         </div>
                                         <span style={{ fontSize: '0.75rem', padding: '4px 12px', borderRadius: '20px', background: job.status === 'open' ? '#f0fdf4' : '#fef2f2', color: job.status === 'open' ? '#16a34a' : '#dc2626', fontWeight: 700, textTransform: 'capitalize' }}>
                                             {job.status}
@@ -777,7 +777,7 @@ export default function CompanyDashboard() {
                     <div style={{ backgroundColor: 'white', borderRadius: '24px', padding: '32px', border: '1px solid #e2e8f0' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
                             <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, color: '#1e293b' }}>Latest Applicants</h3>
-                            <Link to="/company/applicants" style={{ fontSize: '0.85rem', color: '#7c3aed', fontWeight: 700, textDecoration: 'none' }}>View All →</Link>
+                            <Link to="/company/applicants" style={{ fontSize: '0.85rem', color: '#7c3aed', fontWeight: 700, textDecoration: 'none' }}>View All â†’</Link>
                         </div>
                         {recentApps.length === 0 ? <p style={{ color: '#94a3b8' }}>No applicants yet.</p> : (
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -797,7 +797,7 @@ export default function CompanyDashboard() {
                     </div>
                 </div>
 
-                {/* ── BOTTOM ACTION BUTTONS ── */}
+                {/* â”€â”€ BOTTOM ACTION BUTTONS â”€â”€ */}
                 <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center', marginTop: '32px' }}>
                     <Link to="/company/manage-jobs" style={{
                         background: 'white', color: '#1e293b', textDecoration: 'none',

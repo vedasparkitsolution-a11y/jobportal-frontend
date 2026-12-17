@@ -34,7 +34,7 @@ export default function SavedJobs() {
             <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
                 <div style={{ marginBottom: '28px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
-                        <FiBookmark style={{ color: '#0ea5e9', fontSize: '1.8rem' }} />
+                        <FiBookmark style={{ color: '#6d28d9', fontSize: '1.8rem' }} />
                         <h1 style={{ fontSize: '1.8rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>Saved Jobs</h1>
                     </div>
                     <p style={{ color: '#64748b', margin: 0 }}>Jobs you have bookmarked to review or apply later</p>

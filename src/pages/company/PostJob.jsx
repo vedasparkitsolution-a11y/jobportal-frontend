@@ -104,7 +104,7 @@ export default function PostJob() {
             id: 'q_1',
             question: 'How many years of relevant experience do you have in this domain?',
             type: 'multiple_choice',
-            options: ['Fresher / < 1 year', '1–2 years', '2–3 years', '3+ years'],
+            options: ['Fresher / < 1 year', '1â€“2 years', '2â€“3 years', '3+ years'],
             required: true
         },
         {
@@ -264,7 +264,7 @@ export default function PostJob() {
 
     // Options Arrays
     const jobTypesList = ['Full Time', 'Part Time', 'Contract', 'Internship', 'Temporary', 'Freelance'];
-    const experienceTypesList = ['Any Experience', 'Fresher Only', 'Experienced Only', '0–1 Years', '1–3 Years', '3–5 Years', '5+ Years'];
+    const experienceTypesList = ['Any Experience', 'Fresher Only', 'Experienced Only', '0â€“1 Years', '1â€“3 Years', '3â€“5 Years', '5+ Years'];
     const educationOptions = ['10th', '12th', 'Diploma', 'Any Degree', 'Bachelor\'s Degree', 'Master\'s Degree', 'Other'];
     const allBenefits = ['Health Insurance', 'PF', 'ESI', 'Paid Leave', 'Bonus', 'Performance Incentive', 'Transport', 'Food', 'Accommodation', 'Work From Home', 'Flexible Working Hours'];
     const daysOfWeek = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -370,7 +370,7 @@ export default function PostJob() {
     function getJobPayload(status = 'active') {
         const fullLocation = [city, state, country].filter(Boolean).join(', ') || 'Remote';
         const formattedSalary = minSalary && maxSalary
-            ? `₹${Number(minSalary).toLocaleString('en-IN')} - ₹${Number(maxSalary).toLocaleString('en-IN')} / ${salaryType.toLowerCase()}`
+            ? `â‚¹${Number(minSalary).toLocaleString('en-IN')} - â‚¹${Number(maxSalary).toLocaleString('en-IN')} / ${salaryType.toLowerCase()}`
             : 'Salary Negotiable';
 
         return {
@@ -463,7 +463,7 @@ export default function PostJob() {
         if (e) e.preventDefault();
         if (quotaData && !quotaData.canPostMore) {
             setErrorMsg(
-                `⚠️ Plan limit reached! You have already posted ${quotaData.postedCount} of ${quotaData.allowedLimit} jobs allowed under your "${quotaData.activePlanName}" plan. Please upgrade your subscription to post more jobs.`
+                `âš ï¸ Plan limit reached! You have already posted ${quotaData.postedCount} of ${quotaData.allowedLimit} jobs allowed under your "${quotaData.activePlanName}" plan. Please upgrade your subscription to post more jobs.`
             );
             setIsUpgradeModalOpen(true);
             return;
@@ -497,7 +497,7 @@ export default function PostJob() {
 
         if (quotaData && !quotaData.canPostMore) {
             setErrorMsg(
-                `⚠️ Plan limit reached! You have reached your limit of ${quotaData.allowedLimit} jobs on your "${quotaData.activePlanName}" plan. Next package: ${quotaData.nextPlan?.name || 'Unlimited Super Recruiter'}. Please upgrade your plan to post more jobs.`
+                `âš ï¸ Plan limit reached! You have reached your limit of ${quotaData.allowedLimit} jobs on your "${quotaData.activePlanName}" plan. Next package: ${quotaData.nextPlan?.name || 'Unlimited Super Recruiter'}. Please upgrade your plan to post more jobs.`
             );
             setIsUpgradeModalOpen(true);
             return;
@@ -514,7 +514,7 @@ export default function PostJob() {
         try {
             const payload = getJobPayload('active');
             const createdId = await createJob(payload);
-            setSuccessMsg('🎉 Job Posted Successfully! Candidates can now search and apply.');
+            setSuccessMsg('ðŸŽ‰ Job Posted Successfully! Candidates can now search and apply.');
             setTimeout(() => navigate('/company/manage-jobs'), 1600);
         } catch (err) {
             console.error('Job publishing error:', err);
@@ -545,7 +545,7 @@ export default function PostJob() {
                         </button>
                         {quotaData && !quotaData.canPostMore ? (
                             <button type="button" onClick={() => setIsUpgradeModalOpen(true)} className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '10px 24px', background: '#dc2626', borderColor: '#dc2626' }}>
-                                ⚡ Limit Reached ({quotaData.postedCount}/{quotaData.allowedLimit}) — Upgrade Plan
+                                âš¡ Limit Reached ({quotaData.postedCount}/{quotaData.allowedLimit}) â€” Upgrade Plan
                             </button>
                         ) : (
                             <button type="button" onClick={handlePublish} className="btn btn-primary" disabled={loading} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '10px 24px' }}>
@@ -589,7 +589,7 @@ export default function PostJob() {
                                         borderRadius: '12px',
                                         textTransform: 'uppercase'
                                     }}>
-                                        {quotaData?.isPremium ? '👑 Premium Active' : '🆓 Free Starter Tier'}
+                                        {quotaData?.isPremium ? 'ðŸ‘‘ Premium Active' : 'ðŸ†“ Free Starter Tier'}
                                     </span>
                                     <strong style={{ color: '#0f172a', fontSize: '1.15rem', fontWeight: 800 }}>
                                         {quotaData?.activePlanName || 'Free Starter'} Plan
@@ -598,12 +598,12 @@ export default function PostJob() {
                                 <div style={{ fontSize: '0.9rem', color: '#475569' }}>
                                     {quotaData?.isUnlimited ? (
                                         <span style={{ color: '#059669', fontWeight: 700 }}>
-                                            🚀 Unlimited Job Postings Allowed under this plan
+                                            ðŸš€ Unlimited Job Postings Allowed under this plan
                                         </span>
                                     ) : (
                                         <span>
                                             Posting Limit: <strong>{quotaData?.postedCount ?? 0} of {quotaData?.allowedLimit ?? 3} Jobs Used</strong>
-                                            {' • '}
+                                            {' â€¢ '}
                                             <span style={{ color: (quotaData && !quotaData.canPostMore) ? '#dc2626' : '#059669', fontWeight: 700 }}>
                                                 {quotaData?.remainingJobs ?? Math.max(0, 3 - (quotaData?.postedCount || 0))} Jobs Remaining
                                             </span>
@@ -632,7 +632,7 @@ export default function PostJob() {
                                         gap: '6px'
                                     }}
                                 >
-                                    ⚡ Upgrade to Post More Jobs →
+                                    âš¡ Upgrade to Post More Jobs â†’
                                 </Link>
                             ) : (
                                 <Link
@@ -652,7 +652,7 @@ export default function PostJob() {
                                         gap: '6px'
                                     }}
                                 >
-                                    Compare All Plans &amp; Quotas →
+                                    Compare All Plans &amp; Quotas â†’
                                 </Link>
                             )}
                         </div>
@@ -701,10 +701,10 @@ export default function PostJob() {
                                     borderRadius: '6px',
                                     textTransform: 'uppercase'
                                 }}>
-                                    ★ Next Recommended Package
+                                    â˜… Next Recommended Package
                                 </span>
                                 <span style={{ fontSize: '0.88rem', color: '#1e293b', fontWeight: 600 }}>
-                                    <strong>{quotaData.nextPlan.name}</strong> ({quotaData.nextPlan.posting_limit === -1 ? 'Unlimited Jobs' : `${quotaData.nextPlan.posting_limit} Jobs`} • ₹{Number(quotaData.nextPlan.price).toLocaleString()})
+                                    <strong>{quotaData.nextPlan.name}</strong> ({quotaData.nextPlan.posting_limit === -1 ? 'Unlimited Jobs' : `${quotaData.nextPlan.posting_limit} Jobs`} â€¢ â‚¹{Number(quotaData.nextPlan.price).toLocaleString()})
                                 </span>
                             </div>
                             <Link
@@ -719,7 +719,7 @@ export default function PostJob() {
                                     gap: '4px'
                                 }}
                             >
-                                Upgrade to {quotaData.nextPlan.name} →
+                                Upgrade to {quotaData.nextPlan.name} â†’
                             </Link>
                         </div>
                     )}
@@ -777,7 +777,7 @@ export default function PostJob() {
                                             transition: 'all 0.2s', textAlign: 'center'
                                         }}
                                     >
-                                        {type} {jobType === type && '✓'}
+                                        {type} {jobType === type && 'âœ“'}
                                     </button>
                                 ))}
                             </div>
@@ -916,7 +916,7 @@ export default function PostJob() {
                                             fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px'
                                         }}
                                     >
-                                        {detectingGps ? 'Locating...' : '📍 Auto-Detect Office GPS'}
+                                        {detectingGps ? 'Locating...' : 'ðŸ“ Auto-Detect Office GPS'}
                                     </button>
                                 </div>
 
@@ -1036,7 +1036,7 @@ export default function PostJob() {
                                                 fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer'
                                             }}
                                         >
-                                            {edu} {isSelected && '✓'}
+                                            {edu} {isSelected && 'âœ“'}
                                         </button>
                                     );
                                 })}
@@ -1099,11 +1099,11 @@ export default function PostJob() {
 
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginBottom: '20px' }}>
                             <div>
-                                <label style={labelStyle}>Minimum Salary (₹) *</label>
+                                <label style={labelStyle}>Minimum Salary (â‚¹) *</label>
                                 <input type="number" style={inputStyle} value={minSalary} onChange={e => setMinSalary(e.target.value)} placeholder="15000" required />
                             </div>
                             <div>
-                                <label style={labelStyle}>Maximum Salary (₹) *</label>
+                                <label style={labelStyle}>Maximum Salary (â‚¹) *</label>
                                 <input type="number" style={inputStyle} value={maxSalary} onChange={e => setMaxSalary(e.target.value)} placeholder="35000" required />
                             </div>
                             <div>
@@ -1209,8 +1209,8 @@ export default function PostJob() {
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                                 <label style={labelStyle}>Working Days</label>
                                 <div style={{ display: 'flex', gap: '8px' }}>
-                                    <button type="button" onClick={handleSelectWeekdays} style={shortcutBtnStyle}>Monday–Friday</button>
-                                    <button type="button" onClick={handleSelectMondayToSaturday} style={shortcutBtnStyle}>Monday–Saturday</button>
+                                    <button type="button" onClick={handleSelectWeekdays} style={shortcutBtnStyle}>Mondayâ€“Friday</button>
+                                    <button type="button" onClick={handleSelectMondayToSaturday} style={shortcutBtnStyle}>Mondayâ€“Saturday</button>
                                 </div>
                             </div>
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -1229,7 +1229,7 @@ export default function PostJob() {
                                                 fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer'
                                             }}
                                         >
-                                            {day} {isSel && '✓'}
+                                            {day} {isSel && 'âœ“'}
                                         </button>
                                     );
                                 })}
@@ -1284,7 +1284,7 @@ export default function PostJob() {
                             <div>
                                 <h4 style={{ margin: '0 0 4px', fontSize: '1.2rem', fontWeight: 800, color: '#1e293b' }}>{companyName}</h4>
                                 <p style={{ margin: '0 0 6px', fontSize: '0.88rem', color: '#64748b' }}>
-                                    Recruiter: <strong>{contactPersonName}</strong> • Phone: <strong>{companyPhone}</strong> • Email: <strong>{companyEmail}</strong>
+                                    Recruiter: <strong>{contactPersonName}</strong> â€¢ Phone: <strong>{companyPhone}</strong> â€¢ Email: <strong>{companyEmail}</strong>
                                 </p>
                                 <p style={{ margin: 0, fontSize: '0.82rem', color: '#475569', fontStyle: 'italic' }}>"{aboutCompany.substring(0, 150)}..."</p>
                             </div>
@@ -1303,8 +1303,8 @@ export default function PostJob() {
                                 <select style={{ ...inputStyle, height: '46px', padding: '0 14px', boxSizing: 'border-box' }} value={hiringTimeline} onChange={e => setHiringTimeline(e.target.value)}>
                                     <option value="Immediately">Immediately</option>
                                     <option value="Within 1 Week">Within 1 Week</option>
-                                    <option value="1–2 Weeks">1–2 Weeks</option>
-                                    <option value="2–4 Weeks">2–4 Weeks</option>
+                                    <option value="1â€“2 Weeks">1â€“2 Weeks</option>
+                                    <option value="2â€“4 Weeks">2â€“4 Weeks</option>
                                     <option value="Within 1 Month">Within 1 Month</option>
                                     <option value="More than 1 Month">More than 1 Month</option>
                                 </select>
@@ -1339,7 +1339,7 @@ export default function PostJob() {
                                                 whiteSpace: 'nowrap', boxSizing: 'border-box'
                                             }}
                                         >
-                                            {prio === 'Urgent' ? '🔥 Urgent Hiring' : 'Normal'}
+                                            {prio === 'Urgent' ? 'ðŸ”¥ Urgent Hiring' : 'Normal'}
                                         </button>
                                     ))}
                                 </div>
@@ -1372,7 +1372,7 @@ export default function PostJob() {
                                                 fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer'
                                             }}
                                         >
-                                            {ben} {isSel && '✓'}
+                                            {ben} {isSel && 'âœ“'}
                                         </button>
                                     );
                                 })}
@@ -1408,7 +1408,7 @@ export default function PostJob() {
                                     <FiHelpCircle style={{ color: '#7c3aed' }} /> 10. Application Screening Questions
                                 </h3>
                                 <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748b' }}>
-                                    Add 3–5 short questions candidates must answer when clicking "Apply Now". If not customized, questions will be auto-generated based on role requirements.
+                                    Add 3â€“5 short questions candidates must answer when clicking "Apply Now". If not customized, questions will be auto-generated based on role requirements.
                                 </p>
                             </div>
                             <div style={{ display: 'flex', gap: '8px' }}>
@@ -1418,7 +1418,7 @@ export default function PostJob() {
                                     className="btn btn-secondary"
                                     style={{ fontSize: '0.82rem', padding: '8px 14px', background: '#f5f3ff', color: '#7c3aed', borderColor: '#ddd6fe' }}
                                 >
-                                    ✨ Auto-Generate Suggestions
+                                    âœ¨ Auto-Generate Suggestions
                                 </button>
                                 <button
                                     type="button"
@@ -1445,7 +1445,7 @@ export default function PostJob() {
                                 >
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', gap: '12px' }}>
                                         <span style={{ fontWeight: 800, color: '#7c3aed', fontSize: '0.85rem' }}>
-                                            Question #{qIdx + 1} {q.isAvailability && <span style={{ color: '#0ea5e9', fontWeight: 600 }}>(Candidate Availability)</span>}
+                                            Question #{qIdx + 1} {q.isAvailability && <span style={{ color: '#6d28d9', fontWeight: 600 }}>(Candidate Availability)</span>}
                                         </span>
                                         <button
                                             type="button"
@@ -1631,7 +1631,7 @@ export default function PostJob() {
 
                             {quotaData && !quotaData.canPostMore ? (
                                 <button type="button" onClick={() => setIsUpgradeModalOpen(true)} className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 32px', fontSize: '1rem', fontWeight: 800, background: '#dc2626', borderColor: '#dc2626' }}>
-                                    ⚡ Free Limit Reached ({quotaData.postedCount}/{quotaData.allowedLimit}) — Upgrade Plan
+                                    âš¡ Free Limit Reached ({quotaData.postedCount}/{quotaData.allowedLimit}) â€” Upgrade Plan
                                 </button>
                             ) : (
                                 <button type="submit" className="btn btn-primary" disabled={loading} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 32px', fontSize: '1rem', fontWeight: 800 }}>
@@ -1643,12 +1643,12 @@ export default function PostJob() {
 
                 </form>
 
-                {/* ── JOB PREVIEW MODAL MOCKUP (Requirement 14) ── */}
+                {/* â”€â”€ JOB PREVIEW MODAL MOCKUP (Requirement 14) â”€â”€ */}
                 {isPreviewOpen && (
                     <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.7)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1200, padding: '20px' }}>
                         <div style={{ background: '#ffffff', borderRadius: '24px', width: '100%', maxWidth: '800px', maxHeight: '90vh', overflowY: 'auto', border: '1px solid #e2e8f0', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)' }}>
                             <div style={{ padding: '20px 24px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, background: 'white', zIndex: 10 }}>
-                                <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>👁️ Job Listing Preview (Candidate View)</h3>
+                                <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>ðŸ‘ï¸ Job Listing Preview (Candidate View)</h3>
                                 <button onClick={() => setIsPreviewOpen(false)} style={{ border: 'none', background: '#f1f5f9', borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer' }}>
                                     <FiX size={18} />
                                 </button>
@@ -1665,7 +1665,7 @@ export default function PostJob() {
                                             <h2 style={{ margin: 0, fontSize: '1.6rem', fontWeight: 800, color: '#0f172a' }}>{jobTitle || 'Job Title'}</h2>
                                             {hiringPriority === 'Urgent' && (
                                                 <span style={{ background: '#fef2f2', color: '#ef4444', border: '1px solid #fecaca', padding: '2px 10px', borderRadius: '16px', fontSize: '0.75rem', fontWeight: 800 }}>
-                                                    🔥 Urgent Hiring
+                                                    ðŸ”¥ Urgent Hiring
                                                 </span>
                                             )}
                                         </div>
@@ -1677,7 +1677,7 @@ export default function PostJob() {
                                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px', background: '#f8fafc', padding: '16px', borderRadius: '16px', marginBottom: '24px' }}>
                                     <div><span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 700 }}>Job Type</span><p style={previewValStyle}>{jobType}</p></div>
                                     <div><span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 700 }}>Location</span><p style={previewValStyle}>{city || 'Remote'} ({locationType})</p></div>
-                                    <div><span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 700 }}>Salary</span><p style={previewValStyle}>₹{Number(minSalary).toLocaleString('en-IN')} - ₹{Number(maxSalary).toLocaleString('en-IN')}</p></div>
+                                    <div><span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 700 }}>Salary</span><p style={previewValStyle}>â‚¹{Number(minSalary).toLocaleString('en-IN')} - â‚¹{Number(maxSalary).toLocaleString('en-IN')}</p></div>
                                     <div><span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 700 }}>Experience</span><p style={previewValStyle}>{experienceType}</p></div>
                                 </div>
 
@@ -1685,7 +1685,7 @@ export default function PostJob() {
                                     <h4 style={previewHeaderStyle}>Required Skills</h4>
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                                         {requiredSkills.map(s => (
-                                            <span key={s} style={{ background: '#e0f2fe', color: '#0369a1', padding: '4px 12px', borderRadius: '16px', fontSize: '0.82rem', fontWeight: 700 }}>{s}</span>
+                                            <span key={s} style={{ background: '#ede9fe', color: '#5b21b6', padding: '4px 12px', borderRadius: '16px', fontSize: '0.82rem', fontWeight: 700 }}>{s}</span>
                                         ))}
                                     </div>
                                 </div>
@@ -1718,7 +1718,7 @@ export default function PostJob() {
                     </div>
                 )}
 
-                {/* ── JOB LIMIT REACHED UPGRADE MODAL (Requirement) ── */}
+                {/* â”€â”€ JOB LIMIT REACHED UPGRADE MODAL (Requirement) â”€â”€ */}
                 {isUpgradeModalOpen && (
                     <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(5px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1300, padding: '20px' }}>
                         <div style={{ background: '#ffffff', borderRadius: '24px', width: '100%', maxWidth: '620px', padding: '32px', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)', textAlign: 'center' }}>
@@ -1727,7 +1727,7 @@ export default function PostJob() {
                             </div>
 
                             <h2 style={{ margin: '0 0 8px', fontSize: '1.5rem', fontWeight: 900, color: '#dc2626' }}>
-                                ⚠️ Job Posting Limit Reached!
+                                âš ï¸ Job Posting Limit Reached!
                             </h2>
 
                             <p style={{ color: '#475569', fontSize: '0.95rem', marginBottom: '20px', lineHeight: 1.5 }}>
@@ -1751,14 +1751,14 @@ export default function PostJob() {
                                             Next Recommended Package
                                         </span>
                                         <span style={{ fontSize: '1.35rem', fontWeight: 900, color: '#0f172a' }}>
-                                            ₹{Number(quotaData.nextPlan.price).toLocaleString()}
+                                            â‚¹{Number(quotaData.nextPlan.price).toLocaleString()}
                                         </span>
                                     </div>
                                     <h4 style={{ margin: '0 0 4px', fontSize: '1.2rem', fontWeight: 900, color: '#065f46' }}>
                                         {quotaData.nextPlan.name}
                                     </h4>
                                     <p style={{ margin: 0, fontSize: '0.86rem', color: '#166534' }}>
-                                        💼 {quotaData.nextPlan.posting_limit === -1 ? 'Unlimited Job Postings' : `${quotaData.nextPlan.posting_limit} Job Postings`} • ⏰ {quotaData.nextPlan.duration}
+                                        ðŸ’¼ {quotaData.nextPlan.posting_limit === -1 ? 'Unlimited Job Postings' : `${quotaData.nextPlan.posting_limit} Job Postings`} â€¢ â° {quotaData.nextPlan.duration}
                                     </p>
                                 </div>
                             )}
@@ -1776,7 +1776,7 @@ export default function PostJob() {
                                     onClick={() => navigate('/company/subscriptions')}
                                     style={{ padding: '12px 28px', borderRadius: '12px', border: 'none', background: 'linear-gradient(135deg, #7c3aed, #6d28d9)', color: '#fff', fontWeight: 800, fontSize: '0.95rem', cursor: 'pointer', boxShadow: '0 4px 15px rgba(124, 58, 237, 0.3)' }}
                                 >
-                                    View Packages & Upgrade Now →
+                                    View Packages & Upgrade Now â†’
                                 </button>
                             </div>
                         </div>

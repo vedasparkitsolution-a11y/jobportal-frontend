@@ -129,7 +129,7 @@ function JobDetailsContent() {
             });
 
             setApplied(true);
-            setMessage('🎉 Application submitted successfully!');
+            setMessage('ðŸŽ‰ Application submitted successfully!');
         } catch (err) {
             setMessage(err.message || 'Failed to submit application. Please try again.');
             throw err;
@@ -151,7 +151,7 @@ function JobDetailsContent() {
         return (
             <div style={{ background: '#f8fafc', minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}>
                 <div style={{ background: 'white', padding: '40px 32px', borderRadius: '24px', border: '1px solid #e2e8f0', textAlign: 'center', maxWidth: '480px' }}>
-                    <FiInfo size={48} style={{ color: '#0ea5e9', marginBottom: '16px' }} />
+                    <FiInfo size={48} style={{ color: '#6d28d9', marginBottom: '16px' }} />
                     <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a', margin: '0 0 8px' }}>Job Posting Not Found</h3>
                     <p style={{ color: '#64748b', marginBottom: '20px' }}>The job listing you are looking for might have been closed, expired, or removed.</p>
                     <Link to="/jobs" className="btn btn-primary">Browse All Jobs</Link>
@@ -285,7 +285,7 @@ function JobDetailsContent() {
                                     </h1>
                                     {(job.hiring_priority === 'Urgent' || job.hiringPriority === 'Urgent') && (
                                         <span style={{ background: '#fef2f2', color: '#ef4444', border: '1px solid #fecaca', padding: '3px 12px', borderRadius: '16px', fontSize: '0.78rem', fontWeight: 800 }}>
-                                            🔥 Urgent Hiring
+                                            ðŸ”¥ Urgent Hiring
                                         </span>
                                     )}
                                 </div>
@@ -308,7 +308,7 @@ function JobDetailsContent() {
                     {/* TOP SUMMARY TILES GRID */}
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px', background: '#f8fafc', padding: '20px', borderRadius: '20px', border: '1px solid #e2e8f0', marginBottom: '24px' }}>
                         <div>
-                            <span style={tileLabelStyle}><FiMapPin style={{ color: '#0ea5e9' }} /> Location & Mode</span>
+                            <span style={tileLabelStyle}><FiMapPin style={{ color: '#6d28d9' }} /> Location & Mode</span>
                             <div style={tileValStyle}>{job.job_location || job.location || 'Remote'} ({job.location_type || 'On-site'})</div>
                         </div>
                         <div>
@@ -332,25 +332,25 @@ function JobDetailsContent() {
                     {/* KEY DETAILS BADGES */}
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
                         {job.education && (
-                            <span style={badgeStyle('#e0f2fe', '#0369a1')}>🎓 Qualification: {job.education}</span>
+                            <span style={badgeStyle('#ede9fe', '#5b21b6')}>ðŸŽ“ Qualification: {job.education}</span>
                         )}
                         {job.gender_preference && job.gender_preference !== 'Any' && (
-                            <span style={badgeStyle('#fbcfe8', '#9d174d')}>👤 Gender: {job.gender_preference}</span>
+                            <span style={badgeStyle('#fbcfe8', '#9d174d')}>ðŸ‘¤ Gender: {job.gender_preference}</span>
                         )}
                         {job.notice_period && (
-                            <span style={badgeStyle('#fef3c7', '#b45309')}>⏳ Notice Period: {job.notice_period}</span>
+                            <span style={badgeStyle('#fef3c7', '#b45309')}>â³ Notice Period: {job.notice_period}</span>
                         )}
                         {job.joining_date && (
-                            <span style={badgeStyle('#dcfce7', '#15803d')}>📅 Joining Date: {job.joining_date}</span>
+                            <span style={badgeStyle('#dcfce7', '#15803d')}>ðŸ“… Joining Date: {job.joining_date}</span>
                         )}
                         {job.hiring_timeline && (
-                            <span style={badgeStyle('#f3e8ff', '#7e22ce')}>⚡ Timeline: {job.hiring_timeline}</span>
+                            <span style={badgeStyle('#f3e8ff', '#7e22ce')}>âš¡ Timeline: {job.hiring_timeline}</span>
                         )}
                     </div>
                 </div>
 
                 {message && (
-                    <div style={{ padding: '16px 20px', borderRadius: '16px', background: message.includes('success') || message.includes('🎉') ? '#f0fdf4' : '#fef2f2', border: `1.5px solid ${message.includes('success') || message.includes('🎉') ? '#86efac' : '#fca5a5'}`, color: message.includes('success') || message.includes('🎉') ? '#166534' : '#991b1b', fontWeight: 700, marginBottom: '24px' }}>
+                    <div style={{ padding: '16px 20px', borderRadius: '16px', background: message.includes('success') || message.includes('ðŸŽ‰') ? '#f0fdf4' : '#fef2f2', border: `1.5px solid ${message.includes('success') || message.includes('ðŸŽ‰') ? '#86efac' : '#fca5a5'}`, color: message.includes('success') || message.includes('ðŸŽ‰') ? '#166534' : '#991b1b', fontWeight: 700, marginBottom: '24px' }}>
                         {message}
                     </div>
                 )}
@@ -499,7 +499,7 @@ function JobDetailsContent() {
                     ) : applied ? (
                         <div style={{ background: '#f0fdf4', border: '1.5px solid #86efac', borderRadius: '16px', padding: '20px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
                             <div>
-                                <h4 style={{ margin: '0 0 4px', fontSize: '1.1rem', fontWeight: 800, color: '#166534' }}>You have applied for this position ✓</h4>
+                                <h4 style={{ margin: '0 0 4px', fontSize: '1.1rem', fontWeight: 800, color: '#166534' }}>You have applied for this position âœ“</h4>
                                 <p style={{ margin: 0, fontSize: '0.88rem', color: '#15803d' }}>Your application has been received and is under recruiter review.</p>
                             </div>
                             <button className="btn btn-secondary btn-sm" onClick={() => navigate('/jobseeker/applications')} style={{ fontWeight: 700 }}>

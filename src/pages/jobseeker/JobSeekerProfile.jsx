@@ -256,7 +256,7 @@ export default function JobSeekerProfile() {
         <CandidateSidebar>
             <div style={{ maxWidth: '1120px', margin: '0 auto', paddingBottom: '60px' }}>
                 
-                {/* ── TOP HEADER CARD (PROFILE HERO) ── */}
+                {/* â”€â”€ TOP HEADER CARD (PROFILE HERO) â”€â”€ */}
                 <div style={{
                     background: '#ffffff',
                     borderRadius: '20px',
@@ -342,13 +342,13 @@ export default function JobSeekerProfile() {
 
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '0.85rem', color: '#475569' }}>
                             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                <FiMapPin style={{ color: '#0ea5e9' }} /> {profile.address}
+                                <FiMapPin style={{ color: '#6d28d9' }} /> {profile.address}
                             </span>
                             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                <FiUser style={{ color: '#0ea5e9' }} /> {profile.gender}
+                                <FiUser style={{ color: '#6d28d9' }} /> {profile.gender}
                             </span>
                             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                <FiBook style={{ color: '#0ea5e9' }} /> {profile.dob}
+                                <FiBook style={{ color: '#6d28d9' }} /> {profile.dob}
                             </span>
                         </div>
 
@@ -393,7 +393,7 @@ export default function JobSeekerProfile() {
                                     </div>
                                 ))
                             ) : (
-                                <p style={{ margin: 0, fontSize: '0.85rem', color: '#78350f', fontWeight: 600 }}>🎉 Your candidate profile is fully complete!</p>
+                                <p style={{ margin: 0, fontSize: '0.85rem', color: '#78350f', fontWeight: 600 }}>ðŸŽ‰ Your candidate profile is fully complete!</p>
                             )}
 
                             <button
@@ -428,7 +428,7 @@ export default function JobSeekerProfile() {
                     </div>
                 )}
 
-                {/* ── PROFILE TAB BAR ── */}
+                {/* â”€â”€ PROFILE TAB BAR â”€â”€ */}
                 <div style={{ display: 'flex', borderBottom: '2px solid #e2e8f0', marginBottom: '24px' }}>
                     <button
                         onClick={() => setActiveTab('view_edit')}
@@ -436,8 +436,8 @@ export default function JobSeekerProfile() {
                             padding: '12px 24px',
                             background: 'none',
                             border: 'none',
-                            borderBottom: activeTab === 'view_edit' ? '3px solid #0ea5e9' : '3px solid transparent',
-                            color: activeTab === 'view_edit' ? '#0ea5e9' : '#64748b',
+                            borderBottom: activeTab === 'view_edit' ? '3px solid #6d28d9' : '3px solid transparent',
+                            color: activeTab === 'view_edit' ? '#6d28d9' : '#64748b',
                             fontWeight: 700,
                             fontSize: '1rem',
                             cursor: 'pointer',
@@ -452,8 +452,8 @@ export default function JobSeekerProfile() {
                             padding: '12px 24px',
                             background: 'none',
                             border: 'none',
-                            borderBottom: activeTab === 'activity' ? '3px solid #0ea5e9' : '3px solid transparent',
-                            color: activeTab === 'activity' ? '#0ea5e9' : '#64748b',
+                            borderBottom: activeTab === 'activity' ? '3px solid #6d28d9' : '3px solid transparent',
+                            color: activeTab === 'activity' ? '#6d28d9' : '#64748b',
                             fontWeight: 700,
                             fontSize: '1rem',
                             cursor: 'pointer',
@@ -465,7 +465,7 @@ export default function JobSeekerProfile() {
                     </button>
                 </div>
 
-                {/* ── TAB 1: VIEW & EDIT ── */}
+                {/* â”€â”€ TAB 1: VIEW & EDIT â”€â”€ */}
                 {activeTab === 'view_edit' && (
                     <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: '28px', alignItems: 'start' }}>
 
@@ -490,8 +490,8 @@ export default function JobSeekerProfile() {
                                             padding: '8px 12px',
                                             borderRadius: '8px',
                                             border: 'none',
-                                            background: activeQuickLink === link.id ? '#f0f9ff' : 'transparent',
-                                            color: activeQuickLink === link.id ? '#0ea5e9' : '#475569',
+                                            background: activeQuickLink === link.id ? '#f5f3ff' : 'transparent',
+                                            color: activeQuickLink === link.id ? '#6d28d9' : '#475569',
                                             fontWeight: activeQuickLink === link.id ? 700 : 500,
                                             fontSize: '0.88rem',
                                             cursor: 'pointer',
@@ -552,7 +552,7 @@ export default function JobSeekerProfile() {
                                                     {edu.year}
                                                 </p>
                                                 {edu.grade && (
-                                                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0284c7', background: '#e0f2fe', padding: '2px 8px', borderRadius: '6px' }}>
+                                                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#5b21b6', background: '#ede9fe', padding: '2px 8px', borderRadius: '6px' }}>
                                                         {edu.grade}
                                                     </span>
                                                 )}
@@ -629,7 +629,7 @@ export default function JobSeekerProfile() {
                                                 </h4>
                                                 <button onClick={() => handleDeleteItem('internships', intern.id)} style={{ ...iconBtnStyle, color: '#ef4444' }}><FiX size={14} /></button>
                                             </div>
-                                            <p style={{ margin: '0 0 6px 0', fontSize: '0.82rem', color: '#0ea5e9', fontWeight: 600 }}>{intern.duration}</p>
+                                            <p style={{ margin: '0 0 6px 0', fontSize: '0.82rem', color: '#6d28d9', fontWeight: 600 }}>{intern.duration}</p>
                                             {intern.description && <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569' }}>{intern.description}</p>}
                                         </div>
                                     ))}
@@ -653,8 +653,8 @@ export default function JobSeekerProfile() {
                                             </div>
                                             <p style={{ margin: '0 0 8px 0', fontSize: '0.88rem', color: '#475569' }}>{proj.description}</p>
                                             {proj.link && (
-                                                <a href={proj.link} target="_blank" rel="noreferrer" style={{ fontSize: '0.82rem', color: '#0ea5e9', fontWeight: 600, textDecoration: 'none' }}>
-                                                    🔗 View Project Link
+                                                <a href={proj.link} target="_blank" rel="noreferrer" style={{ fontSize: '0.82rem', color: '#6d28d9', fontWeight: 600, textDecoration: 'none' }}>
+                                                    ðŸ”— View Project Link
                                                 </a>
                                             )}
                                         </div>
@@ -688,7 +688,7 @@ export default function JobSeekerProfile() {
                                         <div key={acc.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #f1f5f9', paddingBottom: '8px' }}>
                                             <div>
                                                 <h4 style={{ margin: '0 0 2px 0', fontSize: '0.92rem', fontWeight: 700, color: '#0f172a' }}>{acc.title}</h4>
-                                                <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>{acc.issuer} • {acc.details}</p>
+                                                <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>{acc.issuer} â€¢ {acc.details}</p>
                                             </div>
                                             <button onClick={() => handleDeleteItem('accomplishments', acc.id)} style={{ ...iconBtnStyle, color: '#ef4444' }}><FiX size={14} /></button>
                                         </div>
@@ -779,7 +779,7 @@ export default function JobSeekerProfile() {
                                     }}>
                                         <div>
                                             <h4 style={{ margin: '0 0 4px 0', fontSize: '0.92rem', fontWeight: 700, color: '#0f172a' }}>
-                                                📄 {profile.name}_Resume.pdf
+                                                ðŸ“„ {profile.name}_Resume.pdf
                                             </h4>
                                             <span style={{ fontSize: '0.78rem', color: '#64748b' }}>Uploaded on active account</span>
                                         </div>
@@ -793,11 +793,11 @@ export default function JobSeekerProfile() {
                                         </div>
                                     </div>
                                 ) : (
-                                    <div style={{ border: '2px dashed #0ea5e9', borderRadius: '12px', padding: '24px', textAlign: 'center', background: '#f0f9ff' }}>
-                                        <FiUpload size={28} style={{ color: '#0ea5e9', marginBottom: '8px' }} />
+                                    <div style={{ border: '2px dashed #6d28d9', borderRadius: '12px', padding: '24px', textAlign: 'center', background: '#f5f3ff' }}>
+                                        <FiUpload size={28} style={{ color: '#6d28d9', marginBottom: '8px' }} />
                                         <p style={{ margin: '0 0 8px 0', fontWeight: 700, color: '#0f172a' }}>Upload PDF Resume</p>
                                         <input type="file" accept=".pdf" onChange={handleResumeChange} disabled={isParsing} style={{ display: 'block', margin: '0 auto' }} />
-                                        {isParsing && <p style={{ color: '#0ea5e9', fontWeight: 700, marginTop: '8px' }}>Parsing resume skills and auto-filling profile...</p>}
+                                        {isParsing && <p style={{ color: '#6d28d9', fontWeight: 700, marginTop: '8px' }}>Parsing resume skills and auto-filling profile...</p>}
                                     </div>
                                 )}
 
@@ -815,19 +815,19 @@ export default function JobSeekerProfile() {
                     </div>
                 )}
 
-                {/* ── TAB 2: ACTIVITY INSIGHTS ── */}
+                {/* â”€â”€ TAB 2: ACTIVITY INSIGHTS â”€â”€ */}
                 {activeTab === 'activity' && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
                             <div style={statCardStyle}>
                                 <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>Profile Views</span>
-                                <h3 style={{ margin: '8px 0 0 0', fontSize: '1.8rem', fontWeight: 800, color: '#0ea5e9' }}>148</h3>
-                                <small style={{ color: '#10b981', fontWeight: 700 }}>↑ +24% this week</small>
+                                <h3 style={{ margin: '8px 0 0 0', fontSize: '1.8rem', fontWeight: 800, color: '#6d28d9' }}>148</h3>
+                                <small style={{ color: '#10b981', fontWeight: 700 }}>â†‘ +24% this week</small>
                             </div>
                             <div style={statCardStyle}>
                                 <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>Search Appearances</span>
-                                <h3 style={{ margin: '8px 0 0 0', fontSize: '1.8rem', fontWeight: 800, color: '#0284c7' }}>312</h3>
-                                <small style={{ color: '#10b981', fontWeight: 700 }}>↑ Top 5% in Chennai</small>
+                                <h3 style={{ margin: '8px 0 0 0', fontSize: '1.8rem', fontWeight: 800, color: '#5b21b6' }}>312</h3>
+                                <small style={{ color: '#10b981', fontWeight: 700 }}>â†‘ Top 5% in Chennai</small>
                             </div>
                             <div style={statCardStyle}>
                                 <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>Recruiter Actions</span>
@@ -888,7 +888,7 @@ const cardTitleStyle = {
 const editBtnStyle = {
     background: 'none',
     border: 'none',
-    color: '#0ea5e9',
+    color: '#6d28d9',
     cursor: 'pointer',
     padding: '4px'
 };
@@ -896,7 +896,7 @@ const editBtnStyle = {
 const addBtnStyle = {
     background: 'none',
     border: 'none',
-    color: '#0ea5e9',
+    color: '#6d28d9',
     fontWeight: 700,
     fontSize: '0.95rem',
     cursor: 'pointer',

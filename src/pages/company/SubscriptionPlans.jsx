@@ -150,9 +150,9 @@ export default function SubscriptionPlans() {
                         const verifyData = await verifyRes.json();
                         if (verifyRes.ok) {
                             if (addToast) {
-                                addToast(verifyData.message || `🎉 Payment successful! Plan "${planDisplayName}" is now active!`, 'success');
+                                addToast(verifyData.message || `ðŸŽ‰ Payment successful! Plan "${planDisplayName}" is now active!`, 'success');
                             } else {
-                                alert(verifyData.message || `🎉 Payment successful! Plan "${planDisplayName}" is now active!`);
+                                alert(verifyData.message || `ðŸŽ‰ Payment successful! Plan "${planDisplayName}" is now active!`);
                             }
                             await fetchPlansAndStatus();
                             navigate('/company');
@@ -212,7 +212,7 @@ export default function SubscriptionPlans() {
     return (
         <div style={{ maxWidth: '1360px', margin: '0 auto', padding: '36px 24px', fontFamily: 'Inter, -apple-system, sans-serif' }}>
             
-            {/* ── HEADER SECTION ── */}
+            {/* â”€â”€ HEADER SECTION â”€â”€ */}
             <div style={{ textAlign: 'center', marginBottom: '32px' }}>
                 <span style={{
                     fontSize: '0.82rem',
@@ -236,7 +236,7 @@ export default function SubscriptionPlans() {
                 </p>
             </div>
 
-            {/* ── CURRENT ACTIVE PLAN BANNER ── */}
+            {/* â”€â”€ CURRENT ACTIVE PLAN BANNER â”€â”€ */}
             {subStatus && (
                 <div style={{
                     background: 'linear-gradient(135deg, #064e3b 0%, #065f46 100%)',
@@ -260,9 +260,9 @@ export default function SubscriptionPlans() {
                             {subStatus.planName} Plan Active
                         </h2>
                         <div style={{ fontSize: '0.92rem', color: '#a7f3d0', display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-                            <span>💼 Remaining Jobs: <strong>{subStatus.jobsRemaining !== undefined ? subStatus.jobsRemaining : 'Active'}</strong></span>
-                            <span>👥 Candidate Contacts: <strong>{subStatus.contactsRemaining !== undefined ? subStatus.contactsRemaining : 'Active'}</strong></span>
-                            <span>📅 Valid Until: <strong>{subStatus.expiryDate ? new Date(subStatus.expiryDate).toLocaleDateString('en-GB') : 'Active'}</strong> ({subStatus.remainingDays || 30} days left)</span>
+                            <span>ðŸ’¼ Remaining Jobs: <strong>{subStatus.jobsRemaining !== undefined ? subStatus.jobsRemaining : 'Active'}</strong></span>
+                            <span>ðŸ‘¥ Candidate Contacts: <strong>{subStatus.contactsRemaining !== undefined ? subStatus.contactsRemaining : 'Active'}</strong></span>
+                            <span>ðŸ“… Valid Until: <strong>{subStatus.expiryDate ? new Date(subStatus.expiryDate).toLocaleDateString('en-GB') : 'Active'}</strong> ({subStatus.remainingDays || 30} days left)</span>
                         </div>
                     </div>
                     <Link to="/company" style={{
@@ -275,12 +275,12 @@ export default function SubscriptionPlans() {
                         fontSize: '0.92rem',
                         boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
                     }}>
-                        Go to Dashboard →
+                        Go to Dashboard â†’
                     </Link>
                 </div>
             )}
 
-            {/* ── INTERACTIVE POSTING SELECTOR TABS ── */}
+            {/* â”€â”€ INTERACTIVE POSTING SELECTOR TABS â”€â”€ */}
             <div style={{ textAlign: 'center', marginBottom: '36px' }}>
                 <div style={{ fontSize: '0.94rem', fontWeight: 700, color: '#334155', marginBottom: '12px' }}>
                     How many job postings do you need?
@@ -288,8 +288,8 @@ export default function SubscriptionPlans() {
                 <div style={{ display: 'inline-flex', gap: '8px', background: '#f1f5f9', padding: '6px', borderRadius: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
                     {[
                         { id: 'all', label: 'All Plans' },
-                        { id: '20', label: '⭐ 20 Jobs (₹1,500)' },
-                        { id: 'unlimited', label: '🚀 Unlimited Jobs (₹5,000)' },
+                        { id: '20', label: 'â­ 20 Jobs (â‚¹1,500)' },
+                        { id: 'unlimited', label: 'ðŸš€ Unlimited Jobs (â‚¹5,000)' },
                         { id: '1', label: '1 Posting' },
                         { id: '2', label: '2 Postings' },
                         { id: '3', label: '3 Postings' },
@@ -317,12 +317,12 @@ export default function SubscriptionPlans() {
                 </div>
             </div>
 
-            {/* ── MOBILE SWIPE HELPER INDICATOR ── */}
+            {/* â”€â”€ MOBILE SWIPE HELPER INDICATOR â”€â”€ */}
             <div className="d-block d-md-none" style={{ textAlign: 'center', margin: '0 0 16px', fontSize: '0.85rem', fontWeight: 700, color: '#f59e0b' }}>
-                👉 Swipe horizontally to compare plans
+                ðŸ‘‰ Swipe horizontally to compare plans
             </div>
 
-            {/* ── DYNAMIC PLAN CARDS ── */}
+            {/* â”€â”€ DYNAMIC PLAN CARDS â”€â”€ */}
             {filteredPlans.length === 0 ? (
                 <div style={{ background: '#ffffff', borderRadius: '20px', border: '1px dashed #cbd5e1', padding: '50px 20px', textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}>
                     <FiBriefcase size={36} color="#94a3b8" style={{ marginBottom: '10px' }} />
@@ -388,7 +388,7 @@ export default function SubscriptionPlans() {
                                             ? 'linear-gradient(135deg, #10b981, #059669)'
                                             : (isPopular 
                                                 ? 'linear-gradient(135deg, #f59e0b, #d97706)' 
-                                                : (isRecommended ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' : '#0ea5e9')),
+                                                : (isRecommended ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' : '#6d28d9')),
                                         color: '#ffffff',
                                         fontSize: '0.74rem',
                                         fontWeight: 900,
@@ -399,7 +399,7 @@ export default function SubscriptionPlans() {
                                         whiteSpace: 'nowrap',
                                         textTransform: 'uppercase'
                                     }}>
-                                        {isActivePlan ? '✓ CURRENT ACTIVE PLAN' : (plan.badge_text || (isPopular ? 'MOST POPULAR' : 'RECOMMENDED'))}
+                                        {isActivePlan ? 'âœ“ CURRENT ACTIVE PLAN' : (plan.badge_text || (isPopular ? 'MOST POPULAR' : 'RECOMMENDED'))}
                                     </div>
                                 )}
 
@@ -416,11 +416,11 @@ export default function SubscriptionPlans() {
                                 {/* Price Box */}
                                 <div style={{ margin: '12px 0 20px', display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
                                     <span style={{ fontSize: '2.5rem', fontWeight: 900, color: '#0f172a' }}>
-                                        ₹{Number(plan.offer_price).toLocaleString()}
+                                        â‚¹{Number(plan.offer_price).toLocaleString()}
                                     </span>
                                     {plan.original_price > plan.offer_price && (
                                         <span style={{ fontSize: '1.15rem', color: '#94a3b8', textDecoration: 'line-through', fontWeight: 600 }}>
-                                            ₹{Number(plan.original_price).toLocaleString()}
+                                            â‚¹{Number(plan.original_price).toLocaleString()}
                                         </span>
                                     )}
                                     {plan.discount_percentage > 0 && (
@@ -433,14 +433,14 @@ export default function SubscriptionPlans() {
                                 {/* Quota & Duration Highlight */}
                                 <div style={{ display: 'flex', gap: '8px', marginBottom: '22px', flexWrap: 'wrap' }}>
                                     <span style={{ fontSize: '0.8rem', fontWeight: 800, background: '#eff6ff', color: '#1d4ed8', padding: '5px 12px', borderRadius: '10px', border: '1px solid #bfdbfe' }}>
-                                        💼 {plan.posting_limit === -1 ? 'Unlimited' : plan.posting_limit} {plan.posting_limit === 1 ? 'Job Posting' : 'Job Postings'}
+                                        ðŸ’¼ {plan.posting_limit === -1 ? 'Unlimited' : plan.posting_limit} {plan.posting_limit === 1 ? 'Job Posting' : 'Job Postings'}
                                     </span>
                                     <span style={{ fontSize: '0.8rem', fontWeight: 700, background: '#f8fafc', color: '#475569', padding: '5px 12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                                        ⏰ {plan.duration}
+                                        â° {plan.duration}
                                     </span>
                                     {(plan.candidate_views_limit !== undefined || plan.contact_views !== undefined) && (
                                         <span style={{ fontSize: '0.8rem', fontWeight: 800, background: '#f0fdf4', color: '#15803d', padding: '5px 12px', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
-                                            🎓 {(plan.candidate_views_limit === -1 || plan.candidate_views_limit >= 999999) ? 'Unlimited' : (plan.candidate_views_limit || plan.contact_views || 50)} Student Details & Resumes
+                                            ðŸŽ“ {(plan.candidate_views_limit === -1 || plan.candidate_views_limit >= 999999) ? 'Unlimited' : (plan.candidate_views_limit || plan.contact_views || 50)} Student Details & Resumes
                                         </span>
                                     )}
                                 </div>
@@ -493,7 +493,7 @@ export default function SubscriptionPlans() {
                                     </button>
                                 )}
 
-                                {/* Dynamic Features List (✓ Included / ✕ Not Included) */}
+                                {/* Dynamic Features List (âœ“ Included / âœ• Not Included) */}
                                 <div style={{ flex: 1, borderTop: '1px solid #f1f5f9', paddingTop: '18px' }}>
                                     <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', marginBottom: '12px', letterSpacing: '0.5px' }}>
                                         What's Included:
@@ -502,9 +502,9 @@ export default function SubscriptionPlans() {
                                         {features.map((feat, idx) => (
                                             <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '0.9rem' }}>
                                                 {feat.included ? (
-                                                    <span style={{ color: '#10b981', fontWeight: 900, fontSize: '1.15rem', lineHeight: '1.2' }}>✓</span>
+                                                    <span style={{ color: '#10b981', fontWeight: 900, fontSize: '1.15rem', lineHeight: '1.2' }}>âœ“</span>
                                                 ) : (
-                                                    <span style={{ color: '#94a3b8', fontWeight: 900, fontSize: '1.15rem', lineHeight: '1.2' }}>✕</span>
+                                                    <span style={{ color: '#94a3b8', fontWeight: 900, fontSize: '1.15rem', lineHeight: '1.2' }}>âœ•</span>
                                                 )}
                                                 <div style={{ flex: 1, color: feat.included ? '#1e293b' : '#94a3b8', fontWeight: feat.included ? 600 : 400, lineHeight: 1.35 }}>
                                                     {feat.feature_name}
@@ -513,8 +513,8 @@ export default function SubscriptionPlans() {
                                                             marginLeft: '6px',
                                                             fontSize: '0.74rem',
                                                             fontWeight: 700,
-                                                            color: feat.included ? '#0284c7' : '#94a3b8',
-                                                            background: feat.included ? '#e0f2fe' : '#f1f5f9',
+                                                            color: feat.included ? '#5b21b6' : '#94a3b8',
+                                                            background: feat.included ? '#ede9fe' : '#f1f5f9',
                                                             padding: '2px 6px',
                                                             borderRadius: '4px'
                                                         }}>
@@ -533,7 +533,7 @@ export default function SubscriptionPlans() {
                 </div>
             )}
 
-            {/* ── ENTERPRISE & CUSTOM TALENT BANNER ── */}
+            {/* â”€â”€ ENTERPRISE & CUSTOM TALENT BANNER â”€â”€ */}
             <div style={{
                 background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
                 borderRadius: '24px',
@@ -577,7 +577,7 @@ export default function SubscriptionPlans() {
                 </div>
             </div>
 
-            {/* ── UPI / RAZORPAY PAYMENT MODAL ── */}
+            {/* â”€â”€ UPI / RAZORPAY PAYMENT MODAL â”€â”€ */}
             {mockPaymentData && (
                 <PremiumPaymentModal
                     isOpen={true}
@@ -588,9 +588,9 @@ export default function SubscriptionPlans() {
                         setMockPaymentData(null);
                         if (success) {
                             if (addToast) {
-                                addToast(data?.message || `🎉 Plan "${mockPaymentData.plan?.plan_name || mockPaymentData.plan?.name}" activated successfully!`, 'success');
+                                addToast(data?.message || `ðŸŽ‰ Plan "${mockPaymentData.plan?.plan_name || mockPaymentData.plan?.name}" activated successfully!`, 'success');
                             } else {
-                                alert(data?.message || `🎉 Plan "${mockPaymentData.plan?.plan_name || mockPaymentData.plan?.name}" activated successfully!`);
+                                alert(data?.message || `ðŸŽ‰ Plan "${mockPaymentData.plan?.plan_name || mockPaymentData.plan?.name}" activated successfully!`);
                             }
                             await fetchPlansAndStatus();
                         }

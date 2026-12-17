@@ -168,7 +168,7 @@ export default function PremiumPaymentModal({
                 contact: userData?.phone || ''
             },
             theme: {
-                color: '#0ea5e9'
+                color: '#6d28d9'
             }
         };
 
@@ -204,7 +204,7 @@ export default function PremiumPaymentModal({
             }}>
                 {/* Header Gradient */}
                 <div style={{
-                    background: 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)',
+                    background: 'linear-gradient(135deg, #6d28d9 0%, #2563eb 100%)',
                     padding: '20px 24px',
                     color: 'white',
                     display: 'flex',
@@ -223,7 +223,7 @@ export default function PremiumPaymentModal({
                     <div style={{ textAlign: 'right' }}>
                         <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>Total Payable</div>
                         <div style={{ fontSize: '1.5rem', fontWeight: 900 }}>
-                            ₹{Number(displayPrice).toLocaleString()}
+                            â‚¹{Number(displayPrice).toLocaleString()}
                         </div>
                     </div>
 
@@ -276,7 +276,7 @@ export default function PremiumPaymentModal({
                                     boxShadow: activeTab === 'qr' ? '0 2px 6px rgba(0,0,0,0.08)' : 'none'
                                 }}
                             >
-                                📱 Scan UPI QR
+                                ðŸ“± Scan UPI QR
                             </button>
                             <button
                                 onClick={() => setActiveTab('upi_id')}
@@ -293,7 +293,7 @@ export default function PremiumPaymentModal({
                                     boxShadow: activeTab === 'upi_id' ? '0 2px 6px rgba(0,0,0,0.08)' : 'none'
                                 }}
                             >
-                                ⚡ Enter UPI ID
+                                âš¡ Enter UPI ID
                             </button>
                             <button
                                 onClick={() => setActiveTab('razorpay')}
@@ -310,11 +310,11 @@ export default function PremiumPaymentModal({
                                     boxShadow: activeTab === 'razorpay' ? '0 2px 6px rgba(0,0,0,0.08)' : 'none'
                                 }}
                             >
-                                💳 Cards / Popup
+                                ðŸ’³ Cards / Popup
                             </button>
                         </div>
 
-                        {/* ── TAB 1: SCAN QR CODE ── */}
+                        {/* â”€â”€ TAB 1: SCAN QR CODE â”€â”€ */}
                         {activeTab === 'qr' && (
                             <div style={{ textAlign: 'center' }}>
                                 {/* Supported UPI Brands Bar */}
@@ -326,12 +326,12 @@ export default function PremiumPaymentModal({
                                     marginBottom: '14px'
                                 }}>
                                     <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569' }}>Supported Apps:</span>
-                                    <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0ea5e9' }}>GPay</span>
-                                    <span style={{ color: '#cbd5e1' }}>•</span>
+                                    <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#6d28d9' }}>GPay</span>
+                                    <span style={{ color: '#cbd5e1' }}>â€¢</span>
                                     <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#6366f1' }}>PhonePe</span>
-                                    <span style={{ color: '#cbd5e1' }}>•</span>
-                                    <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0284c7' }}>Paytm</span>
-                                    <span style={{ color: '#cbd5e1' }}>•</span>
+                                    <span style={{ color: '#cbd5e1' }}>â€¢</span>
+                                    <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#5b21b6' }}>Paytm</span>
+                                    <span style={{ color: '#cbd5e1' }}>â€¢</span>
                                     <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#16a34a' }}>BHIM</span>
                                 </div>
 
@@ -343,7 +343,7 @@ export default function PremiumPaymentModal({
                                     background: '#ffffff',
                                     borderRadius: '20px',
                                     border: '2px solid #e2e8f0',
-                                    boxShadow: '0 8px 25px rgba(14, 165, 233, 0.12)',
+                                    boxShadow: '0 8px 25px rgba(109, 40, 217, 0.12)',
                                     marginBottom: '14px'
                                 }}>
                                     <img 
@@ -362,8 +362,8 @@ export default function PremiumPaymentModal({
                                         left: '12px',
                                         right: '12px',
                                         height: '2px',
-                                        background: 'linear-gradient(90deg, transparent, #0ea5e9, #2563eb, transparent)',
-                                        boxShadow: '0 0 10px #0ea5e9',
+                                        background: 'linear-gradient(90deg, transparent, #6d28d9, #2563eb, transparent)',
+                                        boxShadow: '0 0 10px #6d28d9',
                                         animation: 'scanLaser 2.2s ease-in-out infinite'
                                     }}></div>
 
@@ -379,10 +379,10 @@ export default function PremiumPaymentModal({
                                         border: '1px solid #e2e8f0',
                                         fontSize: '0.75rem',
                                         fontWeight: 900,
-                                        color: '#0284c7',
+                                        color: '#5b21b6',
                                         boxShadow: '0 2px 8px rgba(0,0,0,0.12)'
                                     }}>
-                                        UPI ₹{displayPrice}
+                                        UPI â‚¹{displayPrice}
                                     </div>
                                 </div>
 
@@ -404,7 +404,7 @@ export default function PremiumPaymentModal({
                                         onClick={handleCopyUPI}
                                         style={{
                                             background: copied ? '#dcfce7' : '#eff6ff',
-                                            color: copied ? '#166534' : '#0284c7',
+                                            color: copied ? '#166534' : '#5b21b6',
                                             border: 'none',
                                             padding: '4px 10px',
                                             borderRadius: '6px',
@@ -426,7 +426,7 @@ export default function PremiumPaymentModal({
                                     style={{
                                         width: '100%',
                                         padding: '13px',
-                                        background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                                        background: 'linear-gradient(135deg, #6d28d9, #5b21b6)',
                                         color: 'white',
                                         borderRadius: '14px',
                                         border: 'none',
@@ -437,7 +437,7 @@ export default function PremiumPaymentModal({
                                         alignItems: 'center',
                                         justifyContent: 'center',
                                         gap: '8px',
-                                        boxShadow: '0 8px 18px rgba(14, 165, 233, 0.35)',
+                                        boxShadow: '0 8px 18px rgba(109, 40, 217, 0.35)',
                                         transition: 'transform 0.15s ease'
                                     }}
                                     onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-1px)'}
@@ -448,7 +448,7 @@ export default function PremiumPaymentModal({
                             </div>
                         )}
 
-                        {/* ── TAB 2: ENTER UPI ID ── */}
+                        {/* â”€â”€ TAB 2: ENTER UPI ID â”€â”€ */}
                         {activeTab === 'upi_id' && (
                             <div>
                                 <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
@@ -479,8 +479,8 @@ export default function PremiumPaymentModal({
                                             type="button"
                                             onClick={() => setUpiIdInput(id)}
                                             style={{
-                                                background: upiIdInput === id ? '#e0f2fe' : '#f8fafc',
-                                                color: upiIdInput === id ? '#0369a1' : '#475569',
+                                                background: upiIdInput === id ? '#ede9fe' : '#f8fafc',
+                                                color: upiIdInput === id ? '#5b21b6' : '#475569',
                                                 border: '1px solid #cbd5e1',
                                                 borderRadius: '6px',
                                                 padding: '3px 8px',
@@ -503,7 +503,7 @@ export default function PremiumPaymentModal({
                                     color: '#166534',
                                     marginBottom: '18px'
                                 }}>
-                                    💡 <strong>How it works:</strong> We will send a payment request for <strong>₹{displayPrice}</strong> to your UPI app. Open GPay / PhonePe / Paytm and approve the request.
+                                    ðŸ’¡ <strong>How it works:</strong> We will send a payment request for <strong>â‚¹{displayPrice}</strong> to your UPI app. Open GPay / PhonePe / Paytm and approve the request.
                                 </div>
 
                                 <button
@@ -511,7 +511,7 @@ export default function PremiumPaymentModal({
                                     style={{
                                         width: '100%',
                                         padding: '13px',
-                                        background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                                        background: 'linear-gradient(135deg, #6d28d9, #5b21b6)',
                                         color: 'white',
                                         borderRadius: '14px',
                                         border: 'none',
@@ -522,15 +522,15 @@ export default function PremiumPaymentModal({
                                         alignItems: 'center',
                                         justifyContent: 'center',
                                         gap: '8px',
-                                        boxShadow: '0 8px 18px rgba(14, 165, 233, 0.35)'
+                                        boxShadow: '0 8px 18px rgba(109, 40, 217, 0.35)'
                                     }}
                                 >
-                                    Verify & Request ₹{displayPrice}
+                                    Verify & Request â‚¹{displayPrice}
                                 </button>
                             </div>
                         )}
 
-                        {/* ── TAB 3: RAZORPAY GATEWAY MODAL ── */}
+                        {/* â”€â”€ TAB 3: RAZORPAY GATEWAY MODAL â”€â”€ */}
                         {activeTab === 'razorpay' && (
                             <div style={{ textAlign: 'center', padding: '10px 0' }}>
                                 <div style={{
@@ -612,8 +612,8 @@ export default function PremiumPaymentModal({
                         <div style={{
                             width: '64px',
                             height: '64px',
-                            border: '4px solid #e0f2fe',
-                            borderTopColor: '#0ea5e9',
+                            border: '4px solid #ede9fe',
+                            borderTopColor: '#6d28d9',
                             borderRadius: '50%',
                             margin: '0 auto 20px',
                             animation: 'spin 1s linear infinite'
@@ -646,10 +646,10 @@ export default function PremiumPaymentModal({
                             <FiCheck />
                         </div>
                         <h2 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#166534', margin: '0 0 8px' }}>
-                            Payment Verified! 🎉
+                            Payment Verified! ðŸŽ‰
                         </h2>
                         <p style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.5 }}>
-                            ₹{displayPrice} received successfully via UPI. Your subscription to <strong>{planName}</strong> is now active!
+                            â‚¹{displayPrice} received successfully via UPI. Your subscription to <strong>{planName}</strong> is now active!
                         </p>
                     </div>
                 )}

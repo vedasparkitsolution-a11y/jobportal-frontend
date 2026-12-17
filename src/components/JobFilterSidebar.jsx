@@ -19,7 +19,7 @@ export default function JobFilterSidebar({ filters, onFilterChange, onClearAll, 
         {
             id: 'level',
             title: 'Candidate Level',
-            icon: <FiUserCheck style={{ color: '#0ea5e9' }} />,
+            icon: <FiUserCheck style={{ color: '#6d28d9' }} />,
             key: 'level',
             options: [
                 { label: 'All Candidates', value: '' },
@@ -32,7 +32,7 @@ export default function JobFilterSidebar({ filters, onFilterChange, onClearAll, 
         {
             id: 'jobType',
             title: 'Job Type',
-            icon: <FiBriefcase style={{ color: '#0ea5e9' }} />,
+            icon: <FiBriefcase style={{ color: '#6d28d9' }} />,
             key: 'jobType',
             options: [
                 { label: 'All Types', value: '' },
@@ -45,7 +45,7 @@ export default function JobFilterSidebar({ filters, onFilterChange, onClearAll, 
         {
             id: 'workMode',
             title: 'Work Mode',
-            icon: <FiMapPin style={{ color: '#0ea5e9' }} />,
+            icon: <FiMapPin style={{ color: '#6d28d9' }} />,
             key: 'workMode',
             options: [
                 { label: 'All Modes', value: '' },
@@ -57,20 +57,20 @@ export default function JobFilterSidebar({ filters, onFilterChange, onClearAll, 
         {
             id: 'salary',
             title: 'Salary & Package',
-            icon: <FiDollarSign style={{ color: '#0ea5e9' }} />,
+            icon: <FiDollarSign style={{ color: '#6d28d9' }} />,
             key: 'salary',
             options: [
                 { label: 'Any Salary', value: '' },
-                { label: 'Up to ₹3 L / Year (Stipend)', value: 'up_to_3l' },
-                { label: '₹3 Lakhs - ₹6 Lakhs / Year', value: '3l_6l' },
-                { label: '₹6 Lakhs - ₹12 Lakhs / Year', value: '6l_12l' },
-                { label: 'Above ₹12 Lakhs / Year', value: 'above_12l' },
+                { label: 'Up to â‚¹3 L / Year (Stipend)', value: 'up_to_3l' },
+                { label: 'â‚¹3 Lakhs - â‚¹6 Lakhs / Year', value: '3l_6l' },
+                { label: 'â‚¹6 Lakhs - â‚¹12 Lakhs / Year', value: '6l_12l' },
+                { label: 'Above â‚¹12 Lakhs / Year', value: 'above_12l' },
             ]
         },
         {
             id: 'datePosted',
             title: 'Date Posted',
-            icon: <FiClock style={{ color: '#0ea5e9' }} />,
+            icon: <FiClock style={{ color: '#6d28d9' }} />,
             key: 'datePosted',
             options: [
                 { label: 'All Days', value: '' },
@@ -83,7 +83,7 @@ export default function JobFilterSidebar({ filters, onFilterChange, onClearAll, 
         {
             id: 'education',
             title: 'Education',
-            icon: <FiBookOpen style={{ color: '#0ea5e9' }} />,
+            icon: <FiBookOpen style={{ color: '#6d28d9' }} />,
             key: 'education',
             options: [
                 { label: 'Any Education', value: '' },
@@ -99,7 +99,7 @@ export default function JobFilterSidebar({ filters, onFilterChange, onClearAll, 
         <aside className="job-filter-sidebar">
             <div className="filter-sidebar-header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <FiFilter style={{ color: '#0ea5e9', fontSize: '1.2rem' }} />
+                    <FiFilter style={{ color: '#6d28d9', fontSize: '1.2rem' }} />
                     <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#0f172a' }}>Filters</h3>
                     {activeFilterCount > 0 && (
                         <span className="filter-badge">{activeFilterCount}</span>

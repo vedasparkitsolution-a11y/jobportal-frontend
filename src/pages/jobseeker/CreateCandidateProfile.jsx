@@ -94,7 +94,7 @@ export default function CreateCandidateProfile() {
     const [targetRole, setTargetRole] = useState('');
     const [currentTitle, setCurrentTitle] = useState('');
     const [currentCompany, setCurrentCompany] = useState('');
-    const [totalExperience, setTotalExperience] = useState('1–3 Years');
+    const [totalExperience, setTotalExperience] = useState('1â€“3 Years');
     const [aboutMe, setAboutMe] = useState('');
 
     // STEP 3: Education List (Clean empty list by default - no hardcoded samples)
@@ -327,8 +327,8 @@ export default function CreateCandidateProfile() {
                 candidate_id: result?.candidate_id || candidateData.candidate_id
             });
 
-            setSuccessMessage('🎉 Your Profile Has Been Created Successfully!');
-            // Navigate directly — session is now set
+            setSuccessMessage('ðŸŽ‰ Your Profile Has Been Created Successfully!');
+            // Navigate directly â€” session is now set
             setTimeout(() => {
                 navigate('/jobseeker');
             }, 1200);
@@ -353,7 +353,7 @@ export default function CreateCandidateProfile() {
 
                 {/* HEADER TITLE */}
                 <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-                    <span style={{ background: '#e0f2fe', color: '#0369a1', padding: '4px 16px', borderRadius: '20px', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    <span style={{ background: '#ede9fe', color: '#5b21b6', padding: '4px 16px', borderRadius: '20px', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                         Candidate Setup
                     </span>
                     <h1 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#0f172a', margin: '10px 0 6px' }}>
@@ -368,16 +368,16 @@ export default function CreateCandidateProfile() {
                 <div style={{ background: '#ffffff', borderRadius: '20px', padding: '20px 24px', border: '1px solid #e2e8f0', boxShadow: '0 4px 16px rgba(0,0,0,0.02)', marginBottom: '28px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                         <span style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a' }}>
-                            Profile Completion: <span style={{ color: '#0ea5e9' }}>{completionScore}%</span>
+                            Profile Completion: <span style={{ color: '#6d28d9' }}>{completionScore}%</span>
                         </span>
                         {completionScore < 85 && (
                             <span style={{ fontSize: '0.82rem', color: '#f59e0b', fontWeight: 700 }}>
-                                💡 Complete all steps to improve your hiring chances
+                                ðŸ’¡ Complete all steps to improve your hiring chances
                             </span>
                         )}
                     </div>
                     <div style={{ width: '100%', height: '10px', background: '#f1f5f9', borderRadius: '10px', overflow: 'hidden' }}>
-                        <div style={{ width: `${completionScore}%`, height: '100%', background: 'linear-gradient(90deg, #0ea5e9, #6366f1)', borderRadius: '10px', transition: 'width 0.4s ease' }} />
+                        <div style={{ width: `${completionScore}%`, height: '100%', background: 'linear-gradient(90deg, #6d28d9, #6366f1)', borderRadius: '10px', transition: 'width 0.4s ease' }} />
                     </div>
                 </div>
 
@@ -410,9 +410,9 @@ export default function CreateCandidateProfile() {
                                     gap: '6px',
                                     padding: '10px 6px',
                                     borderRadius: '12px',
-                                    border: isActive ? '1.5px solid #0ea5e9' : '1px solid transparent',
-                                    background: isActive ? '#0ea5e9' : isDone ? '#f0f9ff' : '#f8fafc',
-                                    color: isActive ? '#ffffff' : isDone ? '#0284c7' : '#64748b',
+                                    border: isActive ? '1.5px solid #6d28d9' : '1px solid transparent',
+                                    background: isActive ? '#6d28d9' : isDone ? '#f5f3ff' : '#f8fafc',
+                                    color: isActive ? '#ffffff' : isDone ? '#5b21b6' : '#64748b',
                                     fontWeight: 700,
                                     fontSize: '0.82rem',
                                     cursor: 'pointer',
@@ -426,8 +426,8 @@ export default function CreateCandidateProfile() {
                                     width: '20px',
                                     height: '20px',
                                     borderRadius: '50%',
-                                    background: isActive ? 'rgba(255,255,255,0.25)' : isDone ? '#bae6fd' : '#e2e8f0',
-                                    color: isActive ? '#ffffff' : isDone ? '#0369a1' : '#64748b',
+                                    background: isActive ? 'rgba(255,255,255,0.25)' : isDone ? '#ddd6fe' : '#e2e8f0',
+                                    color: isActive ? '#ffffff' : isDone ? '#5b21b6' : '#64748b',
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -435,7 +435,7 @@ export default function CreateCandidateProfile() {
                                     fontWeight: 800,
                                     flexShrink: 0
                                 }}>
-                                    {isDone ? '✓' : s.num}
+                                    {isDone ? 'âœ“' : s.num}
                                 </span>
                                 <span style={{
                                     overflow: 'hidden',
@@ -468,11 +468,11 @@ export default function CreateCandidateProfile() {
                     {currentStep === 1 && (
                         <div>
                             <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <FiUser style={{ color: '#0ea5e9' }} /> Step 1: Personal Information
+                                <FiUser style={{ color: '#6d28d9' }} /> Step 1: Personal Information
                             </h3>
 
                             <div style={{ display: 'flex', gap: '24px', alignItems: 'center', marginBottom: '28px', background: '#f8fafc', padding: '20px', borderRadius: '20px', border: '1px solid #e2e8f0' }}>
-                                <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: '#e0f2fe', color: '#0ea5e9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '2rem', overflow: 'hidden', flexShrink: 0 }}>
+                                <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: '#ede9fe', color: '#6d28d9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '2rem', overflow: 'hidden', flexShrink: 0 }}>
                                     {profilePhoto ? <img src={profilePhoto} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : fullName[0]?.toUpperCase() || 'C'}
                                 </div>
                                 <div>
@@ -610,7 +610,7 @@ export default function CreateCandidateProfile() {
                     {currentStep === 2 && (
                         <div>
                             <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <FiBriefcase style={{ color: '#0ea5e9' }} /> Step 2: Professional Information
+                                <FiBriefcase style={{ color: '#6d28d9' }} /> Step 2: Professional Information
                             </h3>
 
                             {/* Candidate Experience Type Toggle */}
@@ -623,13 +623,13 @@ export default function CreateCandidateProfile() {
                                         onClick={() => { setExperienceType('Fresher'); setIsFresher(true); }}
                                         style={{
                                             padding: '20px 24px', borderRadius: '16px', cursor: 'pointer',
-                                            border: experienceType === 'Fresher' ? '2px solid #0ea5e9' : '1.5px solid #e2e8f0',
-                                            background: experienceType === 'Fresher' ? '#f0f9ff' : '#ffffff',
-                                            boxShadow: experienceType === 'Fresher' ? '0 4px 12px rgba(14, 165, 233, 0.12)' : 'none',
+                                            border: experienceType === 'Fresher' ? '2px solid #6d28d9' : '1.5px solid #e2e8f0',
+                                            background: experienceType === 'Fresher' ? '#f5f3ff' : '#ffffff',
+                                            boxShadow: experienceType === 'Fresher' ? '0 4px 12px rgba(109, 40, 217, 0.12)' : 'none',
                                             transition: 'all 0.2s'
                                         }}
                                     >
-                                        <h4 style={{ margin: '0 0 4px', fontSize: '1.02rem', fontWeight: 800, color: experienceType === 'Fresher' ? '#0284c7' : '#0f172a' }}>
+                                        <h4 style={{ margin: '0 0 4px', fontSize: '1.02rem', fontWeight: 800, color: experienceType === 'Fresher' ? '#5b21b6' : '#0f172a' }}>
                                             I am a Fresher / Student
                                         </h4>
                                         <p style={{ margin: 0, fontSize: '0.84rem', color: '#64748b', lineHeight: 1.4 }}>
@@ -641,13 +641,13 @@ export default function CreateCandidateProfile() {
                                         onClick={() => { setExperienceType('Experienced'); setIsFresher(false); }}
                                         style={{
                                             padding: '20px 24px', borderRadius: '16px', cursor: 'pointer',
-                                            border: experienceType === 'Experienced' ? '2px solid #0ea5e9' : '1.5px solid #e2e8f0',
-                                            background: experienceType === 'Experienced' ? '#f0f9ff' : '#ffffff',
-                                            boxShadow: experienceType === 'Experienced' ? '0 4px 12px rgba(14, 165, 233, 0.12)' : 'none',
+                                            border: experienceType === 'Experienced' ? '2px solid #6d28d9' : '1.5px solid #e2e8f0',
+                                            background: experienceType === 'Experienced' ? '#f5f3ff' : '#ffffff',
+                                            boxShadow: experienceType === 'Experienced' ? '0 4px 12px rgba(109, 40, 217, 0.12)' : 'none',
                                             transition: 'all 0.2s'
                                         }}
                                     >
-                                        <h4 style={{ margin: '0 0 4px', fontSize: '1.02rem', fontWeight: 800, color: experienceType === 'Experienced' ? '#0284c7' : '#0f172a' }}>
+                                        <h4 style={{ margin: '0 0 4px', fontSize: '1.02rem', fontWeight: 800, color: experienceType === 'Experienced' ? '#5b21b6' : '#0f172a' }}>
                                             I have Work Experience
                                         </h4>
                                         <p style={{ margin: 0, fontSize: '0.84rem', color: '#64748b', lineHeight: 1.4 }}>
@@ -660,7 +660,7 @@ export default function CreateCandidateProfile() {
                             {/* Dynamic Question Section */}
                             {experienceType === 'Fresher' ? (
                                 <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '20px', border: '1px solid #e2e8f0', marginBottom: '24px' }}>
-                                    <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0369a1', margin: '0 0 18px' }}>
+                                    <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#5b21b6', margin: '0 0 18px' }}>
                                         Fresher Information
                                     </h4>
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
@@ -691,7 +691,7 @@ export default function CreateCandidateProfile() {
                                 </div>
                             ) : (
                                 <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '20px', border: '1px solid #e2e8f0', marginBottom: '24px' }}>
-                                    <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0369a1', margin: '0 0 18px' }}>
+                                    <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#5b21b6', margin: '0 0 18px' }}>
                                         Work Experience Information
                                     </h4>
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
@@ -723,10 +723,10 @@ export default function CreateCandidateProfile() {
                                             <label style={labelStyle}>Total Experience *</label>
                                             <div style={{ position: 'relative' }}>
                                                 <select value={totalExperience} onChange={e => setTotalExperience(e.target.value)} style={selectStyle}>
-                                                    <option value="0–1 Years">0–1 Years</option>
-                                                    <option value="1–3 Years">1–3 Years</option>
-                                                    <option value="3–5 Years">3–5 Years</option>
-                                                    <option value="5–10 Years">5–10 Years</option>
+                                                    <option value="0â€“1 Years">0â€“1 Years</option>
+                                                    <option value="1â€“3 Years">1â€“3 Years</option>
+                                                    <option value="3â€“5 Years">3â€“5 Years</option>
+                                                    <option value="5â€“10 Years">5â€“10 Years</option>
                                                     <option value="10+ Years">10+ Years</option>
                                                 </select>
                                                 <FiChevronDown size={18} style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', color: '#64748b', pointerEvents: 'none' }} />
@@ -756,7 +756,7 @@ export default function CreateCandidateProfile() {
                         <div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
                                 <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                    <FiBookOpen style={{ color: '#0ea5e9' }} /> Step 3: Education
+                                    <FiBookOpen style={{ color: '#6d28d9' }} /> Step 3: Education
                                 </h3>
                                 <button className="btn btn-sm btn-primary" onClick={() => setEduModal(true)}>
                                     <FiPlus /> + Add Education
@@ -772,7 +772,7 @@ export default function CreateCandidateProfile() {
                                     {educationList.map((edu, idx) => (
                                         <div key={idx} style={{ background: '#f8fafc', padding: '20px', borderRadius: '16px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                             <div>
-                                                <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0ea5e9', background: '#e0f2fe', padding: '2px 8px', borderRadius: '6px' }}>{edu.qualification}</span>
+                                                <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#6d28d9', background: '#ede9fe', padding: '2px 8px', borderRadius: '6px' }}>{edu.qualification}</span>
                                                 <h4 style={{ margin: '6px 0 2px', fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>{edu.degree} ({edu.specialization})</h4>
                                                 <p style={{ margin: 0, color: '#64748b', fontSize: '0.88rem' }}>{edu.institution} | {edu.start_year} - {edu.end_year} | CGPA: {edu.cgpa}</p>
                                             </div>
@@ -815,7 +815,7 @@ export default function CreateCandidateProfile() {
                         <div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
                                 <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                    <FiAward style={{ color: '#0ea5e9' }} /> Step 4: Work Experience
+                                    <FiAward style={{ color: '#6d28d9' }} /> Step 4: Work Experience
                                 </h3>
                                 <button className="btn btn-sm btn-primary" onClick={() => setExpModal(true)}>
                                     <FiPlus /> + Add Experience
@@ -824,7 +824,7 @@ export default function CreateCandidateProfile() {
 
                             {isFresher ? (
                                 <div style={{ padding: '24px', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '16px', color: '#166534', fontWeight: 700 }}>
-                                    ✓ Marked as "Fresher". Work experience is optional for freshers.
+                                    âœ“ Marked as "Fresher". Work experience is optional for freshers.
                                 </div>
                             ) : experienceList.length === 0 ? (
                                 <div style={{ textAlign: 'center', padding: '40px', background: '#f8fafc', borderRadius: '16px', border: '1px dashed #cbd5e1' }}>
@@ -884,7 +884,7 @@ export default function CreateCandidateProfile() {
                     {currentStep === 5 && (
                         <div>
                             <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <FiStar style={{ color: '#0ea5e9' }} /> Step 5: Skills
+                                <FiStar style={{ color: '#6d28d9' }} /> Step 5: Skills
                             </h3>
 
                             <div style={{ marginBottom: '20px' }}>
@@ -907,8 +907,8 @@ export default function CreateCandidateProfile() {
                                 <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '10px' }}>Your Selected Skills:</label>
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                                     {skills.map(sk => (
-                                        <span key={sk} style={{ background: '#0ea5e9', color: '#ffffff', padding: '6px 14px', borderRadius: '20px', fontWeight: 700, fontSize: '0.88rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                                            {sk} <button onClick={() => handleRemoveSkill(sk)} style={{ background: 'none', border: 'none', color: '#ffffff', cursor: 'pointer', fontSize: '1rem', lineHeight: 1 }}>×</button>
+                                        <span key={sk} style={{ background: '#6d28d9', color: '#ffffff', padding: '6px 14px', borderRadius: '20px', fontWeight: 700, fontSize: '0.88rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                            {sk} <button onClick={() => handleRemoveSkill(sk)} style={{ background: 'none', border: 'none', color: '#ffffff', cursor: 'pointer', fontSize: '1rem', lineHeight: 1 }}>Ã—</button>
                                         </span>
                                     ))}
                                 </div>
@@ -920,7 +920,7 @@ export default function CreateCandidateProfile() {
                                     <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#334155', display: 'block', marginBottom: '8px' }}>Popular {cat} Skills:</span>
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                                         {skList.map(s => (
-                                            <button key={s} onClick={() => handleAddSkill(s)} style={{ background: skills.includes(s) ? '#e0f2fe' : '#ffffff', color: skills.includes(s) ? '#0369a1' : '#475569', border: '1px solid #cbd5e1', padding: '4px 12px', borderRadius: '16px', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer' }}>
+                                            <button key={s} onClick={() => handleAddSkill(s)} style={{ background: skills.includes(s) ? '#ede9fe' : '#ffffff', color: skills.includes(s) ? '#5b21b6' : '#475569', border: '1px solid #cbd5e1', padding: '4px 12px', borderRadius: '16px', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer' }}>
                                                 + {s}
                                             </button>
                                         ))}
@@ -934,12 +934,12 @@ export default function CreateCandidateProfile() {
                     {currentStep === 6 && (
                         <div>
                             <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <FiFileText style={{ color: '#0ea5e9' }} /> Step 6: Resume & Career Preferences
+                                <FiFileText style={{ color: '#6d28d9' }} /> Step 6: Resume & Career Preferences
                             </h3>
 
                             {/* RESUME UPLOAD SECTION */}
-                            <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '20px', border: '1.5px dashed #0ea5e9', marginBottom: '28px', textAlign: 'center' }}>
-                                <FiUploadCloud size={40} style={{ color: '#0ea5e9', marginBottom: '10px' }} />
+                            <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '20px', border: '1.5px dashed #6d28d9', marginBottom: '28px', textAlign: 'center' }}>
+                                <FiUploadCloud size={40} style={{ color: '#6d28d9', marginBottom: '10px' }} />
                                 <h4 style={{ margin: '0 0 4px', fontSize: '1.1rem', fontWeight: 800 }}>Upload Your Resume</h4>
                                 <p style={{ color: '#64748b', fontSize: '0.88rem', marginBottom: '16px' }}>Supported formats: PDF, DOC, DOCX (Max 5MB)</p>
 
@@ -987,12 +987,12 @@ export default function CreateCandidateProfile() {
                                 </div>
 
                                 <div>
-                                    <label style={labelStyle}>Minimum Expected Salary (₹ / Year)</label>
+                                    <label style={labelStyle}>Minimum Expected Salary (â‚¹ / Year)</label>
                                     <input type="text" value={minSalary} onChange={e => setMinSalary(e.target.value)} placeholder="e.g. 4,00,000" style={inputStyle} />
                                 </div>
 
                                 <div>
-                                    <label style={labelStyle}>Maximum Expected Salary (₹ / Year)</label>
+                                    <label style={labelStyle}>Maximum Expected Salary (â‚¹ / Year)</label>
                                     <input type="text" value={maxSalary} onChange={e => setMaxSalary(e.target.value)} placeholder="e.g. 8,00,000" style={inputStyle} />
                                 </div>
                             </div>
@@ -1013,7 +1013,7 @@ export default function CreateCandidateProfile() {
                             </button>
                         ) : (
                             <button className="btn btn-primary" onClick={handleFinishProfile} disabled={loading} style={{ padding: '14px 36px', fontWeight: 800, background: '#10b981', fontSize: '1rem' }}>
-                                {loading ? 'Saving Profile...' : 'Complete Profile 🎉'}
+                                {loading ? 'Saving Profile...' : 'Complete Profile ðŸŽ‰'}
                             </button>
                         )}
                     </div>

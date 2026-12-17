@@ -58,7 +58,7 @@ const AvailableAssessments = () => {
               <div key={test.id} className="assessment-card" style={{ background: 'white', padding: '24px', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
                 <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
                   <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700 }}>{test.title}</h3>
-                  <span className={`badge ${test.type}`} style={{ padding: '4px 10px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 700, background: '#f0f9ff', color: '#0284c7' }}>
+                  <span className={`badge ${test.type}`} style={{ padding: '4px 10px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 700, background: '#f5f3ff', color: '#5b21b6' }}>
                     {test.type?.toUpperCase()}
                   </span>
                 </div>
@@ -71,7 +71,7 @@ const AvailableAssessments = () => {
                   <button 
                     className="btn-primary"
                     onClick={() => navigate(`/jobseeker/assessments/take/${test.id}`)}
-                    style={{ width: '100%', padding: '10px', borderRadius: '10px', background: '#0ea5e9', color: 'white', border: 'none', fontWeight: 700, cursor: 'pointer' }}
+                    style={{ width: '100%', padding: '10px', borderRadius: '10px', background: '#6d28d9', color: 'white', border: 'none', fontWeight: 700, cursor: 'pointer' }}
                   >
                     Take Test Now
                   </button>

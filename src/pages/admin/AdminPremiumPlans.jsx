@@ -13,7 +13,7 @@ import {
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { useToast } from '../../components/Toast';
 
-// ── Preset Suggested Features for Fast Admin Addition ──
+// â”€â”€ Preset Suggested Features for Fast Admin Addition â”€â”€
 const EMPLOYER_FEATURE_PRESETS = [
     'Job Postings',
     '30 Day Job Validity',
@@ -200,7 +200,7 @@ export default function AdminPremiumPlans() {
         }
     };
 
-    // ── 1. Fetch Dynamic Plans ──
+    // â”€â”€ 1. Fetch Dynamic Plans â”€â”€
     const fetchPlans = async () => {
         try {
             const res = await fetch(`${API_BASE_URL}/api/plans`);
@@ -215,7 +215,7 @@ export default function AdminPremiumPlans() {
         }
     };
 
-    // ── 2. Other Auxiliary Data ──
+    // â”€â”€ 2. Other Auxiliary Data â”€â”€
     const fetchOffers = async () => {
         try {
             const res = await fetch(`${API_BASE_URL}/api/subscriptions/offers`);
@@ -277,7 +277,7 @@ export default function AdminPremiumPlans() {
     const toastSuccess = (msg) => addToast ? addToast('success', msg) : null;
     const toastError = (msg) => addToast ? addToast('error', msg) : null;
 
-    // ── Open Plan Modal (Create or Edit) ──
+    // â”€â”€ Open Plan Modal (Create or Edit) â”€â”€
     const handleOpenPlanModal = (plan = null, defaultType = 'employer') => {
         if (plan) {
             setEditingPlan(plan);
@@ -349,7 +349,7 @@ export default function AdminPremiumPlans() {
         setShowPlanModal(true);
     };
 
-    // ── Handle Dynamic Price & Discount Calculation ──
+    // â”€â”€ Handle Dynamic Price & Discount Calculation â”€â”€
     const handlePriceChange = (field, val) => {
         const numVal = val === '' ? '' : Math.max(0, Number(val));
         const updated = { ...planForm, [field]: numVal };
@@ -366,7 +366,7 @@ export default function AdminPremiumPlans() {
         setPlanForm(updated);
     };
 
-    // ── Dynamic Feature Operations ──
+    // â”€â”€ Dynamic Feature Operations â”€â”€
     const handleAddFeatureRow = (name = '', included = true, value = '') => {
         setPlanForm(prev => ({
             ...prev,
@@ -392,7 +392,7 @@ export default function AdminPremiumPlans() {
         }));
     };
 
-    // ── Save Plan (Create or Update) ──
+    // â”€â”€ Save Plan (Create or Update) â”€â”€
     const handleSavePlan = async (e) => {
         e.preventDefault();
 
@@ -462,7 +462,7 @@ export default function AdminPremiumPlans() {
         }
     };
 
-    // ── Delete Plan Permanently ──
+    // â”€â”€ Delete Plan Permanently â”€â”€
     const handleDeletePlan = async (planId, planName) => {
         if (!window.confirm(`Are you sure you want to permanently delete plan "${planName}"? This action cannot be undone.`)) return;
 
@@ -486,7 +486,7 @@ export default function AdminPremiumPlans() {
         }
     };
 
-    // ── Duplicate Plan ──
+    // â”€â”€ Duplicate Plan â”€â”€
     const handleDuplicatePlan = async (planId, planName) => {
         try {
             const res = await fetch(`${API_BASE_URL}/api/plans/${planId}/duplicate`, {
@@ -504,7 +504,7 @@ export default function AdminPremiumPlans() {
         }
     };
 
-    // ── Toggle Plan Status ──
+    // â”€â”€ Toggle Plan Status â”€â”€
     const handleToggleStatus = async (plan) => {
         const nextStatus = plan.status === 'active' ? 'inactive' : 'active';
         try {
@@ -534,11 +534,11 @@ export default function AdminPremiumPlans() {
     return (
         <div style={{ padding: '32px 40px', maxWidth: '1440px', margin: '0 auto', fontFamily: 'Inter, -apple-system, sans-serif' }}>
             
-            {/* ── TOP HEADER & ACTIONS ── */}
+            {/* â”€â”€ TOP HEADER & ACTIONS â”€â”€ */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '28px', flexWrap: 'wrap', gap: '20px' }}>
                 <div>
                     <h1 style={{ fontSize: '2.1rem', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.02em', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        Premium Plans <span style={{ color: '#f59e0b' }}>⚡</span>
+                        Premium Plans <span style={{ color: '#f59e0b' }}>âš¡</span>
                     </h1>
                     <p style={{ color: '#64748b', fontSize: '0.96rem', margin: '6px 0 0' }}>
                         Create and dynamically customize employer hiring tiers and candidate career packages with real-time feature builders.
@@ -587,7 +587,7 @@ export default function AdminPremiumPlans() {
                 </div>
             </div>
 
-            {/* ── NAVIGATION TABS ── */}
+            {/* â”€â”€ NAVIGATION TABS â”€â”€ */}
             <div style={{ display: 'flex', gap: '10px', borderBottom: '2px solid #e2e8f0', marginBottom: '28px', overflowX: 'auto', paddingBottom: '2px' }}>
                 <button
                     onClick={() => { setActiveTab('employer_plans'); setSearchParams({ tab: 'employer_plans' }); }}
@@ -647,7 +647,7 @@ export default function AdminPremiumPlans() {
                 </button>
             </div>
 
-            {/* ── TAB 1: EMPLOYER PLANS ── */}
+            {/* â”€â”€ TAB 1: EMPLOYER PLANS â”€â”€ */}
             {activeTab === 'employer_plans' && (
                 <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
@@ -695,7 +695,7 @@ export default function AdminPremiumPlans() {
                 </div>
             )}
 
-            {/* ── TAB 2: CANDIDATE PLANS ── */}
+            {/* â”€â”€ TAB 2: CANDIDATE PLANS â”€â”€ */}
             {activeTab === 'candidate_plans' && (
                 <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
@@ -743,7 +743,7 @@ export default function AdminPremiumPlans() {
                 </div>
             )}
 
-            {/* ── TAB 3: ACTIVE SUBSCRIBERS ── */}
+            {/* â”€â”€ TAB 3: ACTIVE SUBSCRIBERS â”€â”€ */}
             {activeTab === 'subscriptions' && (
                 <div style={{ background: '#ffffff', borderRadius: '20px', border: '1px solid #e2e8f0', overflow: 'hidden', padding: '24px' }}>
                     <h3 style={{ margin: '0 0 16px', fontSize: '1.2rem', color: '#0f172a', fontWeight: 800 }}>Subscribers & Plan Usage</h3>
@@ -771,7 +771,7 @@ export default function AdminPremiumPlans() {
                                                 <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{sub.userEmail}</div>
                                             </td>
                                             <td style={{ padding: '14px 16px', fontWeight: 700, color: '#d97706' }}>{sub.plan_name}</td>
-                                            <td style={{ padding: '14px 16px', fontWeight: 800 }}>₹{sub.amount || 0}</td>
+                                            <td style={{ padding: '14px 16px', fontWeight: 800 }}>â‚¹{sub.amount || 0}</td>
                                             <td style={{ padding: '14px 16px', color: '#475569' }}>{sub.expiryDate ? new Date(sub.expiryDate).toLocaleDateString('en-GB') : 'Active'}</td>
                                             <td style={{ padding: '14px 16px' }}>
                                                 <span style={{ padding: '3px 8px', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 800, background: '#dcfce7', color: '#15803d' }}>
@@ -787,9 +787,9 @@ export default function AdminPremiumPlans() {
                 </div>
             )}
 
-            {/* ══════════════════════════════════════════════════════════
+            {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                 MODAL: CREATE / EDIT DYNAMIC PLAN (WITH FEATURE BUILDER)
-               ══════════════════════════════════════════════════════════ */}
+               â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
             {showPlanModal && (
                 <div style={{
                     position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.7)',
@@ -809,7 +809,7 @@ export default function AdminPremiumPlans() {
                                     {editingPlan ? `Edit ${planForm.plan_name}` : `Create New ${planForm.plan_type === 'candidate' ? 'Candidate' : 'Employer'} Plan`}
                                 </h2>
                                 <p style={{ margin: '4px 0 0', color: '#64748b', fontSize: '0.88rem' }}>
-                                    Configure pricing, duration, job limits, and build dynamic features (✓ Included / ✕ Not Included).
+                                    Configure pricing, duration, job limits, and build dynamic features (âœ“ Included / âœ• Not Included).
                                 </p>
                             </div>
                             <button
@@ -822,7 +822,7 @@ export default function AdminPremiumPlans() {
 
                         <form onSubmit={handleSavePlan}>
                             
-                            {/* ── SECTION 1: BASIC PLAN DETAILS ── */}
+                            {/* â”€â”€ SECTION 1: BASIC PLAN DETAILS â”€â”€ */}
                             <div style={{ background: '#f8fafc', padding: '20px', borderRadius: '16px', border: '1px solid #e2e8f0', marginBottom: '24px' }}>
                                 <h4 style={{ margin: '0 0 16px', fontSize: '1rem', fontWeight: 800, color: '#1e293b', display: 'flex', alignItems: 'center', gap: '8px' }}>
                                     <FiTag color="#f59e0b" /> Basic Plan Details
@@ -843,7 +843,7 @@ export default function AdminPremiumPlans() {
                                                     color: planForm.plan_type === 'employer' ? '#b45309' : '#475569'
                                                 }}
                                             >
-                                                🏢 Employer
+                                                ðŸ¢ Employer
                                             </button>
                                             <button
                                                 type="button"
@@ -855,7 +855,7 @@ export default function AdminPremiumPlans() {
                                                     color: planForm.plan_type === 'candidate' ? '#b45309' : '#475569'
                                                 }}
                                             >
-                                                🎓 Candidate
+                                                ðŸŽ“ Candidate
                                             </button>
                                         </div>
                                     </div>
@@ -864,7 +864,7 @@ export default function AdminPremiumPlans() {
                                     {planForm.plan_type === 'employer' && (
                                         <div style={{ background: '#f8fafc', padding: '10px 14px', borderRadius: '10px', border: '1px dashed #cbd5e1' }}>
                                             <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                                                ⚡ 1-Click Fast Templates:
+                                                âš¡ 1-Click Fast Templates:
                                             </span>
                                             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                                                 <button
@@ -875,7 +875,7 @@ export default function AdminPremiumPlans() {
                                                         borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px'
                                                     }}
                                                 >
-                                                    ⚡ ₹1,500 Plan (20 Jobs, 50 Resumes)
+                                                    âš¡ â‚¹1,500 Plan (20 Jobs, 50 Resumes)
                                                 </button>
                                                 <button
                                                     type="button"
@@ -885,7 +885,7 @@ export default function AdminPremiumPlans() {
                                                         borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px'
                                                     }}
                                                 >
-                                                    🚀 ₹5,000 Plan (Unlimited Jobs + 100 Resumes)
+                                                    ðŸš€ â‚¹5,000 Plan (Unlimited Jobs + 100 Resumes)
                                                 </button>
                                             </div>
                                         </div>
@@ -906,7 +906,7 @@ export default function AdminPremiumPlans() {
 
                                     {/* Original Price */}
                                     <div>
-                                        <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>Original Price (₹) *</label>
+                                        <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>Original Price (â‚¹) *</label>
                                         <input
                                             type="number"
                                             min="0"
@@ -921,7 +921,7 @@ export default function AdminPremiumPlans() {
                                     {/* Offer Price & Auto Discount */}
                                     <div>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                                            <label style={{ fontSize: '0.82rem', fontWeight: 700, color: '#475569' }}>Offer Price (₹) *</label>
+                                            <label style={{ fontSize: '0.82rem', fontWeight: 700, color: '#475569' }}>Offer Price (â‚¹) *</label>
                                             {planForm.discount_percentage > 0 && (
                                                 <span style={{ fontSize: '0.74rem', fontWeight: 800, background: '#dcfce7', color: '#15803d', padding: '2px 8px', borderRadius: '6px' }}>
                                                     {planForm.discount_percentage}% OFF
@@ -990,7 +990,7 @@ export default function AdminPremiumPlans() {
                                                         cursor: 'pointer'
                                                     }}
                                                 >
-                                                    {planForm.posting_limit === -1 ? '✓ UNLIMITED SET' : 'Set Unlimited (-1)'}
+                                                    {planForm.posting_limit === -1 ? 'âœ“ UNLIMITED SET' : 'Set Unlimited (-1)'}
                                                 </button>
                                             )}
                                         </div>
@@ -1046,7 +1046,7 @@ export default function AdminPremiumPlans() {
                                                     style={{
                                                         fontSize: '0.72rem',
                                                         fontWeight: 800,
-                                                        background: planForm.candidate_views_limit === -1 ? '#0ea5e9' : '#f1f5f9',
+                                                        background: planForm.candidate_views_limit === -1 ? '#6d28d9' : '#f1f5f9',
                                                         color: planForm.candidate_views_limit === -1 ? '#ffffff' : '#64748b',
                                                         border: 'none',
                                                         padding: '2px 8px',
@@ -1054,7 +1054,7 @@ export default function AdminPremiumPlans() {
                                                         cursor: 'pointer'
                                                     }}
                                                 >
-                                                    {planForm.candidate_views_limit === -1 ? '✓ UNLIMITED SET' : 'Set Unlimited (-1)'}
+                                                    {planForm.candidate_views_limit === -1 ? 'âœ“ UNLIMITED SET' : 'Set Unlimited (-1)'}
                                                 </button>
                                             </div>
                                             <input
@@ -1079,8 +1079,8 @@ export default function AdminPremiumPlans() {
                                                             padding: '2px 6px',
                                                             borderRadius: '4px',
                                                             border: '1px solid #e2e8f0',
-                                                            background: planForm.candidate_views_limit === limit ? '#e0f2fe' : '#ffffff',
-                                                            color: planForm.candidate_views_limit === limit ? '#0369a1' : '#64748b',
+                                                            background: planForm.candidate_views_limit === limit ? '#ede9fe' : '#ffffff',
+                                                            color: planForm.candidate_views_limit === limit ? '#5b21b6' : '#64748b',
                                                             cursor: 'pointer'
                                                         }}
                                                     >
@@ -1113,7 +1113,7 @@ export default function AdminPremiumPlans() {
                                             onChange={e => setPlanForm({ ...planForm, popular: e.target.checked })}
                                             style={{ width: '16px', height: '16px', accentColor: '#f59e0b' }}
                                         />
-                                        🔥 Most Popular Plan
+                                        ðŸ”¥ Most Popular Plan
                                     </label>
 
                                     <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.86rem', fontWeight: 700, color: '#1e293b' }}>
@@ -1123,7 +1123,7 @@ export default function AdminPremiumPlans() {
                                             onChange={e => setPlanForm({ ...planForm, recommended: e.target.checked })}
                                             style={{ width: '16px', height: '16px', accentColor: '#f59e0b' }}
                                         />
-                                        ⭐ Recommended Plan
+                                        â­ Recommended Plan
                                     </label>
 
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1150,7 +1150,7 @@ export default function AdminPremiumPlans() {
                                 </div>
                             </div>
 
-                            {/* ── SECTION 2: DYNAMIC FEATURE BUILDER (✓ / ✕) ── */}
+                            {/* â”€â”€ SECTION 2: DYNAMIC FEATURE BUILDER (âœ“ / âœ•) â”€â”€ */}
                             <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '20px', marginBottom: '24px' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
                                     <div>
@@ -1158,7 +1158,7 @@ export default function AdminPremiumPlans() {
                                             <FiSliders color="#f59e0b" /> Dynamic Feature Builder
                                         </h4>
                                         <p style={{ margin: '2px 0 0', color: '#64748b', fontSize: '0.82rem' }}>
-                                            Add unlimited features. Toggle ✓ (Included) or ✕ (Unavailable) and assign custom limits.
+                                            Add unlimited features. Toggle âœ“ (Included) or âœ• (Unavailable) and assign custom limits.
                                         </p>
                                     </div>
 
@@ -1223,7 +1223,7 @@ export default function AdminPremiumPlans() {
                                                 />
                                             </div>
 
-                                            {/* 2. Included Toggle Button (✓ / ✕) */}
+                                            {/* 2. Included Toggle Button (âœ“ / âœ•) */}
                                             <div>
                                                 <button
                                                     type="button"
@@ -1244,7 +1244,7 @@ export default function AdminPremiumPlans() {
                                                         color: feat.included ? '#15803d' : '#b91c1c'
                                                     }}
                                                 >
-                                                    {feat.included ? '✓ Included' : '✕ Not Included'}
+                                                    {feat.included ? 'âœ“ Included' : 'âœ• Not Included'}
                                                 </button>
                                             </div>
 
@@ -1338,9 +1338,9 @@ export default function AdminPremiumPlans() {
                 </div>
             )}
 
-            {/* ══════════════════════════════════════════════════════════
+            {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
                 MODAL: LIVE CARD PREVIEW MODAL
-               ══════════════════════════════════════════════════════════ */}
+               â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
             {previewPlan && (
                 <div style={{ position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.7)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1200, padding: '20px' }}>
                     <div style={{ background: '#ffffff', width: '100%', maxWidth: '420px', borderRadius: '24px', padding: '30px', position: 'relative', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)' }}>
@@ -1360,17 +1360,17 @@ export default function AdminPremiumPlans() {
                         <div style={{ textAlign: 'center', margin: '14px 0 20px' }}>
                             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: '8px' }}>
                                 <span style={{ fontSize: '2.4rem', fontWeight: 900, color: '#0f172a' }}>
-                                    ₹{Number(previewPlan.offer_price).toLocaleString()}
+                                    â‚¹{Number(previewPlan.offer_price).toLocaleString()}
                                 </span>
                                 {previewPlan.original_price > previewPlan.offer_price && (
                                     <span style={{ textDecoration: 'line-through', color: '#94a3b8', fontSize: '1.1rem', fontWeight: 600 }}>
-                                        ₹{Number(previewPlan.original_price).toLocaleString()}
+                                        â‚¹{Number(previewPlan.original_price).toLocaleString()}
                                     </span>
                                 )}
                             </div>
                             {previewPlan.discount_percentage > 0 && (
                                 <span style={{ display: 'inline-block', marginTop: '6px', background: '#fef3c7', color: '#b45309', fontSize: '0.78rem', fontWeight: 800, padding: '3px 10px', borderRadius: '20px' }}>
-                                    {previewPlan.discount_percentage}% OFF • {previewPlan.duration}
+                                    {previewPlan.discount_percentage}% OFF â€¢ {previewPlan.duration}
                                 </span>
                             )}
                         </div>
@@ -1379,14 +1379,14 @@ export default function AdminPremiumPlans() {
                             {(previewPlan.features || []).map((feat, i) => (
                                 <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: '10px', fontSize: '0.88rem' }}>
                                     {feat.included ? (
-                                        <span style={{ color: '#10b981', fontWeight: 900, fontSize: '1.1rem', lineHeight: '1' }}>✓</span>
+                                        <span style={{ color: '#10b981', fontWeight: 900, fontSize: '1.1rem', lineHeight: '1' }}>âœ“</span>
                                     ) : (
-                                        <span style={{ color: '#ef4444', fontWeight: 900, fontSize: '1.1rem', lineHeight: '1' }}>✕</span>
+                                        <span style={{ color: '#ef4444', fontWeight: 900, fontSize: '1.1rem', lineHeight: '1' }}>âœ•</span>
                                     )}
                                     <span style={{ color: feat.included ? '#1e293b' : '#94a3b8', fontWeight: feat.included ? 600 : 400, textDecoration: feat.included ? 'none' : 'none' }}>
                                         {feat.feature_name}
                                         {feat.feature_value && (
-                                            <span style={{ marginLeft: '6px', fontSize: '0.75rem', fontWeight: 700, color: '#0284c7', background: '#e0f2fe', padding: '1px 6px', borderRadius: '4px' }}>
+                                            <span style={{ marginLeft: '6px', fontSize: '0.75rem', fontWeight: 700, color: '#5b21b6', background: '#ede9fe', padding: '1px 6px', borderRadius: '4px' }}>
                                                 {feat.feature_value}
                                             </span>
                                         )}
@@ -1412,7 +1412,7 @@ export default function AdminPremiumPlans() {
     );
 }
 
-// ── Subcomponent: Dynamic Plan Card in Admin Panel ──
+// â”€â”€ Subcomponent: Dynamic Plan Card in Admin Panel â”€â”€
 function PlanCard({ plan, onEdit, onDuplicate, onToggleStatus, onDelete, onPreview }) {
     const isPopular = Boolean(plan.popular || plan.is_popular);
     const isRecommended = Boolean(plan.recommended || plan.is_recommended);
@@ -1437,7 +1437,7 @@ function PlanCard({ plan, onEdit, onDuplicate, onToggleStatus, onDelete, onPrevi
                     background: plan.status === 'active' ? '#dcfce7' : '#fee2e2',
                     color: plan.status === 'active' ? '#15803d' : '#b91c1c'
                 }}>
-                    ● {plan.status}
+                    â— {plan.status}
                 </span>
 
                 {(isPopular || isRecommended || plan.badge_text) && (
@@ -1462,11 +1462,11 @@ function PlanCard({ plan, onEdit, onDuplicate, onToggleStatus, onDelete, onPrevi
             {/* Price Row */}
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '14px' }}>
                 <span style={{ fontSize: '2.1rem', fontWeight: 900, color: '#0f172a' }}>
-                    ₹{Number(plan.offer_price).toLocaleString()}
+                    â‚¹{Number(plan.offer_price).toLocaleString()}
                 </span>
                 {plan.original_price > plan.offer_price && (
                     <span style={{ fontSize: '1.05rem', color: '#94a3b8', textDecoration: 'line-through', fontWeight: 600 }}>
-                        ₹{Number(plan.original_price).toLocaleString()}
+                        â‚¹{Number(plan.original_price).toLocaleString()}
                     </span>
                 )}
                 {plan.discount_percentage > 0 && (
@@ -1479,14 +1479,14 @@ function PlanCard({ plan, onEdit, onDuplicate, onToggleStatus, onDelete, onPrevi
             {/* Quota Tags */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '18px' }}>
                 <span style={{ fontSize: '0.78rem', fontWeight: 700, background: '#f8fafc', color: '#334155', padding: '4px 10px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-                    ⏰ {plan.duration}
+                    â° {plan.duration}
                 </span>
                 <span style={{ fontSize: '0.78rem', fontWeight: 700, background: '#eff6ff', color: '#1d4ed8', padding: '4px 10px', borderRadius: '8px', border: '1px solid #bfdbfe' }}>
-                    🎯 {plan.posting_limit === -1 ? 'Unlimited' : plan.posting_limit} {plan.plan_type === 'employer' ? 'Job Postings' : 'Applications'}
+                    ðŸŽ¯ {plan.posting_limit === -1 ? 'Unlimited' : plan.posting_limit} {plan.plan_type === 'employer' ? 'Job Postings' : 'Applications'}
                 </span>
             </div>
 
-            {/* Features List (✓ and ✕) */}
+            {/* Features List (âœ“ and âœ•) */}
             <div style={{ flex: 1, borderTop: '1px solid #f1f5f9', paddingTop: '14px', marginBottom: '20px' }}>
                 <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', marginBottom: '8px' }}>
                     Configured Features ({features.length})
@@ -1495,14 +1495,14 @@ function PlanCard({ plan, onEdit, onDuplicate, onToggleStatus, onDelete, onPrevi
                     {features.map((feat, idx) => (
                         <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.86rem' }}>
                             {feat.included ? (
-                                <span style={{ color: '#10b981', fontWeight: 900, fontSize: '1rem' }}>✓</span>
+                                <span style={{ color: '#10b981', fontWeight: 900, fontSize: '1rem' }}>âœ“</span>
                             ) : (
-                                <span style={{ color: '#ef4444', fontWeight: 900, fontSize: '1rem' }}>✕</span>
+                                <span style={{ color: '#ef4444', fontWeight: 900, fontSize: '1rem' }}>âœ•</span>
                             )}
                             <span style={{ color: feat.included ? '#1e293b' : '#94a3b8', fontWeight: feat.included ? 600 : 400 }}>
                                 {feat.feature_name}
                                 {feat.feature_value && (
-                                    <span style={{ marginLeft: '6px', fontSize: '0.72rem', fontWeight: 700, color: '#0284c7', background: '#e0f2fe', padding: '1px 5px', borderRadius: '4px' }}>
+                                    <span style={{ marginLeft: '6px', fontSize: '0.72rem', fontWeight: 700, color: '#5b21b6', background: '#ede9fe', padding: '1px 5px', borderRadius: '4px' }}>
                                         {feat.feature_value}
                                     </span>
                                 )}

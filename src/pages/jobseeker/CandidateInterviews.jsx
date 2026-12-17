@@ -128,7 +128,7 @@ export default function CandidateInterviews() {
                                                     <FiCalendar /> Interview Invitation
                                                 </span>
                                             </div>
-                                            <p style={{ margin: '0 0 6px 0', fontSize: '1rem', fontWeight: 700, color: '#0ea5e9' }}>
+                                            <p style={{ margin: '0 0 6px 0', fontSize: '1rem', fontWeight: 700, color: '#6d28d9' }}>
                                                 {app.companyName}
                                             </p>
                                             <div style={{ display: 'flex', gap: '18px', flexWrap: 'wrap', fontSize: '0.84rem', color: '#64748b' }}>

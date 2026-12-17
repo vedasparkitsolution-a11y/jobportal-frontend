@@ -37,7 +37,7 @@ export default function LanguageSwitcher({ style = {}, compact = false }) {
                     boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
                     transition: 'all 0.15s ease'
                 }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = '#0ea5e9'}
+                onMouseEnter={e => e.currentTarget.style.borderColor = '#6d28d9'}
                 onMouseLeave={e => e.currentTarget.style.borderColor = '#cbd5e1'}
             >
                 <span style={{ fontSize: '1rem' }}>{currentLanguageInfo.flag}</span>
@@ -83,7 +83,7 @@ export default function LanguageSwitcher({ style = {}, compact = false }) {
                                     borderRadius: '8px',
                                     border: 'none',
                                     background: isSelected ? '#eff6ff' : 'transparent',
-                                    color: isSelected ? '#0284c7' : '#334155',
+                                    color: isSelected ? '#5b21b6' : '#334155',
                                     fontWeight: isSelected ? 800 : 600,
                                     fontSize: '0.86rem',
                                     cursor: 'pointer',
@@ -101,7 +101,7 @@ export default function LanguageSwitcher({ style = {}, compact = false }) {
                                     <span style={{ fontSize: '1.1rem' }}>{lang.flag}</span>
                                     <span>{lang.nativeName}</span>
                                 </span>
-                                {isSelected && <FiCheck size={14} color="#0284c7" strokeWidth={3} />}
+                                {isSelected && <FiCheck size={14} color="#5b21b6" strokeWidth={3} />}
                             </button>
                         );
                     })}

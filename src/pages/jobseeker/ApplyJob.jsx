@@ -259,21 +259,21 @@ export default function ApplyJob() {
                             paddingBottom: '24px', borderBottom: '1px solid #f1f5f9', marginBottom: '24px'
                         }}>
                             <div>
-                                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0ea5e9', textTransform: 'uppercase' }}>
-                                    Job Application • ID: {job?.jobId || job?.id}
+                                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#6d28d9', textTransform: 'uppercase' }}>
+                                    Job Application â€¢ ID: {job?.jobId || job?.id}
                                 </span>
                                 <h1 style={{ margin: '4px 0 4px 0', fontSize: '1.8rem', fontWeight: 800, color: '#0f172a' }}>
                                     {job?.title}
                                 </h1>
                                 <p style={{ margin: 0, fontSize: '0.95rem', color: '#64748b', fontWeight: 600 }}>
-                                    {job?.companyName} • {job?.location}
+                                    {job?.companyName} â€¢ {job?.location}
                                 </p>
                             </div>
 
                             {matchScoreData && (
                                 <div style={{
-                                    background: matchScoreData.score >= 90 ? '#f0fdf4' : matchScoreData.score >= 75 ? '#f0f9ff' : '#fffbeb',
-                                    border: `1px solid ${matchScoreData.score >= 90 ? '#bbf7d0' : matchScoreData.score >= 75 ? '#bae6fd' : '#fde68a'}`,
+                                    background: matchScoreData.score >= 90 ? '#f0fdf4' : matchScoreData.score >= 75 ? '#f5f3ff' : '#fffbeb',
+                                    border: `1px solid ${matchScoreData.score >= 90 ? '#bbf7d0' : matchScoreData.score >= 75 ? '#ddd6fe' : '#fde68a'}`,
                                     padding: '12px 18px', borderRadius: '14px', textAlign: 'center'
                                 }}>
                                     <span style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
@@ -281,7 +281,7 @@ export default function ApplyJob() {
                                     </span>
                                     <span style={{
                                         fontSize: '1.5rem', fontWeight: 800,
-                                        color: matchScoreData.score >= 90 ? '#16a34a' : matchScoreData.score >= 75 ? '#0284c7' : '#d97706'
+                                        color: matchScoreData.score >= 90 ? '#16a34a' : matchScoreData.score >= 75 ? '#5b21b6' : '#d97706'
                                     }}>
                                         {matchScoreData.score}%
                                     </span>
@@ -315,17 +315,17 @@ export default function ApplyJob() {
                                             boxShadow: '0 2px 8px rgba(225, 29, 72, 0.25)'
                                         }}
                                     >
-                                        Upgrade Plan Now →
+                                        Upgrade Plan Now â†’
                                     </Link>
                                 )}
                             </div>
                         )}
 
                         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-                            {/* ── JOB SCREENING QUESTIONS SECTION (Requirement 1 & 2) ── */}
+                            {/* â”€â”€ JOB SCREENING QUESTIONS SECTION (Requirement 1 & 2) â”€â”€ */}
                             <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
                                 <h3 style={{ margin: '0 0 6px 0', fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <FiHelpCircle style={{ color: '#0284c7' }} /> Job Application Questions
+                                    <FiHelpCircle style={{ color: '#5b21b6' }} /> Job Application Questions
                                 </h3>
                                 <p style={{ margin: '0 0 20px 0', fontSize: '0.88rem', color: '#64748b' }}>
                                     Please answer these role-specific questions for <strong>{job?.companyName}</strong> recruiters.
@@ -339,7 +339,7 @@ export default function ApplyJob() {
                                         return (
                                             <div key={q.id || qIdx} style={{ background: '#ffffff', padding: '18px', borderRadius: '14px', border: hasErr ? '1.5px solid #ef4444' : '1px solid #e2e8f0' }}>
                                                 <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 700, color: '#0f172a', marginBottom: '12px' }}>
-                                                    <span style={{ color: '#0284c7', marginRight: '6px' }}>Q{qIdx + 1}.</span>
+                                                    <span style={{ color: '#5b21b6', marginRight: '6px' }}>Q{qIdx + 1}.</span>
                                                     {q.question} {q.required !== false && <span style={{ color: '#ef4444' }}>*</span>}
                                                 </label>
 
@@ -353,19 +353,19 @@ export default function ApplyJob() {
                                                                     onClick={() => handleMultiSelectToggle(q.id, opt)}
                                                                     style={{
                                                                         display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px',
-                                                                        borderRadius: '10px', border: isSel ? '1.5px solid #0ea5e9' : '1px solid #cbd5e1',
-                                                                        backgroundColor: isSel ? '#f0f9ff' : '#ffffff', cursor: 'pointer', userSelect: 'none'
+                                                                        borderRadius: '10px', border: isSel ? '1.5px solid #6d28d9' : '1px solid #cbd5e1',
+                                                                        backgroundColor: isSel ? '#f5f3ff' : '#ffffff', cursor: 'pointer', userSelect: 'none'
                                                                     }}
                                                                 >
                                                                     <div style={{
                                                                         width: '16px', height: '16px', borderRadius: '4px',
-                                                                        border: isSel ? '2px solid #0ea5e9' : '2px solid #94a3b8',
-                                                                        backgroundColor: isSel ? '#0ea5e9' : 'transparent',
+                                                                        border: isSel ? '2px solid #6d28d9' : '2px solid #94a3b8',
+                                                                        backgroundColor: isSel ? '#6d28d9' : 'transparent',
                                                                         display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '10px'
                                                                     }}>
                                                                         {isSel && <FiCheck strokeWidth={3} />}
                                                                     </div>
-                                                                    <span style={{ fontSize: '0.85rem', fontWeight: isSel ? 700 : 500, color: isSel ? '#0369a1' : '#334155' }}>
+                                                                    <span style={{ fontSize: '0.85rem', fontWeight: isSel ? 700 : 500, color: isSel ? '#5b21b6' : '#334155' }}>
                                                                         {opt}
                                                                     </span>
                                                                 </div>
@@ -382,15 +382,15 @@ export default function ApplyJob() {
                                                                     onClick={() => handleSingleAnswer(q.id, opt)}
                                                                     style={{
                                                                         display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 14px',
-                                                                        borderRadius: '10px', border: isSel ? '1.5px solid #0ea5e9' : '1px solid #e2e8f0',
-                                                                        backgroundColor: isSel ? '#f0f9ff' : '#ffffff', cursor: 'pointer', userSelect: 'none'
+                                                                        borderRadius: '10px', border: isSel ? '1.5px solid #6d28d9' : '1px solid #e2e8f0',
+                                                                        backgroundColor: isSel ? '#f5f3ff' : '#ffffff', cursor: 'pointer', userSelect: 'none'
                                                                     }}
                                                                 >
                                                                     <div style={{
                                                                         width: '16px', height: '16px', borderRadius: '50%',
-                                                                        border: isSel ? '5px solid #0ea5e9' : '2px solid #94a3b8', backgroundColor: '#fff'
+                                                                        border: isSel ? '5px solid #6d28d9' : '2px solid #94a3b8', backgroundColor: '#fff'
                                                                     }} />
-                                                                    <span style={{ fontSize: '0.88rem', fontWeight: isSel ? 700 : 500, color: isSel ? '#0369a1' : '#334155' }}>
+                                                                    <span style={{ fontSize: '0.88rem', fontWeight: isSel ? 700 : 500, color: isSel ? '#5b21b6' : '#334155' }}>
                                                                         {opt}
                                                                     </span>
                                                                 </div>
@@ -426,7 +426,7 @@ export default function ApplyJob() {
                             {/* Action Buttons */}
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', paddingTop: '16px', borderTop: '1px solid #f1f5f9' }}>
                                 <span style={{ fontSize: '0.82rem', color: '#64748b' }}>
-                                    🔒 Candidate contact details are kept private by system security.
+                                    ðŸ”’ Candidate contact details are kept private by system security.
                                 </span>
                                 <div style={{ display: 'flex', gap: '12px' }}>
                                     <button

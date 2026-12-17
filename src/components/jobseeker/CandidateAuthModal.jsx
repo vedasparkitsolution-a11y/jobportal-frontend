@@ -10,12 +10,12 @@ import {
 import { FcGoogle } from 'react-icons/fc';
 
 const COUNTRY_CODES = [
-    { code: '+91', name: 'India', flag: '🇮🇳' },
-    { code: '+1', name: 'USA / Canada', flag: '🇺🇸' },
-    { code: '+44', name: 'UK', flag: '🇬🇧' },
-    { code: '+971', name: 'UAE', flag: '🇦🇪' },
-    { code: '+65', name: 'Singapore', flag: '🇸🇬' },
-    { code: '+61', name: 'Australia', flag: '🇦🇺' },
+    { code: '+91', name: 'India', flag: 'ðŸ‡®ðŸ‡³' },
+    { code: '+1', name: 'USA / Canada', flag: 'ðŸ‡ºðŸ‡¸' },
+    { code: '+44', name: 'UK', flag: 'ðŸ‡¬ðŸ‡§' },
+    { code: '+971', name: 'UAE', flag: 'ðŸ‡¦ðŸ‡ª' },
+    { code: '+65', name: 'Singapore', flag: 'ðŸ‡¸ðŸ‡¬' },
+    { code: '+61', name: 'Australia', flag: 'ðŸ‡¦ðŸ‡º' },
 ];
 
 export default function CandidateAuthModal({ isOpen, onClose }) {
@@ -255,7 +255,7 @@ export default function CandidateAuthModal({ isOpen, onClose }) {
                             </button>
                         )}
                         <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
-                            <span style={{ color: '#0ea5e9' }}>Candidate</span> Portal
+                            <span style={{ color: '#6d28d9' }}>Candidate</span> Portal
                         </h3>
                     </div>
                     <button 
@@ -350,9 +350,9 @@ export default function CandidateAuthModal({ isOpen, onClose }) {
                                     disabled={loading}
                                     style={{
                                         width: '100%', padding: '14px', borderRadius: '12px',
-                                        background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                                        background: 'linear-gradient(135deg, #6d28d9, #5b21b6)',
                                         color: '#ffffff', fontWeight: 700, fontSize: '1rem', border: 'none',
-                                        cursor: loading ? 'not-allowed' : 'pointer', boxShadow: '0 8px 16px rgba(14, 165, 233, 0.25)',
+                                        cursor: loading ? 'not-allowed' : 'pointer', boxShadow: '0 8px 16px rgba(109, 40, 217, 0.25)',
                                         transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
                                     }}
                                 >
@@ -377,7 +377,7 @@ export default function CandidateAuthModal({ isOpen, onClose }) {
                                     transition: 'all 0.2s'
                                 }}
                             >
-                                <FiMail style={{ color: '#0ea5e9' }} /> Already registered? Log in with Password / Google
+                                <FiMail style={{ color: '#6d28d9' }} /> Already registered? Log in with Password / Google
                             </button>
                         </div>
                     )}
@@ -404,9 +404,9 @@ export default function CandidateAuthModal({ isOpen, onClose }) {
                                             onKeyDown={(e) => handleOtpKeyDown(e, index)}
                                             style={{
                                                 width: '48px', height: '54px', borderRadius: '12px',
-                                                border: data ? '2px solid #0ea5e9' : '1.5px solid #cbd5e1',
+                                                border: data ? '2px solid #6d28d9' : '1.5px solid #cbd5e1',
                                                 textAlign: 'center', fontSize: '1.4rem', fontWeight: 800,
-                                                color: '#1e293b', background: data ? '#f0f9ff' : '#f8fafc',
+                                                color: '#1e293b', background: data ? '#f5f3ff' : '#f8fafc',
                                                 outline: 'none'
                                             }}
                                         />
@@ -418,9 +418,9 @@ export default function CandidateAuthModal({ isOpen, onClose }) {
                                     disabled={loading}
                                     style={{
                                         width: '100%', padding: '14px', borderRadius: '12px',
-                                        background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                                        background: 'linear-gradient(135deg, #6d28d9, #5b21b6)',
                                         color: '#ffffff', fontWeight: 700, fontSize: '1rem', border: 'none',
-                                        cursor: loading ? 'not-allowed' : 'pointer', boxShadow: '0 8px 16px rgba(14, 165, 233, 0.25)',
+                                        cursor: loading ? 'not-allowed' : 'pointer', boxShadow: '0 8px 16px rgba(109, 40, 217, 0.25)',
                                         marginBottom: '16px'
                                     }}
                                 >
@@ -431,13 +431,13 @@ export default function CandidateAuthModal({ isOpen, onClose }) {
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.85rem' }}>
                                 {timerActive ? (
                                     <span style={{ color: '#64748b', fontWeight: 600 }}>
-                                        Resend OTP in <strong style={{ color: '#0ea5e9' }}>{countdown}s</strong>
+                                        Resend OTP in <strong style={{ color: '#6d28d9' }}>{countdown}s</strong>
                                     </span>
                                 ) : (
                                     <button
                                         type="button"
                                         onClick={handleSendOtp}
-                                        style={{ background: 'none', border: 'none', color: '#0ea5e9', fontWeight: 700, cursor: 'pointer', padding: 0 }}
+                                        style={{ background: 'none', border: 'none', color: '#6d28d9', fontWeight: 700, cursor: 'pointer', padding: 0 }}
                                     >
                                         Resend OTP
                                     </button>
@@ -475,9 +475,9 @@ export default function CandidateAuthModal({ isOpen, onClose }) {
                                     onClick={handleGoToCreateAccount}
                                     style={{
                                         width: '100%', padding: '18px 20px', borderRadius: '16px',
-                                        background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                                        background: 'linear-gradient(135deg, #6d28d9, #5b21b6)',
                                         color: '#ffffff', border: 'none', textAlign: 'left',
-                                        cursor: 'pointer', boxShadow: '0 8px 20px rgba(14, 165, 233, 0.25)',
+                                        cursor: 'pointer', boxShadow: '0 8px 20px rgba(109, 40, 217, 0.25)',
                                         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                                         transition: 'all 0.2s'
                                     }}
@@ -507,7 +507,7 @@ export default function CandidateAuthModal({ isOpen, onClose }) {
                                 >
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                                         <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                            <FiLogIn size={22} color="#0ea5e9" />
+                                            <FiLogIn size={22} color="#6d28d9" />
                                         </div>
                                         <div>
                                             <div style={{ fontWeight: 800, fontSize: '1.05rem', color: '#0f172a' }}>I Already Have an Account</div>
@@ -524,7 +524,7 @@ export default function CandidateAuthModal({ isOpen, onClose }) {
                                     onClick={() => { setError(''); setStep('MOBILE'); }}
                                     style={{ background: 'none', border: 'none', color: '#64748b', fontWeight: 600, cursor: 'pointer', fontSize: '0.85rem' }}
                                 >
-                                    ← Use different mobile number
+                                    â† Use different mobile number
                                 </button>
                             </div>
                         </div>
@@ -579,7 +579,7 @@ export default function CandidateAuthModal({ isOpen, onClose }) {
                                             type={showPassword ? 'text' : 'password'}
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
-                                            placeholder="••••••••"
+                                            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                                             required
                                             style={{
                                                 width: '100%', padding: '12px 44px 12px 40px', borderRadius: '12px',
@@ -602,9 +602,9 @@ export default function CandidateAuthModal({ isOpen, onClose }) {
                                     disabled={loading}
                                     style={{
                                         width: '100%', padding: '14px', borderRadius: '12px',
-                                        background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                                        background: 'linear-gradient(135deg, #6d28d9, #5b21b6)',
                                         color: '#ffffff', fontWeight: 700, fontSize: '1rem', border: 'none',
-                                        cursor: loading ? 'not-allowed' : 'pointer', boxShadow: '0 8px 16px rgba(14, 165, 233, 0.25)',
+                                        cursor: loading ? 'not-allowed' : 'pointer', boxShadow: '0 8px 16px rgba(109, 40, 217, 0.25)',
                                         marginBottom: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
                                     }}
                                 >
@@ -637,16 +637,16 @@ export default function CandidateAuthModal({ isOpen, onClose }) {
                                 <button
                                     type="button"
                                     onClick={handleGoToCreateAccount}
-                                    style={{ background: 'none', border: 'none', color: '#0ea5e9', fontWeight: 800, cursor: 'pointer', fontSize: '0.88rem' }}
+                                    style={{ background: 'none', border: 'none', color: '#6d28d9', fontWeight: 800, cursor: 'pointer', fontSize: '0.88rem' }}
                                 >
-                                    Don't have an account? Create Account →
+                                    Don't have an account? Create Account â†’
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => { setError(''); setStep('CHOICE'); }}
                                     style={{ background: 'none', border: 'none', color: '#64748b', fontWeight: 600, cursor: 'pointer', fontSize: '0.82rem' }}
                                 >
-                                    ← Back to Options
+                                    â† Back to Options
                                 </button>
                             </div>
                         </div>
