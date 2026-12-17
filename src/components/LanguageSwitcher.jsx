@@ -21,6 +21,7 @@ export default function LanguageSwitcher({ style = {}, compact = false }) {
         <div ref={dropdownRef} style={{ position: 'relative', display: 'inline-block', ...style }}>
             <button
                 type="button"
+                className={compact ? 'lang-switcher-btn lang-switcher-compact' : 'lang-switcher-btn'}
                 onClick={() => setIsOpen(!isOpen)}
                 style={{
                     background: '#f8fafc',
@@ -35,7 +36,8 @@ export default function LanguageSwitcher({ style = {}, compact = false }) {
                     alignItems: 'center',
                     gap: '8px',
                     boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-                    transition: 'all 0.15s ease'
+                    transition: 'all 0.15s ease',
+                    whiteSpace: 'nowrap'
                 }}
                 onMouseEnter={e => e.currentTarget.style.borderColor = '#6d28d9'}
                 onMouseLeave={e => e.currentTarget.style.borderColor = '#cbd5e1'}

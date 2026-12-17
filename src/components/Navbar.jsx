@@ -91,16 +91,17 @@ export default function Navbar() {
             height: '72px', display: 'flex', alignItems: 'center',
             transition: 'all 0.3s ease'
         }}>
-            <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-                <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }} title="Vedaspark.pro | JOB | CONSULTANCY | PLACEMENT">
+            <div className="container navbar-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: '8px' }}>
+                <Link to="/" className="navbar-brand-link" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', minWidth: 0, flexShrink: 1 }} title="Vedaspark.pro | JOB | CONSULTANCY | PLACEMENT">
                     <img 
                         src="/images/vedaspark-logo.png" 
                         alt="Vedaspark.pro - JOB | CONSULTANCY | PLACEMENT" 
+                        className="navbar-brand-logo"
                         style={{ height: '46px', maxWidth: '220px', objectFit: 'contain', display: 'block' }} 
                     />
                 </Link>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                <div className="navbar-right-actions" style={{ display: 'flex', alignItems: 'center', gap: '14px', flexShrink: 0 }}>
                     {/* Multi-Language Switcher (English / Tamil / Hindi) */}
                     <LanguageSwitcher compact={true} />
 
@@ -314,7 +315,25 @@ export default function Navbar() {
                         </div>
                     )}
 
-                    <button className="d-lg-none" onClick={() => setMenuOpen(!menuOpen)} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#0f172a' }}>
+                    <button
+                        className="d-lg-none navbar-hamburger"
+                        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                        onClick={() => setMenuOpen(!menuOpen)}
+                        style={{
+                            background: '#f8fafc',
+                            border: '1px solid #e2e8f0',
+                            borderRadius: '10px',
+                            width: '40px',
+                            height: '40px',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontSize: '1.35rem',
+                            cursor: 'pointer',
+                            color: '#0f172a',
+                            flexShrink: 0
+                        }}
+                    >
                         {menuOpen ? <FiX /> : <FiMenu />}
                     </button>
                 </div>
@@ -322,11 +341,12 @@ export default function Navbar() {
             
             {/* Mobile Menu */}
             {menuOpen && (
-                <div style={{
+                <div className="navbar-mobile-drawer" style={{
                     position: 'absolute', top: '72px', left: 0, right: 0,
                     background: 'white', borderBottom: '1px solid #e2e8f0',
-                    padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px',
-                    zIndex: 999, boxShadow: '0 10px 15px rgba(0,0,0,0.05)'
+                    padding: '20px', display: 'flex', flexDirection: 'column', gap: '14px',
+                    zIndex: 999, boxShadow: '0 10px 25px rgba(15, 23, 42, 0.08)',
+                    maxHeight: 'calc(100vh - 72px)', overflowY: 'auto'
                 }}>
                     <div style={{ paddingBottom: '10px', borderBottom: '1px solid #f1f5f9' }}>
                         <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', marginBottom: '6px' }}>
@@ -335,7 +355,22 @@ export default function Navbar() {
                         <LanguageSwitcher compact={false} />
                     </div>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', borderTop: '1px solid #f1f5f9', paddingTop: '16px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingBottom: '12px', borderBottom: '1px solid #f1f5f9' }}>
+                        <Link to="/jobs" onClick={() => setMenuOpen(false)} style={{ color: '#0f172a', fontWeight: 600, textDecoration: 'none', padding: '4px 0' }}>
+                            {t('nav.browseJobs', 'Browse Jobs')}
+                        </Link>
+                        <Link to="/about" onClick={() => setMenuOpen(false)} style={{ color: '#0f172a', fontWeight: 600, textDecoration: 'none', padding: '4px 0' }}>
+                            About Us
+                        </Link>
+                        <Link to="/careers" onClick={() => setMenuOpen(false)} style={{ color: '#0f172a', fontWeight: 600, textDecoration: 'none', padding: '4px 0' }}>
+                            Careers
+                        </Link>
+                        <Link to="/pricing" onClick={() => setMenuOpen(false)} style={{ color: '#0f172a', fontWeight: 600, textDecoration: 'none', padding: '4px 0' }}>
+                            {t('nav.pricing', 'Pricing')}
+                        </Link>
+                    </div>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '2px' }}>
                         {isCandidate && (
                             <Link 
                                 to="/jobseeker/profile" 

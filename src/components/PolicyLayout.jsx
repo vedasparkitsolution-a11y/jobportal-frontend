@@ -123,22 +123,9 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
 
             {/* Main Content Layout */}
             <div className="container" style={{ maxWidth: '1100px', margin: '36px auto 0', padding: '0 20px' }}>
-                <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'minmax(0, 1fr) 280px',
-                    gap: '32px',
-                    alignItems: 'start'
-                }}>
+                <div className="policy-layout-grid">
                     {/* Content Paper */}
-                    <div style={{
-                        background: '#ffffff',
-                        borderRadius: '16px',
-                        border: '1px solid #e2e8f0',
-                        padding: '40px 44px',
-                        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)',
-                        lineHeight: 1.7,
-                        color: '#334155'
-                    }}>
+                    <div className="policy-paper">
                         {children}
                     </div>
 
