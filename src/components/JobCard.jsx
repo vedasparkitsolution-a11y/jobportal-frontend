@@ -79,7 +79,7 @@ export default function JobCard({ job }) {
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                     {(job.hiring_priority === 'Urgent' || job.hiringPriority === 'Urgent') && (
                         <span style={{ background: '#fef2f2', color: '#ef4444', border: '1px solid #fecaca', padding: '2px 8px', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 800 }}>
-                            ðŸ”¥ Urgent
+                            🔥 Urgent
                         </span>
                     )}
                     <span className={`job-type-badge ${(job.jobType || job.job_type || 'fulltime')?.toLowerCase().replace(/[\s-]/g, '')}`}>
@@ -92,7 +92,7 @@ export default function JobCard({ job }) {
                 <span className="meta-pill"><FiMapPin style={{ color: '#6d28d9' }} /> {job.location || job.job_location || 'Location Not Specified'}</span>
                 {job.distance_km !== undefined && job.distance_km !== null && (
                     <span className="meta-pill" style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', fontWeight: 700 }}>
-                        <FiMapPin style={{ color: '#2563eb' }} /> {job.distance_km === 0 ? 'ðŸ“ Nearby (< 1 km)' : `ðŸ“ ${job.distance_km} km away`}
+                        <FiMapPin style={{ color: '#2563eb' }} /> {job.distance_km === 0 ? '📍 Nearby (< 1 km)' : `📍 ${job.distance_km} km away`}
                     </span>
                 )}
                 <span className="meta-pill"><FiBriefcase style={{ color: '#6366f1' }} /> {job.experience || job.experience_type || 'Any Experience'}</span>

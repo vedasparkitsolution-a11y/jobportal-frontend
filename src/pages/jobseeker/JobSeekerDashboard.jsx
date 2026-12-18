@@ -195,7 +195,7 @@ export default function JobSeekerDashboard() {
                     <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                             <h1 style={{ fontSize: '2.4rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
-                                Welcome, <span style={{ color: '#6d28d9' }}>{userData?.name || currentUser?.displayName || 'Candidate'} ðŸ‘‹</span>
+                                Welcome, <span style={{ color: '#6d28d9' }}>{userData?.name || currentUser?.displayName || 'Candidate'} 👋</span>
                             </h1>
                             {candidatePerks?.isPremium && (
                                 <span style={{
@@ -245,7 +245,7 @@ export default function JobSeekerDashboard() {
             }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '10px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span style={{ fontSize: '1.25rem' }}>ðŸŽ¯</span>
+                        <span style={{ fontSize: '1.25rem' }}>🎯</span>
                         <div>
                             <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
                                 Job Applications Quota: <span style={{ color: isLimitReached ? '#e11d48' : '#5b21b6' }}>
@@ -628,7 +628,7 @@ export default function JobSeekerDashboard() {
 
                                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', marginBottom: '16px' }}>
                                     <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#0f172a' }}>
-                                        {isFree ? 'Free' : `â‚¹${Number(plan.price).toLocaleString('en-IN')}`}
+                                        {isFree ? 'Free' : `₹${Number(plan.price).toLocaleString('en-IN')}`}
                                     </span>
                                     {!isFree && <span style={{ color: '#64748b', fontSize: '0.85rem' }}>/ month</span>}
                                 </div>

@@ -260,13 +260,13 @@ export default function ApplyJob() {
                         }}>
                             <div>
                                 <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#6d28d9', textTransform: 'uppercase' }}>
-                                    Job Application â€¢ ID: {job?.jobId || job?.id}
+                                    Job Application • ID: {job?.jobId || job?.id}
                                 </span>
                                 <h1 style={{ margin: '4px 0 4px 0', fontSize: '1.8rem', fontWeight: 800, color: '#0f172a' }}>
                                     {job?.title}
                                 </h1>
                                 <p style={{ margin: 0, fontSize: '0.95rem', color: '#64748b', fontWeight: 600 }}>
-                                    {job?.companyName} â€¢ {job?.location}
+                                    {job?.companyName} • {job?.location}
                                 </p>
                             </div>
 
@@ -315,7 +315,7 @@ export default function ApplyJob() {
                                             boxShadow: '0 2px 8px rgba(225, 29, 72, 0.25)'
                                         }}
                                     >
-                                        Upgrade Plan Now â†’
+                                        Upgrade Plan Now →
                                     </Link>
                                 )}
                             </div>
@@ -426,7 +426,7 @@ export default function ApplyJob() {
                             {/* Action Buttons */}
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', paddingTop: '16px', borderTop: '1px solid #f1f5f9' }}>
                                 <span style={{ fontSize: '0.82rem', color: '#64748b' }}>
-                                    ðŸ”’ Candidate contact details are kept private by system security.
+                                    🔒 Candidate contact details are kept private by system security.
                                 </span>
                                 <div style={{ display: 'flex', gap: '12px' }}>
                                     <button

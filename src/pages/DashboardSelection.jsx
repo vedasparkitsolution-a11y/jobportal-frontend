@@ -86,7 +86,7 @@ export default function DashboardSelection() {
                     fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 800, color: '#0f172a',
                     margin: '0 0 12px', letterSpacing: '-0.5px'
                 }}>
-                    {isLoggedIn ? `Welcome, ${userName} ðŸ‘‹` : 'Choose Your Dashboard ðŸ‘‹'}
+                    {isLoggedIn ? `Welcome, ${userName} 👋` : 'Choose Your Dashboard 👋'}
                 </h1>
                 <p style={{ color: '#64748b', fontSize: '1.05rem', margin: 0 }}>
                     Select your portal to continue your recruitment journey

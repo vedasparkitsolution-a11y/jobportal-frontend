@@ -235,24 +235,24 @@ export default function AdminNotifications() {
     const getTypeBadge = (type) => {
         switch (type) {
             case 'promo':
-                return { bg: '#fef3c7', color: '#b45309', border: '#fde68a', label: 'ðŸŽ Promotion / Offer' };
+                return { bg: '#fef3c7', color: '#b45309', border: '#fde68a', label: '🎁 Promotion / Offer' };
             case 'alert':
-                return { bg: '#fee2e2', color: '#b91c1c', border: '#fecaca', label: 'âš ï¸ Urgent Alert' };
+                return { bg: '#fee2e2', color: '#b91c1c', border: '#fecaca', label: '⚠️ Urgent Alert' };
             case 'system':
-                return { bg: '#f1f5f9', color: '#475569', border: '#cbd5e1', label: 'âš™ï¸ System Notice' };
+                return { bg: '#f1f5f9', color: '#475569', border: '#cbd5e1', label: '⚙️ System Notice' };
             default:
-                return { bg: '#ede9fe', color: '#5b21b6', border: '#ddd6fe', label: 'ðŸ“¢ Announcement' };
+                return { bg: '#ede9fe', color: '#5b21b6', border: '#ddd6fe', label: '📢 Announcement' };
         }
     };
 
     const getGroupBadge = (group) => {
         switch (group) {
             case 'candidates':
-                return { bg: '#eff6ff', color: '#2563eb', border: '#bfdbfe', label: 'ðŸ‘¨â€ðŸ’¼ Candidates / Jobseekers' };
+                return { bg: '#eff6ff', color: '#2563eb', border: '#bfdbfe', label: '👨‍💼 Candidates / Jobseekers' };
             case 'employers':
-                return { bg: '#f5f3ff', color: '#7c3aed', border: '#ddd6fe', label: 'ðŸ¢ Employers / Companies' };
+                return { bg: '#f5f3ff', color: '#7c3aed', border: '#ddd6fe', label: '🏢 Employers / Companies' };
             default:
-                return { bg: '#ecfdf5', color: '#059669', border: '#a7f3d0', label: 'ðŸŒ All Platform Users' };
+                return { bg: '#ecfdf5', color: '#059669', border: '#a7f3d0', label: '🌐 All Platform Users' };
         }
     };
 
@@ -270,7 +270,7 @@ export default function AdminNotifications() {
             }}>
                 <div>
                     <h1 style={{ fontSize: '2rem', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>
-                        Notifications & <span style={{ color: '#2563eb' }}>Broadcast Center</span> ðŸ””
+                        Notifications & <span style={{ color: '#2563eb' }}>Broadcast Center</span> 🔔
                     </h1>
                     <p style={{ color: '#64748b', fontSize: '0.95rem', margin: '6px 0 0' }}>
                         Send instant push alerts, campaign broadcasts, and system updates to Candidates and Employers.
@@ -391,10 +391,10 @@ export default function AdminNotifications() {
                         style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.86rem', background: '#f8fafc', fontWeight: 600, color: '#334155' }}
                     >
                         <option value="ALL">All Types</option>
-                        <option value="announcement">ðŸ“¢ Announcement</option>
-                        <option value="promo">ðŸŽ Promo / Offers</option>
-                        <option value="alert">âš ï¸ Urgent Alert</option>
-                        <option value="system">âš™ï¸ System Notice</option>
+                        <option value="announcement">📢 Announcement</option>
+                        <option value="promo">🎁 Promo / Offers</option>
+                        <option value="alert">⚠️ Urgent Alert</option>
+                        <option value="system">⚙️ System Notice</option>
                     </select>
 
                     <select
@@ -456,7 +456,7 @@ export default function AdminNotifications() {
                                         </span>
                                         {notif.priority === 'urgent' && (
                                             <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', background: '#fee2e2', color: '#ef4444' }}>
-                                                ðŸš¨ URGENT
+                                                🚨 URGENT
                                             </span>
                                         )}
                                         <span style={{ fontSize: '0.78rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '4px', marginLeft: 'auto' }}>
@@ -514,7 +514,7 @@ export default function AdminNotifications() {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', borderBottom: '1px solid #f1f5f9', paddingBottom: '14px' }}>
                             <div>
                                 <h3 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: '#0f172a' }}>
-                                    Broadcast Notification ðŸ“¢
+                                    Broadcast Notification 📢
                                 </h3>
                                 <p style={{ margin: '4px 0 0', color: '#64748b', fontSize: '0.85rem' }}>
                                     Send notifications directly to Candidate inboxes, Employer dashboards, or platform-wide.
@@ -534,9 +534,9 @@ export default function AdminNotifications() {
                                         onChange={e => setComposeForm({ ...composeForm, target_group: e.target.value })}
                                         style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '0.9rem', fontWeight: 600 }}
                                     >
-                                        <option value="candidates">ðŸ‘¨â€ðŸ’¼ All Candidates / Jobseekers</option>
-                                        <option value="employers">ðŸ¢ All Employers / Companies</option>
-                                        <option value="all">ðŸŒ All Platform Users (Candidates + Employers)</option>
+                                        <option value="candidates">👨‍💼 All Candidates / Jobseekers</option>
+                                        <option value="employers">🏢 All Employers / Companies</option>
+                                        <option value="all">🌐 All Platform Users (Candidates + Employers)</option>
                                     </select>
                                 </div>
 
@@ -547,10 +547,10 @@ export default function AdminNotifications() {
                                         onChange={e => setComposeForm({ ...composeForm, notification_type: e.target.value })}
                                         style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }}
                                     >
-                                        <option value="announcement">ðŸ“¢ Announcement</option>
-                                        <option value="promo">ðŸŽ Promotion / Discount Offer</option>
-                                        <option value="alert">âš ï¸ Compliance & Account Alert</option>
-                                        <option value="system">âš™ï¸ System Maintenance</option>
+                                        <option value="announcement">📢 Announcement</option>
+                                        <option value="promo">🎁 Promotion / Discount Offer</option>
+                                        <option value="alert">⚠️ Compliance & Account Alert</option>
+                                        <option value="system">⚙️ System Maintenance</option>
                                     </select>
                                 </div>
 

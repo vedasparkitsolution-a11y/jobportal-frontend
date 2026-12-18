@@ -105,7 +105,7 @@ export default function InterviewScheduler() {
         <div className="dashboard">
             <div className="container">
                 <div className="dashboard-header">
-                    <h1>ðŸ“… Interview Schedule</h1>
+                    <h1>📅 Interview Schedule</h1>
                     <p>Manage all scheduled candidate interviews</p>
                 </div>
 
@@ -133,7 +133,7 @@ export default function InterviewScheduler() {
                     <>
                         {upcoming.length > 0 && (
                             <div style={{ marginBottom: '32px' }}>
-                                <h3 style={{ marginBottom: '16px', color: '#8b5cf6' }}>ðŸ”œ Upcoming ({upcoming.length})</h3>
+                                <h3 style={{ marginBottom: '16px', color: '#8b5cf6' }}>🔜 Upcoming ({upcoming.length})</h3>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                                     {upcoming.map(iv => <InterviewCard key={iv.id} iv={iv} isPast={false} />)}
                                 </div>
@@ -141,7 +141,7 @@ export default function InterviewScheduler() {
                         )}
                         {past.length > 0 && (
                             <div>
-                                <h3 style={{ marginBottom: '16px', color: 'var(--text-muted)' }}>âœ… Past Interviews ({past.length})</h3>
+                                <h3 style={{ marginBottom: '16px', color: 'var(--text-muted)' }}>✅ Past Interviews ({past.length})</h3>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                                     {past.map(iv => <InterviewCard key={iv.id} iv={iv} isPast={true} />)}
                                 </div>

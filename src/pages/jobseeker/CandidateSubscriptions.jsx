@@ -307,7 +307,7 @@ export default function CandidateSubscriptions() {
 
                         const verifyData = await verifyRes.json();
                         if (verifyRes.ok) {
-                            addToast('success', verifyData.message || `ðŸŽ‰ Payment successful! Plan "${planDisplayName}" is now active!`);
+                            addToast('success', verifyData.message || `🎉 Payment successful! Plan "${planDisplayName}" is now active!`);
                             await fetchPlansAndPerks();
                             navigate('/jobseeker');
                         } else {
@@ -511,11 +511,11 @@ export default function CandidateSubscriptions() {
                                     {/* Price Box */}
                                     <div style={{ margin: '12px 0 20px', display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
                                         <span style={{ fontSize: '2.4rem', fontWeight: 900, color: '#0f172a' }}>
-                                            {isFree ? 'â‚¹0' : `â‚¹${Number(plan.offer_price).toLocaleString()}`}
+                                            {isFree ? '₹0' : `₹${Number(plan.offer_price).toLocaleString()}`}
                                         </span>
                                         {plan.original_price > plan.offer_price && (
                                             <span style={{ fontSize: '1.1rem', color: '#94a3b8', textDecoration: 'line-through', fontWeight: 600 }}>
-                                                â‚¹${Number(plan.original_price).toLocaleString()}
+                                                ₹${Number(plan.original_price).toLocaleString()}
                                             </span>
                                         )}
                                         {plan.discount_percentage > 0 && (
@@ -528,7 +528,7 @@ export default function CandidateSubscriptions() {
                                     {/* Quota & Duration Highlight */}
                                     <div style={{ display: 'flex', gap: '8px', marginBottom: '22px', flexWrap: 'wrap' }}>
                                         <span style={{ fontSize: '0.8rem', fontWeight: 800, background: '#eff6ff', color: '#1d4ed8', padding: '5px 12px', borderRadius: '10px', border: '1px solid #bfdbfe' }}>
-                                            ðŸŽ¯ {plan.posting_limit === -1 ? 'Unlimited' : plan.posting_limit} Applications / Month
+                                            🎯 {plan.posting_limit === -1 ? 'Unlimited' : plan.posting_limit} Applications / Month
                                         </span>
                                         <span style={{ fontSize: '0.8rem', fontWeight: 700, background: '#f8fafc', color: '#475569', padding: '5px 12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
                                             â° {plan.duration}
@@ -563,7 +563,7 @@ export default function CandidateSubscriptions() {
                                         {isFree ? 'Current / Free Plan' : 'Buy Now'} <FiChevronRight />
                                     </button>
 
-                                    {/* Dynamic Features List (âœ“ Included / âœ• Not Included) */}
+                                    {/* Dynamic Features List (✓ Included / ✕ Not Included) */}
                                     <div style={{ flex: 1, borderTop: '1px solid #f1f5f9', paddingTop: '18px' }}>
                                         <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', marginBottom: '12px', letterSpacing: '0.5px' }}>
                                             What's Included:
@@ -572,9 +572,9 @@ export default function CandidateSubscriptions() {
                                             {features.map((feat, idx) => (
                                                 <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '0.9rem' }}>
                                                     {feat.included ? (
-                                                        <span style={{ color: '#10b981', fontWeight: 900, fontSize: '1.15rem', lineHeight: '1.2' }}>âœ“</span>
+                                                        <span style={{ color: '#10b981', fontWeight: 900, fontSize: '1.15rem', lineHeight: '1.2' }}>✓</span>
                                                     ) : (
-                                                        <span style={{ color: '#94a3b8', fontWeight: 900, fontSize: '1.15rem', lineHeight: '1.2' }}>âœ•</span>
+                                                        <span style={{ color: '#94a3b8', fontWeight: 900, fontSize: '1.15rem', lineHeight: '1.2' }}>✕</span>
                                                     )}
                                                     <div style={{ flex: 1, color: feat.included ? '#1e293b' : '#94a3b8', fontWeight: feat.included ? 600 : 400, lineHeight: 1.35 }}>
                                                         {feat.feature_name}

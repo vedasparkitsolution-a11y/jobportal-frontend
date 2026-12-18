@@ -55,7 +55,7 @@ export default function ShortlistedJobs() {
     const getStatusBadge = (status) => {
         const s = String(status || 'Shortlisted').toLowerCase();
         if (s === 'selected' || s === 'hired') {
-            return { label: 'Selected / Hired ðŸŽ‰', bg: '#dcfce7', color: '#15803d', border: '#bbf7d0' };
+            return { label: 'Selected / Hired 🎉', bg: '#dcfce7', color: '#15803d', border: '#bbf7d0' };
         }
         if (s.includes('interview')) {
             return { label: 'Interview Stage', bg: '#f3e8ff', color: '#7e22ce', border: '#d8b4fe' };

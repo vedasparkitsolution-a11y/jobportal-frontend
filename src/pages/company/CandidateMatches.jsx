@@ -131,7 +131,7 @@ export default function CandidateMatches() {
                             </span>
                             <strong style={{ display: 'block', color: '#0f172a', fontSize: '0.98rem' }}>
                                 Student Contact & Resume Unlocks: {quotaData.contactViewLimit === -1 
-                                    ? 'Unlimited Unlocks Enabled ðŸš€' 
+                                    ? 'Unlimited Unlocks Enabled 🚀' 
                                     : `${quotaData.contactsViewed || 0} of ${quotaData.contactViewLimit || 50} Used (${quotaData.contactsRemaining !== undefined ? quotaData.contactsRemaining : 'N/A'} Remaining)`}
                             </strong>
                         </div>
@@ -149,7 +149,7 @@ export default function CandidateMatches() {
                             cursor: 'pointer'
                         }}
                     >
-                        {quotaData.contactViewLimit === -1 ? 'Manage Plan' : 'Get More Student Unlocks (100 / Unlimited) â†’'}
+                        {quotaData.contactViewLimit === -1 ? 'Manage Plan' : 'Get More Student Unlocks (100 / Unlimited) →'}
                     </button>
                 </div>
             )}
@@ -178,7 +178,7 @@ export default function CandidateMatches() {
                                         {candidate.name}
                                     </h3>
                                     <p style={{ color: '#64748b', margin: 0, fontSize: '0.88rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                        <FiBriefcase /> {candidate.experience} â€¢ <FiMapPin /> {candidate.city}
+                                        <FiBriefcase /> {candidate.experience} • <FiMapPin /> {candidate.city}
                                     </p>
                                 </div>
                                 <div style={{ 

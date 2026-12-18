@@ -223,7 +223,7 @@ export default function PremiumPaymentModal({
                     <div style={{ textAlign: 'right' }}>
                         <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>Total Payable</div>
                         <div style={{ fontSize: '1.5rem', fontWeight: 900 }}>
-                            â‚¹{Number(displayPrice).toLocaleString()}
+                            ₹{Number(displayPrice).toLocaleString()}
                         </div>
                     </div>
 
@@ -276,7 +276,7 @@ export default function PremiumPaymentModal({
                                     boxShadow: activeTab === 'qr' ? '0 2px 6px rgba(0,0,0,0.08)' : 'none'
                                 }}
                             >
-                                ðŸ“± Scan UPI QR
+                                📱 Scan UPI QR
                             </button>
                             <button
                                 onClick={() => setActiveTab('upi_id')}
@@ -293,7 +293,7 @@ export default function PremiumPaymentModal({
                                     boxShadow: activeTab === 'upi_id' ? '0 2px 6px rgba(0,0,0,0.08)' : 'none'
                                 }}
                             >
-                                âš¡ Enter UPI ID
+                                ⚡ Enter UPI ID
                             </button>
                             <button
                                 onClick={() => setActiveTab('razorpay')}
@@ -310,7 +310,7 @@ export default function PremiumPaymentModal({
                                     boxShadow: activeTab === 'razorpay' ? '0 2px 6px rgba(0,0,0,0.08)' : 'none'
                                 }}
                             >
-                                ðŸ’³ Cards / Popup
+                                💳 Cards / Popup
                             </button>
                         </div>
 
@@ -327,11 +327,11 @@ export default function PremiumPaymentModal({
                                 }}>
                                     <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569' }}>Supported Apps:</span>
                                     <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#6d28d9' }}>GPay</span>
-                                    <span style={{ color: '#cbd5e1' }}>â€¢</span>
+                                    <span style={{ color: '#cbd5e1' }}>•</span>
                                     <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#6366f1' }}>PhonePe</span>
-                                    <span style={{ color: '#cbd5e1' }}>â€¢</span>
+                                    <span style={{ color: '#cbd5e1' }}>•</span>
                                     <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#5b21b6' }}>Paytm</span>
-                                    <span style={{ color: '#cbd5e1' }}>â€¢</span>
+                                    <span style={{ color: '#cbd5e1' }}>•</span>
                                     <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#16a34a' }}>BHIM</span>
                                 </div>
 
@@ -382,7 +382,7 @@ export default function PremiumPaymentModal({
                                         color: '#5b21b6',
                                         boxShadow: '0 2px 8px rgba(0,0,0,0.12)'
                                     }}>
-                                        UPI â‚¹{displayPrice}
+                                        UPI ₹{displayPrice}
                                     </div>
                                 </div>
 
@@ -503,7 +503,7 @@ export default function PremiumPaymentModal({
                                     color: '#166534',
                                     marginBottom: '18px'
                                 }}>
-                                    ðŸ’¡ <strong>How it works:</strong> We will send a payment request for <strong>â‚¹{displayPrice}</strong> to your UPI app. Open GPay / PhonePe / Paytm and approve the request.
+                                    💡 <strong>How it works:</strong> We will send a payment request for <strong>₹{displayPrice}</strong> to your UPI app. Open GPay / PhonePe / Paytm and approve the request.
                                 </div>
 
                                 <button
@@ -525,7 +525,7 @@ export default function PremiumPaymentModal({
                                         boxShadow: '0 8px 18px rgba(109, 40, 217, 0.35)'
                                     }}
                                 >
-                                    Verify & Request â‚¹{displayPrice}
+                                    Verify & Request ₹{displayPrice}
                                 </button>
                             </div>
                         )}
@@ -646,10 +646,10 @@ export default function PremiumPaymentModal({
                             <FiCheck />
                         </div>
                         <h2 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#166534', margin: '0 0 8px' }}>
-                            Payment Verified! ðŸŽ‰
+                            Payment Verified! 🎉
                         </h2>
                         <p style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.5 }}>
-                            â‚¹{displayPrice} received successfully via UPI. Your subscription to <strong>{planName}</strong> is now active!
+                            ₹{displayPrice} received successfully via UPI. Your subscription to <strong>{planName}</strong> is now active!
                         </p>
                     </div>
                 )}

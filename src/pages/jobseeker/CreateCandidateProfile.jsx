@@ -94,7 +94,7 @@ export default function CreateCandidateProfile() {
     const [targetRole, setTargetRole] = useState('');
     const [currentTitle, setCurrentTitle] = useState('');
     const [currentCompany, setCurrentCompany] = useState('');
-    const [totalExperience, setTotalExperience] = useState('1â€“3 Years');
+    const [totalExperience, setTotalExperience] = useState('1–3 Years');
     const [aboutMe, setAboutMe] = useState('');
 
     // STEP 3: Education List (Clean empty list by default - no hardcoded samples)
@@ -327,8 +327,8 @@ export default function CreateCandidateProfile() {
                 candidate_id: result?.candidate_id || candidateData.candidate_id
             });
 
-            setSuccessMessage('ðŸŽ‰ Your Profile Has Been Created Successfully!');
-            // Navigate directly â€” session is now set
+            setSuccessMessage('🎉 Your Profile Has Been Created Successfully!');
+            // Navigate directly — session is now set
             setTimeout(() => {
                 navigate('/jobseeker');
             }, 1200);
@@ -372,7 +372,7 @@ export default function CreateCandidateProfile() {
                         </span>
                         {completionScore < 85 && (
                             <span style={{ fontSize: '0.82rem', color: '#f59e0b', fontWeight: 700 }}>
-                                ðŸ’¡ Complete all steps to improve your hiring chances
+                                💡 Complete all steps to improve your hiring chances
                             </span>
                         )}
                     </div>
@@ -435,7 +435,7 @@ export default function CreateCandidateProfile() {
                                     fontWeight: 800,
                                     flexShrink: 0
                                 }}>
-                                    {isDone ? 'âœ“' : s.num}
+                                    {isDone ? '✓' : s.num}
                                 </span>
                                 <span style={{
                                     overflow: 'hidden',
@@ -723,10 +723,10 @@ export default function CreateCandidateProfile() {
                                             <label style={labelStyle}>Total Experience *</label>
                                             <div style={{ position: 'relative' }}>
                                                 <select value={totalExperience} onChange={e => setTotalExperience(e.target.value)} style={selectStyle}>
-                                                    <option value="0â€“1 Years">0â€“1 Years</option>
-                                                    <option value="1â€“3 Years">1â€“3 Years</option>
-                                                    <option value="3â€“5 Years">3â€“5 Years</option>
-                                                    <option value="5â€“10 Years">5â€“10 Years</option>
+                                                    <option value="0–1 Years">0–1 Years</option>
+                                                    <option value="1–3 Years">1–3 Years</option>
+                                                    <option value="3–5 Years">3–5 Years</option>
+                                                    <option value="5–10 Years">5–10 Years</option>
                                                     <option value="10+ Years">10+ Years</option>
                                                 </select>
                                                 <FiChevronDown size={18} style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', color: '#64748b', pointerEvents: 'none' }} />
@@ -824,7 +824,7 @@ export default function CreateCandidateProfile() {
 
                             {isFresher ? (
                                 <div style={{ padding: '24px', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '16px', color: '#166534', fontWeight: 700 }}>
-                                    âœ“ Marked as "Fresher". Work experience is optional for freshers.
+                                    ✓ Marked as "Fresher". Work experience is optional for freshers.
                                 </div>
                             ) : experienceList.length === 0 ? (
                                 <div style={{ textAlign: 'center', padding: '40px', background: '#f8fafc', borderRadius: '16px', border: '1px dashed #cbd5e1' }}>
@@ -987,12 +987,12 @@ export default function CreateCandidateProfile() {
                                 </div>
 
                                 <div>
-                                    <label style={labelStyle}>Minimum Expected Salary (â‚¹ / Year)</label>
+                                    <label style={labelStyle}>Minimum Expected Salary (₹ / Year)</label>
                                     <input type="text" value={minSalary} onChange={e => setMinSalary(e.target.value)} placeholder="e.g. 4,00,000" style={inputStyle} />
                                 </div>
 
                                 <div>
-                                    <label style={labelStyle}>Maximum Expected Salary (â‚¹ / Year)</label>
+                                    <label style={labelStyle}>Maximum Expected Salary (₹ / Year)</label>
                                     <input type="text" value={maxSalary} onChange={e => setMaxSalary(e.target.value)} placeholder="e.g. 8,00,000" style={inputStyle} />
                                 </div>
                             </div>
@@ -1013,7 +1013,7 @@ export default function CreateCandidateProfile() {
                             </button>
                         ) : (
                             <button className="btn btn-primary" onClick={handleFinishProfile} disabled={loading} style={{ padding: '14px 36px', fontWeight: 800, background: '#10b981', fontSize: '1rem' }}>
-                                {loading ? 'Saving Profile...' : 'Complete Profile ðŸŽ‰'}
+                                {loading ? 'Saving Profile...' : 'Complete Profile 🎉'}
                             </button>
                         )}
                     </div>

@@ -133,7 +133,7 @@ export default function ViewApplicants() {
             });
             const data = await res.json();
             if (res.ok) {
-                addToast('success', data.message || 'ðŸŽ‰ Candidate contact details & resume unlocked!');
+                addToast('success', data.message || '🎉 Candidate contact details & resume unlocked!');
                 await loadData();
                 if (selectedCandidate) {
                     setSelectedCandidate(prev => ({
@@ -259,7 +259,7 @@ export default function ViewApplicants() {
         if (s === 'shortlisted') return { label: 'Shortlisted', bg: '#dcfce7', color: '#15803d' };
         if (s === 'under review') return { label: 'Under Review', bg: '#fef3c7', color: '#b45309' };
         if (s === 'interview scheduled') return { label: 'Interview Scheduled', bg: '#f3e8ff', color: '#7e22ce' };
-        if (s === 'selected' || s === 'hired') return { label: 'Selected ðŸŽ‰', bg: '#10b981', color: '#ffffff' };
+        if (s === 'selected' || s === 'hired') return { label: 'Selected 🎉', bg: '#10b981', color: '#ffffff' };
         if (s === 'rejected') return { label: 'Rejected', bg: '#fee2e2', color: '#b91c1c' };
         return { label: 'New / Applied', bg: '#ede9fe', color: '#5b21b6' };
     };
@@ -297,7 +297,7 @@ export default function ViewApplicants() {
                             {job?.job_title || job?.title || 'Job Opening'}
                         </h1>
                         <p style={{ margin: 0, opacity: 0.85, fontSize: '0.95rem' }}>
-                            ðŸ“ {job?.job_location || job?.location || 'Location'} â€¢ {job?.job_type || job?.jobType || 'Full Time'} â€¢ ID: <strong>{job?.job_id || job?.id || jobId}</strong>
+                            📍 {job?.job_location || job?.location || 'Location'} • {job?.job_type || job?.jobType || 'Full Time'} • ID: <strong>{job?.job_id || job?.id || jobId}</strong>
                         </p>
                     </div>
 
@@ -331,7 +331,7 @@ export default function ViewApplicants() {
                                 </span>
                                 <strong style={{ display: 'block', color: '#ffffff', fontSize: '0.92rem' }}>
                                     Student Contact & Resume Unlocks: {quotaData.contactViewLimit === -1 
-                                        ? 'Unlimited Unlocks Enabled ðŸš€' 
+                                        ? 'Unlimited Unlocks Enabled 🚀' 
                                         : `${quotaData.contactsViewed || 0} of ${quotaData.contactViewLimit || 4} Used (${quotaData.contactsRemaining !== undefined ? quotaData.contactsRemaining : 'N/A'} Remaining)`}
                                 </strong>
                             </div>
@@ -350,7 +350,7 @@ export default function ViewApplicants() {
                                 cursor: 'pointer'
                             }}
                         >
-                            {quotaData.contactViewLimit === -1 ? 'Manage Plan' : 'Get More Unlocks (100 / Unlimited) â†’'}
+                            {quotaData.contactViewLimit === -1 ? 'Manage Plan' : 'Get More Unlocks (100 / Unlimited) →'}
                         </button>
                     </div>
                 )}
@@ -489,10 +489,10 @@ export default function ViewApplicants() {
                                         </div>
 
                                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '0.85rem', color: '#64748b', marginBottom: '10px' }}>
-                                            <span>ðŸŽ“ <strong>Education:</strong> {app.education || 'Graduate'}</span>
-                                            <span>ðŸ’¼ <strong>Experience:</strong> {app.experience || 'Fresher'}</span>
-                                            <span>âš¡ <strong>Joining:</strong> {app.joiningAvailability}</span>
-                                            <span>ðŸ“… <strong>Interview:</strong> {app.interviewAvailability}</span>
+                                            <span>🎓 <strong>Education:</strong> {app.education || 'Graduate'}</span>
+                                            <span>💼 <strong>Experience:</strong> {app.experience || 'Fresher'}</span>
+                                            <span>⚡ <strong>Joining:</strong> {app.joiningAvailability}</span>
+                                            <span>📅 <strong>Interview:</strong> {app.interviewAvailability}</span>
                                         </div>
 
                                         {/* Key Skills */}
@@ -618,7 +618,7 @@ export default function ViewApplicants() {
                                             </span>
                                         </div>
                                         <span style={{ fontSize: '0.78rem', background: '#16a34a', color: '#ffffff', padding: '3px 10px', borderRadius: '20px', fontWeight: 700 }}>
-                                            Plan Credit Used âœ“
+                                            Plan Credit Used ✓
                                         </span>
                                     </div>
 
@@ -728,11 +728,11 @@ export default function ViewApplicants() {
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
                                         <div style={{ background: '#ffffff', padding: '10px 14px', borderRadius: '10px', border: '1px dashed #fcd34d' }}>
                                             <span style={{ ...labelStyle, color: '#a16207', fontSize: '0.78rem' }}>Phone Number</span>
-                                            <p style={{ margin: 0, fontWeight: 700, color: '#94a3b8', letterSpacing: '1.5px' }}>â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢</p>
+                                            <p style={{ margin: 0, fontWeight: 700, color: '#94a3b8', letterSpacing: '1.5px' }}>••••••••••</p>
                                         </div>
                                         <div style={{ background: '#ffffff', padding: '10px 14px', borderRadius: '10px', border: '1px dashed #fcd34d' }}>
                                             <span style={{ ...labelStyle, color: '#a16207', fontSize: '0.78rem' }}>Email Address</span>
-                                            <p style={{ margin: 0, fontWeight: 700, color: '#94a3b8', letterSpacing: '1.5px' }}>â€¢â€¢â€¢â€¢â€¢â€¢@â€¢â€¢â€¢â€¢â€¢.com</p>
+                                            <p style={{ margin: 0, fontWeight: 700, color: '#94a3b8', letterSpacing: '1.5px' }}>••••••@•••••.com</p>
                                         </div>
                                     </div>
                                 </div>
@@ -791,7 +791,7 @@ export default function ViewApplicants() {
                                                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                                                                 {ans.map((item, itemIdx) => (
                                                                     <span key={itemIdx} style={{ background: '#f0fdf4', color: '#15803d', border: '1px solid #bbf7d0', padding: '2px 8px', borderRadius: '6px', fontSize: '0.82rem', fontWeight: 700 }}>
-                                                                        âœ“ {item}
+                                                                        ✓ {item}
                                                                     </span>
                                                                 ))}
                                                             </div>
@@ -833,7 +833,7 @@ export default function ViewApplicants() {
                                             </a>
                                         </div>
                                     ) : (
-                                        <p style={{ margin: 0, color: '#16a34a', fontWeight: 700, fontSize: '0.88rem' }}>âœ“ Digital profile and application answers available above.</p>
+                                        <p style={{ margin: 0, color: '#16a34a', fontWeight: 700, fontSize: '0.88rem' }}>✓ Digital profile and application answers available above.</p>
                                     )
                                 ) : (
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '6px' }}>
@@ -894,7 +894,7 @@ export default function ViewApplicants() {
                     zIndex: 1200, padding: '20px'
                 }}>
                     <div style={{ background: '#ffffff', borderRadius: '20px', padding: '32px', width: '100%', maxWidth: '480px', boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)' }}>
-                        <h3 style={{ margin: '0 0 8px', fontSize: '1.3rem', fontWeight: 800, color: '#0f172a' }}>ðŸ“… Schedule Interview</h3>
+                        <h3 style={{ margin: '0 0 8px', fontSize: '1.3rem', fontWeight: 800, color: '#0f172a' }}>📅 Schedule Interview</h3>
                         <p style={{ color: '#64748b', fontSize: '0.88rem', marginBottom: '20px' }}>
                             Scheduling interview for <strong>{interviewModal.candidateName}</strong>
                         </p>

@@ -77,7 +77,7 @@ export default function MyApplications({ filterMode = 'all' }) {
         if (s === 'under review') return { label: 'Under Review', bg: '#fef3c7', color: '#b45309' };
         if (s === 'interview scheduled' || s === 'interview_scheduled') return { label: 'Interview Scheduled', bg: '#f3e8ff', color: '#7e22ce' };
         if (s === 'interview completed' || s === 'interview_completed') return { label: 'Interview Completed', bg: '#e0e7ff', color: '#4338ca' };
-        if (s === 'selected' || s === 'hired') return { label: 'Selected ðŸŽ‰', bg: '#10b981', color: '#ffffff' };
+        if (s === 'selected' || s === 'hired') return { label: 'Selected 🎉', bg: '#10b981', color: '#ffffff' };
         if (s === 'rejected') return { label: 'Rejected', bg: '#fee2e2', color: '#b91c1c' };
         return { label: 'Applied', bg: '#ede9fe', color: '#5b21b6' };
     };
@@ -105,7 +105,7 @@ export default function MyApplications({ filterMode = 'all' }) {
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                             {notifications.slice(0, 3).map(n => (
                                 <p key={n.id} style={{ margin: 0, fontSize: '0.88rem', color: '#0c4a6e', fontWeight: 600 }}>
-                                    â€¢ {n.message} <span style={{ fontSize: '0.75rem', color: '#5b21b6', opacity: 0.8 }}>({new Date(n.time).toLocaleDateString()})</span>
+                                    • {n.message} <span style={{ fontSize: '0.75rem', color: '#5b21b6', opacity: 0.8 }}>({new Date(n.time).toLocaleDateString()})</span>
                                 </p>
                             ))}
                         </div>
@@ -256,7 +256,7 @@ export default function MyApplications({ filterMode = 'all' }) {
                                 <div>
                                     <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#5b21b6', textTransform: 'uppercase' }}>Submitted Application Answers</span>
                                     <h3 style={{ margin: '2px 0 0', fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
-                                        {selectedAnswersApp.jobTitle} â€“ {selectedAnswersApp.companyName}
+                                        {selectedAnswersApp.jobTitle} – {selectedAnswersApp.companyName}
                                     </h3>
                                 </div>
                                 <button onClick={() => setSelectedAnswersApp(null)} style={{ border: 'none', background: '#ffffff', borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 6px rgba(0,0,0,0.06)' }}>
@@ -279,7 +279,7 @@ export default function MyApplications({ filterMode = 'all' }) {
                                                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                                                             {ans.map((item, itemIdx) => (
                                                                 <span key={itemIdx} style={{ background: '#f0fdf4', color: '#15803d', border: '1px solid #bbf7d0', padding: '2px 8px', borderRadius: '6px', fontSize: '0.82rem', fontWeight: 700 }}>
-                                                                    âœ“ {item}
+                                                                    ✓ {item}
                                                                 </span>
                                                             ))}
                                                         </div>

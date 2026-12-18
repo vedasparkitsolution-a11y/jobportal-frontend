@@ -393,7 +393,7 @@ export default function JobSeekerProfile() {
                                     </div>
                                 ))
                             ) : (
-                                <p style={{ margin: 0, fontSize: '0.85rem', color: '#78350f', fontWeight: 600 }}>ðŸŽ‰ Your candidate profile is fully complete!</p>
+                                <p style={{ margin: 0, fontSize: '0.85rem', color: '#78350f', fontWeight: 600 }}>🎉 Your candidate profile is fully complete!</p>
                             )}
 
                             <button
@@ -654,7 +654,7 @@ export default function JobSeekerProfile() {
                                             <p style={{ margin: '0 0 8px 0', fontSize: '0.88rem', color: '#475569' }}>{proj.description}</p>
                                             {proj.link && (
                                                 <a href={proj.link} target="_blank" rel="noreferrer" style={{ fontSize: '0.82rem', color: '#6d28d9', fontWeight: 600, textDecoration: 'none' }}>
-                                                    ðŸ”— View Project Link
+                                                    🔗 View Project Link
                                                 </a>
                                             )}
                                         </div>
@@ -688,7 +688,7 @@ export default function JobSeekerProfile() {
                                         <div key={acc.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #f1f5f9', paddingBottom: '8px' }}>
                                             <div>
                                                 <h4 style={{ margin: '0 0 2px 0', fontSize: '0.92rem', fontWeight: 700, color: '#0f172a' }}>{acc.title}</h4>
-                                                <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>{acc.issuer} â€¢ {acc.details}</p>
+                                                <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>{acc.issuer} • {acc.details}</p>
                                             </div>
                                             <button onClick={() => handleDeleteItem('accomplishments', acc.id)} style={{ ...iconBtnStyle, color: '#ef4444' }}><FiX size={14} /></button>
                                         </div>
@@ -779,7 +779,7 @@ export default function JobSeekerProfile() {
                                     }}>
                                         <div>
                                             <h4 style={{ margin: '0 0 4px 0', fontSize: '0.92rem', fontWeight: 700, color: '#0f172a' }}>
-                                                ðŸ“„ {profile.name}_Resume.pdf
+                                                📄 {profile.name}_Resume.pdf
                                             </h4>
                                             <span style={{ fontSize: '0.78rem', color: '#64748b' }}>Uploaded on active account</span>
                                         </div>
@@ -822,12 +822,12 @@ export default function JobSeekerProfile() {
                             <div style={statCardStyle}>
                                 <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>Profile Views</span>
                                 <h3 style={{ margin: '8px 0 0 0', fontSize: '1.8rem', fontWeight: 800, color: '#6d28d9' }}>148</h3>
-                                <small style={{ color: '#10b981', fontWeight: 700 }}>â†‘ +24% this week</small>
+                                <small style={{ color: '#10b981', fontWeight: 700 }}>↑ +24% this week</small>
                             </div>
                             <div style={statCardStyle}>
                                 <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>Search Appearances</span>
                                 <h3 style={{ margin: '8px 0 0 0', fontSize: '1.8rem', fontWeight: 800, color: '#5b21b6' }}>312</h3>
-                                <small style={{ color: '#10b981', fontWeight: 700 }}>â†‘ Top 5% in Chennai</small>
+                                <small style={{ color: '#10b981', fontWeight: 700 }}>↑ Top 5% in Chennai</small>
                             </div>
                             <div style={statCardStyle}>
                                 <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>Recruiter Actions</span>

@@ -61,10 +61,10 @@ export default function JobFilterSidebar({ filters, onFilterChange, onClearAll, 
             key: 'salary',
             options: [
                 { label: 'Any Salary', value: '' },
-                { label: 'Up to â‚¹3 L / Year (Stipend)', value: 'up_to_3l' },
-                { label: 'â‚¹3 Lakhs - â‚¹6 Lakhs / Year', value: '3l_6l' },
-                { label: 'â‚¹6 Lakhs - â‚¹12 Lakhs / Year', value: '6l_12l' },
-                { label: 'Above â‚¹12 Lakhs / Year', value: 'above_12l' },
+                { label: 'Up to ₹3 L / Year (Stipend)', value: 'up_to_3l' },
+                { label: '₹3 Lakhs - ₹6 Lakhs / Year', value: '3l_6l' },
+                { label: '₹6 Lakhs - ₹12 Lakhs / Year', value: '6l_12l' },
+                { label: 'Above ₹12 Lakhs / Year', value: 'above_12l' },
             ]
         },
         {

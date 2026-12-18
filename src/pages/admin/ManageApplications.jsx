@@ -116,7 +116,7 @@ export default function ManageApplications() {
         if (s === 'shortlisted') return { label: 'Shortlisted', bg: '#dcfce7', color: '#15803d' };
         if (s === 'under review') return { label: 'Under Review', bg: '#fef3c7', color: '#b45309' };
         if (s === 'interview scheduled') return { label: 'Interview Scheduled', bg: '#f3e8ff', color: '#7e22ce' };
-        if (s === 'selected' || s === 'hired') return { label: 'Selected ðŸŽ‰', bg: '#10b981', color: '#ffffff' };
+        if (s === 'selected' || s === 'hired') return { label: 'Selected 🎉', bg: '#10b981', color: '#ffffff' };
         if (s === 'rejected') return { label: 'Rejected', bg: '#fee2e2', color: '#b91c1c' };
         return { label: 'New / Applied', bg: '#ede9fe', color: '#5b21b6' };
     };
@@ -271,7 +271,7 @@ export default function ManageApplications() {
                                             {/* Qualifications & Skills */}
                                             <td style={{ padding: '18px 20px' }}>
                                                 <div style={{ fontSize: '0.85rem', color: '#334155', fontWeight: 600, marginBottom: '4px' }}>
-                                                    ðŸŽ“ {app.education || 'Graduate'} â€¢ ðŸ’¼ {app.experience || 'Fresher'}
+                                                    🎓 {app.education || 'Graduate'} • 💼 {app.experience || 'Fresher'}
                                                 </div>
                                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                                                     {(typeof app.skills === 'string' ? app.skills.split(',') : (app.skills || [])).slice(0, 3).map((s, idx) => (
@@ -285,10 +285,10 @@ export default function ManageApplications() {
                                             {/* Joining & Interview Availability */}
                                             <td style={{ padding: '18px 20px' }}>
                                                 <div style={{ fontSize: '0.82rem', color: '#5b21b6', fontWeight: 700 }}>
-                                                    âš¡ Join: {app.joiningAvailability}
+                                                    ⚡ Join: {app.joiningAvailability}
                                                 </div>
                                                 <div style={{ fontSize: '0.78rem', color: '#7c3aed', fontWeight: 600 }}>
-                                                    ðŸ“… Int: {app.interviewAvailability}
+                                                    📅 Int: {app.interviewAvailability}
                                                 </div>
                                             </td>
 
@@ -351,7 +351,7 @@ export default function ManageApplications() {
                             <div>
                                 <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#5b21b6', textTransform: 'uppercase' }}>Candidate Application</span>
                                 <h3 style={{ margin: '2px 0 0', fontSize: '1.35rem', fontWeight: 800, color: '#0f172a' }}>
-                                    {selectedCandidate.candidateName} â€” {selectedCandidate.jobTitle}
+                                    {selectedCandidate.candidateName} — {selectedCandidate.jobTitle}
                                 </h3>
                             </div>
                             <button onClick={() => setSelectedCandidate(null)} style={{ border: 'none', background: '#ffffff', borderRadius: '50%', width: '36px', height: '36px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 6px rgba(0,0,0,0.06)' }}>
@@ -421,7 +421,7 @@ export default function ManageApplications() {
                                                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                                                                 {ans.map((item, itemIdx) => (
                                                                     <span key={itemIdx} style={{ background: '#f0fdf4', color: '#15803d', border: '1px solid #bbf7d0', padding: '2px 8px', borderRadius: '6px', fontSize: '0.82rem', fontWeight: 700 }}>
-                                                                        âœ“ {item}
+                                                                        ✓ {item}
                                                                     </span>
                                                                 ))}
                                                             </div>

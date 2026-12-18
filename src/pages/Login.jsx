@@ -10,12 +10,12 @@ import { FcGoogle } from 'react-icons/fc';
 import { sendCandidateOtp, verifyCandidateOtp } from '../services/candidateService';
 
 const COUNTRY_CODES = [
-    { code: '+91', name: 'India', flag: 'ðŸ‡®ðŸ‡³' },
-    { code: '+1', name: 'USA / Canada', flag: 'ðŸ‡ºðŸ‡¸' },
-    { code: '+44', name: 'UK', flag: 'ðŸ‡¬ðŸ‡§' },
-    { code: '+971', name: 'UAE', flag: 'ðŸ‡¦ðŸ‡ª' },
-    { code: '+65', name: 'Singapore', flag: 'ðŸ‡¸ðŸ‡¬' },
-    { code: '+61', name: 'Australia', flag: 'ðŸ‡¦ðŸ‡º' },
+    { code: '+91', name: 'India', flag: '🇮🇳' },
+    { code: '+1', name: 'USA / Canada', flag: '🇺🇸' },
+    { code: '+44', name: 'UK', flag: '🇬🇧' },
+    { code: '+971', name: 'UAE', flag: '🇦🇪' },
+    { code: '+65', name: 'Singapore', flag: '🇸🇬' },
+    { code: '+61', name: 'Australia', flag: '🇦🇺' },
 ];
 
 export default function Login() {
@@ -355,21 +355,24 @@ export default function Login() {
                                     <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '8px' }}>
                                         Mobile Number *
                                     </label>
-                                    <div style={{ display: 'flex', gap: '10px' }}>
+                                    <div style={{ display: 'flex', alignItems: 'stretch', gap: '8px', width: '100%' }}>
                                         <select 
                                             value={countryCode}
                                             onChange={(e) => setCountryCode(e.target.value)}
+                                            aria-label="Country code"
                                             style={{
-                                                padding: '12px', borderRadius: '12px', border: '1.5px solid #cbd5e1',
-                                                background: '#f8fafc', fontWeight: 700, fontSize: '0.92rem', color: '#1e293b',
-                                                cursor: 'pointer', outline: 'none'
+                                                width: '104px', minWidth: '96px', maxWidth: '108px', flexShrink: 0,
+                                                height: '48px', padding: '0 8px', borderRadius: '12px',
+                                                border: '1.5px solid #cbd5e1', background: '#f8fafc',
+                                                fontWeight: 700, fontSize: '0.9rem', color: '#1e293b',
+                                                cursor: 'pointer', outline: 'none', boxSizing: 'border-box'
                                             }}
                                         >
                                             {COUNTRY_CODES.map(c => (
                                                 <option key={c.code} value={c.code}>{c.flag} {c.code}</option>
                                             ))}
                                         </select>
-                                        <div style={{ position: 'relative', flex: 1 }}>
+                                        <div style={{ position: 'relative', flex: 1, minWidth: 0 }}>
                                             <input 
                                                 type="tel"
                                                 inputMode="numeric"
@@ -382,12 +385,14 @@ export default function Login() {
                                                 required
                                                 autoFocus
                                                 style={{
-                                                    width: '100%', padding: '12px 14px 12px 40px', borderRadius: '12px',
+                                                    width: '100%', minWidth: 0, height: '48px',
+                                                    padding: '0 12px 0 38px', borderRadius: '12px',
                                                     border: '1.5px solid #cbd5e1', fontSize: '1rem', fontWeight: 600,
-                                                    outline: 'none', transition: 'border 0.2s'
+                                                    outline: 'none', transition: 'border 0.2s', boxSizing: 'border-box',
+                                                    background: '#ffffff', color: '#0f172a'
                                                 }}
                                             />
-                                            <FiSmartphone style={{ position: 'absolute', left: '14px', top: '16px', color: '#94a3b8', fontSize: '1.1rem' }} />
+                                            <FiSmartphone style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8', fontSize: '1.05rem', pointerEvents: 'none' }} />
                                         </div>
                                     </div>
                                 </div>
@@ -440,21 +445,22 @@ export default function Login() {
                             </p>
 
                             <form onSubmit={handleVerifyOtp}>
-                                <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginBottom: '24px' }}>
+                                <div style={{ display: 'flex', gap: '8px', justifyContent: 'space-between', width: '100%', marginBottom: '24px' }}>
                                     {otp.map((data, index) => (
                                         <input
                                             key={index}
                                             type="text"
+                                            inputMode="numeric"
                                             maxLength={1}
                                             value={data}
                                             onChange={(e) => handleOtpChange(e.target, index)}
                                             onKeyDown={(e) => handleOtpKeyDown(e, index)}
                                             style={{
-                                                width: '48px', height: '54px', borderRadius: '12px',
+                                                flex: 1, minWidth: 0, maxWidth: '48px', height: '50px', borderRadius: '12px',
                                                 border: data ? `2px solid ${brandColor}` : '1.5px solid #cbd5e1',
-                                                textAlign: 'center', fontSize: '1.4rem', fontWeight: 800,
+                                                textAlign: 'center', fontSize: '1.3rem', fontWeight: 800,
                                                 color: '#1e293b', background: data ? lightBg : '#f8fafc',
-                                                outline: 'none'
+                                                outline: 'none', boxSizing: 'border-box'
                                             }}
                                         />
                                     ))}
@@ -572,7 +578,7 @@ export default function Login() {
                                     onClick={() => { setError(''); setStep('MOBILE'); }}
                                     style={{ background: 'none', border: 'none', color: '#64748b', fontWeight: 600, cursor: 'pointer', fontSize: '0.85rem' }}
                                 >
-                                    â† Use different mobile number
+                                    ← Use different mobile number
                                 </button>
                             </div>
                         </div>
@@ -627,7 +633,7 @@ export default function Login() {
                                             type={showPassword ? 'text' : 'password'}
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
-                                            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                                            placeholder="••••••••"
                                             required
                                             style={{
                                                 width: '100%', padding: '12px 44px 12px 40px', borderRadius: '12px',
@@ -687,14 +693,14 @@ export default function Login() {
                                     onClick={handleGoToCreateAccount}
                                     style={{ background: 'none', border: 'none', color: brandColor, fontWeight: 800, cursor: 'pointer', fontSize: '0.88rem' }}
                                 >
-                                    Don't have an account? Create Account â†’
+                                    Don't have an account? Create Account →
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => { setError(''); setStep('CHOICE'); }}
                                     style={{ background: 'none', border: 'none', color: '#64748b', fontWeight: 600, cursor: 'pointer', fontSize: '0.82rem' }}
                                 >
-                                    â† Back to Options
+                                    ← Back to Options
                                 </button>
                             </div>
                         </div>

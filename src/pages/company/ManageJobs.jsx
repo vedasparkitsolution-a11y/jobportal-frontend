@@ -141,7 +141,7 @@ export default function ManageJobs() {
                     </div>
                     {quotaData && !quotaData.canPostMore ? (
                         <Link to="/company/subscriptions" className="btn btn-primary" style={{ padding: '12px 24px', fontWeight: 800, background: '#dc2626', borderColor: '#dc2626' }}>
-                            âš¡ Limit Reached ({quotaData.postedCount}/{quotaData.allowedLimit}) â€” Upgrade Plan
+                            ⚡ Limit Reached ({quotaData.postedCount}/{quotaData.allowedLimit}) — Upgrade Plan
                         </Link>
                     ) : (
                         <Link to="/company/post-job" className="btn btn-primary" style={{ padding: '12px 24px', fontWeight: 800 }}>
@@ -195,7 +195,7 @@ export default function ManageJobs() {
                                 gap: '6px'
                             }}
                         >
-                            âš¡ {quotaData.canPostMore ? 'Upgrade Quota (20, 50, 100 Jobs)' : 'Limit Reached â€” Upgrade Now'}
+                            ⚡ {quotaData.canPostMore ? 'Upgrade Quota (20, 50, 100 Jobs)' : 'Limit Reached — Upgrade Now'}
                         </Link>
                     </div>
                 )}
@@ -235,7 +235,7 @@ export default function ManageJobs() {
                                                     </span>
                                                     {job.hiring_priority === 'Urgent' && (
                                                         <span style={{ background: '#fef2f2', color: '#ef4444', border: '1px solid #fecaca', padding: '2px 8px', borderRadius: '12px', fontSize: '0.72rem', fontWeight: 800 }}>
-                                                            ðŸ”¥ Urgent
+                                                            🔥 Urgent
                                                         </span>
                                                     )}
                                                 </div>

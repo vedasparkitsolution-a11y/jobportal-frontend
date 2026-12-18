@@ -489,7 +489,7 @@ export default function ApplicationQuestionsModal({
                                 gap: '16px'
                             }}>
                                 <div style={{ fontSize: '0.82rem', color: '#64748b' }}>
-                                    ðŸ”’ Your contact details will remain private & secure.
+                                    🔒 Your contact details will remain private & secure.
                                 </div>
 
                                 <div style={{ display: 'flex', gap: '12px' }}>

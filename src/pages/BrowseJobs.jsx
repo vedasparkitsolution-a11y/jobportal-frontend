@@ -126,7 +126,7 @@ export default function BrowseJobs() {
                     name: 'Current GPS Location'
                 };
                 setUserCoordinates(coords);
-                setGeoStatusMsg(`ðŸ“ Location detected: ${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`);
+                setGeoStatusMsg(`📍 Location detected: ${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`);
                 setDetectingLocation(false);
                 await fetchJobs(coords, selectedRadius);
             },
@@ -135,7 +135,7 @@ export default function BrowseJobs() {
                 // Fallback to default Bangalore coordinates for demo
                 const fbCoords = { lat: 12.9716, lng: 77.5946, name: 'Bangalore (Demo GPS)' };
                 setUserCoordinates(fbCoords);
-                setGeoStatusMsg('ðŸ“ GPS permission bypassed: centered on Bangalore Metro');
+                setGeoStatusMsg('📍 GPS permission bypassed: centered on Bangalore Metro');
                 setDetectingLocation(false);
                 fetchJobs(fbCoords, selectedRadius);
             },
@@ -149,7 +149,7 @@ export default function BrowseJobs() {
         if (coords) {
             const cObj = { ...coords, name: cityName };
             setUserCoordinates(cObj);
-            setGeoStatusMsg(`ðŸ“ Location set to ${cityName}`);
+            setGeoStatusMsg(`📍 Location set to ${cityName}`);
             await fetchJobs(cObj, selectedRadius);
         }
     };
@@ -352,7 +352,7 @@ export default function BrowseJobs() {
                                     }}
                                 >
                                     <FiCompass className={detectingLocation ? 'spin' : ''} />
-                                    {detectingLocation ? 'Locating...' : userCoordinates ? `ðŸ“ ${userCoordinates.name || 'Located'}` : 'Detect My GPS Location'}
+                                    {detectingLocation ? 'Locating...' : userCoordinates ? `📍 ${userCoordinates.name || 'Located'}` : 'Detect My GPS Location'}
                                 </button>
 
                                 {/* Radius Selector */}
@@ -494,7 +494,7 @@ export default function BrowseJobs() {
                                 <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>Active Filters:</span>
                                 {userCoordinates && (
                                     <span className="active-tag-pill" style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>
-                                        <span>ðŸ“ Within {selectedRadius} km of <strong>{userCoordinates.name || 'GPS'}</strong></span>
+                                        <span>📍 Within {selectedRadius} km of <strong>{userCoordinates.name || 'GPS'}</strong></span>
                                         <button onClick={handleClearGeoLocation} title="Remove Geo filter"><FiX /></button>
                                     </span>
                                 )}
@@ -599,7 +599,7 @@ export default function BrowseJobs() {
                                         <div>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
                                                 <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#2563eb', background: '#eff6ff', padding: '2px 8px', borderRadius: '6px' }}>
-                                                    {j.distance_km !== null && j.distance_km !== undefined ? `ðŸ“ ${j.distance_km} km away` : 'ðŸ“ Geotagged'}
+                                                    {j.distance_km !== null && j.distance_km !== undefined ? `📍 ${j.distance_km} km away` : '📍 Geotagged'}
                                                 </span>
                                                 <span style={{ fontSize: '0.72rem', color: '#64748b' }}>{j.jobType || 'Full Time'}</span>
                                             </div>
