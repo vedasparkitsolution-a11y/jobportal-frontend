@@ -307,8 +307,10 @@ export default function About() {
                                 variants={fadeUp}
                             >
                                 <div className="feature-icon">{item.icon}</div>
-                                <h3>{item.title}</h3>
-                                <p>{item.description}</p>
+                                <div className="feature-card-body">
+                                    <h3>{item.title}</h3>
+                                    <p>{item.description}</p>
+                                </div>
                             </motion.div>
                         ))}
                     </div>

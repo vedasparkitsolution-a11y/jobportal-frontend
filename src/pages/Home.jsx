@@ -163,17 +163,18 @@ export default function Home() {
                         viewport={{ once: true, amount: 0.3 }}
                         variants={fadeUp}
                     >
+                        <span className="section-eyebrow">Why Vedaspark.pro</span>
                         <h2>{t('home.whyChooseTitle', 'Why Choose Vedaspark.pro?')}</h2>
-                        <p>{t('home.heroSubtitle', 'Everything you need to land your next opportunity or find the right hire.')}</p>
+                        <p>{t('home.whyChooseSubtitle', 'Everything you need to land your next opportunity or hire verified talent faster.')}</p>
                     </motion.div>
                     <div className="features-grid">
                         {[
                             { icon: <FiSearch />, title: t('home.whyChoose1Title', 'Verified Employers Only'), desc: t('home.whyChoose1Desc', 'All companies are strictly vetted with approved access verification.') },
                             { icon: <FiShield />, title: t('home.whyChoose2Title', 'Instant Application Tracking'), desc: t('home.whyChoose2Desc', 'Track your hiring progress from review to offer in real time.') },
                             { icon: <FiUsers />, title: t('home.whyChoose3Title', '1-on-1 Certified Mentors'), desc: t('home.whyChoose3Desc', 'Get resume teardowns and interview coaching from senior leaders.') },
-                            { icon: <FiBriefcase />, title: t('employer.workspaceTitle', 'Company Dashboard'), desc: t('candidate.findOpportunity', 'Manage job postings, review candidates, and download resumes all from one place.') },
-                            { icon: <FiTrendingUp />, title: t('candidate.appliedJobs', 'Track Applications'), desc: t('candidate.quotaTitle', 'Keep track of all your job applications and their status in your personal dashboard.') },
-                            { icon: <FiCheckCircle />, title: t('candidate.mentorDeskTitle', 'Career Mentors & Support'), desc: t('candidate.mentorDeskDesc', 'Book mock interview drills, live resume teardowns, and customized career roadmaps.') },
+                            { icon: <FiBriefcase />, title: t('home.whyChoose4Title', 'Employer Hiring Workspace'), desc: t('home.whyChoose4Desc', 'Manage job openings, review applicants, and run structured hiring pipelines in one place.') },
+                            { icon: <FiTrendingUp />, title: t('home.whyChoose5Title', 'AI Career & Skill Matching'), desc: t('home.whyChoose5Desc', 'Analyze your resume, uncover skill gaps, and get matched with high-fit opportunities.') },
+                            { icon: <FiCheckCircle />, title: t('home.whyChoose6Title', 'Dedicated Placement Support'), desc: t('candidate.mentorDeskDesc', 'Book mock interview drills, live resume teardowns, and customized career roadmaps.') },
                         ].map((f, i) => (
                             <motion.div
                                 key={i}
@@ -185,8 +186,10 @@ export default function Home() {
                                 variants={fadeUp}
                             >
                                 <div className="feature-icon">{f.icon}</div>
-                                <h3>{f.title}</h3>
-                                <p>{f.desc}</p>
+                                <div className="feature-card-body">
+                                    <h3>{f.title}</h3>
+                                    <p>{f.desc}</p>
+                                </div>
                             </motion.div>
                         ))}
                     </div>
@@ -234,7 +237,7 @@ export default function Home() {
                         {t('home.ctaSubtitle', 'Join thousands of professionals who found their dream job on Vedaspark.pro')}
                     </motion.p>
                     <motion.div
-                        style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}
+                        className="cta-actions-row"
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true }}
@@ -243,15 +246,15 @@ export default function Home() {
                     >
                         <button 
                             onClick={() => setIsCandidateModalOpen(true)} 
-                            className="btn btn-white btn-lg"
+                            className="btn btn-white btn-lg cta-primary-btn"
                             style={{ cursor: 'pointer' }}
                         >
                             <FiUsers /> {t('home.ctaCandidateBtn', 'Sign Up as Job Seeker')}
                         </button>
                         <button 
                             onClick={() => setIsEmployerModalOpen(true)} 
-                            className="btn btn-outline btn-lg" 
-                            style={{ color: 'white', borderColor: 'rgba(255,255,255,0.5)', cursor: 'pointer' }}
+                            className="btn btn-outline btn-lg cta-secondary-btn" 
+                            style={{ color: 'white', borderColor: 'rgba(255,255,255,0.55)', cursor: 'pointer' }}
                         >
                             <FiBriefcase /> {t('home.ctaEmployerBtn', 'Register Company')}
                         </button>
