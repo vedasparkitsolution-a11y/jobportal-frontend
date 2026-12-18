@@ -344,79 +344,107 @@ export default function Navbar() {
                 <div className="navbar-mobile-drawer" style={{
                     position: 'absolute', top: '72px', left: 0, right: 0,
                     background: 'white', borderBottom: '1px solid #e2e8f0',
-                    padding: '20px', display: 'flex', flexDirection: 'column', gap: '14px',
+                    padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px',
                     zIndex: 999, boxShadow: '0 10px 25px rgba(15, 23, 42, 0.08)',
                     maxHeight: 'calc(100vh - 72px)', overflowY: 'auto'
                 }}>
-                    <div style={{ paddingBottom: '10px', borderBottom: '1px solid #f1f5f9' }}>
-                        <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', marginBottom: '6px' }}>
-                            {t('common.language', 'Language')}
-                        </div>
-                        <LanguageSwitcher compact={false} />
-                    </div>
-
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingBottom: '12px', borderBottom: '1px solid #f1f5f9' }}>
-                        <Link to="/jobs" onClick={() => setMenuOpen(false)} style={{ color: '#0f172a', fontWeight: 600, textDecoration: 'none', padding: '4px 0' }}>
-                            {t('nav.browseJobs', 'Browse Jobs')}
-                        </Link>
-                        <Link to="/about" onClick={() => setMenuOpen(false)} style={{ color: '#0f172a', fontWeight: 600, textDecoration: 'none', padding: '4px 0' }}>
-                            About Us
-                        </Link>
-                        <Link to="/careers" onClick={() => setMenuOpen(false)} style={{ color: '#0f172a', fontWeight: 600, textDecoration: 'none', padding: '4px 0' }}>
-                            Careers
-                        </Link>
-                        <Link to="/pricing" onClick={() => setMenuOpen(false)} style={{ color: '#0f172a', fontWeight: 600, textDecoration: 'none', padding: '4px 0' }}>
-                            {t('nav.pricing', 'Pricing')}
-                        </Link>
-                    </div>
-
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '2px' }}>
-                        {isCandidate && (
-                            <Link 
-                                to="/jobseeker/profile" 
-                                onClick={() => setMenuOpen(false)} 
-                                style={{ color: '#6d28d9', fontWeight: 700, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}
-                            >
-                                <FiUser /> {t('nav.profile', 'My Profile')} ({userData?.name || 'Candidate'})
-                            </Link>
-                        )}
+                    {isCandidate && (
                         <Link 
-                            to={isCandidate ? '/jobseeker' : '#'} 
-                            onClick={(e) => { 
-                                setMenuOpen(false); 
-                                if (!isCandidate) {
-                                    e.preventDefault();
-                                    setIsCandidateModalOpen(true);
-                                }
-                            }} 
-                            style={{ color: '#6d28d9', fontWeight: 700, textDecoration: 'none' }}
+                            to="/jobseeker/profile" 
+                            onClick={() => setMenuOpen(false)} 
+                            style={{
+                                color: '#5b21b6',
+                                fontWeight: 700,
+                                textDecoration: 'none',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '8px',
+                                padding: '10px 14px',
+                                borderRadius: '10px',
+                                background: '#f5f3ff',
+                                border: '1px solid #ddd6fe'
+                            }}
                         >
-                            {t('nav.candidateLogin', 'Candidate Login')}
+                            <FiUser /> {t('nav.profile', 'My Profile')} ({userData?.name || 'Candidate'})
                         </Link>
-                        <Link 
-                            to={isEmployer ? '/company' : '#'} 
-                            onClick={(e) => { 
-                                setMenuOpen(false); 
-                                if (!isEmployer) {
-                                    e.preventDefault();
-                                    setIsEmployerModalOpen(true);
-                                }
-                            }} 
-                            style={{ color: '#6d28d9', fontWeight: 700, textDecoration: 'none' }}
+                    )}
+                    <Link 
+                        to={isCandidate ? '/jobseeker' : '#'} 
+                        onClick={(e) => { 
+                            setMenuOpen(false); 
+                            if (!isCandidate) {
+                                e.preventDefault();
+                                setIsCandidateModalOpen(true);
+                            }
+                        }} 
+                        style={{
+                            ...activeBtnStyle,
+                            justifyContent: 'center',
+                            width: '100%',
+                            padding: '12px 18px'
+                        }}
+                    >
+                        {t('nav.candidateLogin', 'Candidate Login')}
+                    </Link>
+                    <Link 
+                        to={isEmployer ? '/company' : '#'} 
+                        onClick={(e) => { 
+                            setMenuOpen(false); 
+                            if (!isEmployer) {
+                                e.preventDefault();
+                                setIsEmployerModalOpen(true);
+                            }
+                        }} 
+                        style={{
+                            ...inactiveBtnStyle,
+                            justifyContent: 'center',
+                            width: '100%',
+                            padding: '12px 18px'
+                        }}
+                    >
+                        {t('nav.employerLogin', 'Employer Login')}
+                    </Link>
+                    {isAdmin && (
+                        <Link
+                            to="/admin"
+                            onClick={() => setMenuOpen(false)}
+                            style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: '8px',
+                                padding: '12px 18px',
+                                borderRadius: '10px',
+                                background: '#fef3c7',
+                                color: '#d97706',
+                                textDecoration: 'none',
+                                fontWeight: 700
+                            }}
                         >
-                            {t('nav.employerLogin', 'Employer Login')}
+                            <FiShield /> {t('nav.adminPortal', 'Admin Panel')}
                         </Link>
-                        {isAdmin && (
-                            <Link to="/admin" onClick={() => setMenuOpen(false)} style={{ color: '#d97706', fontWeight: 700, textDecoration: 'none' }}>
-                                <FiShield /> {t('nav.adminPortal', 'Admin Panel')}
-                            </Link>
-                        )}
-                        {currentUser && (
-                            <button onClick={handleLogout} style={{ color: '#ef4444', background: 'none', border: 'none', textAlign: 'left', padding: '8px 0', fontWeight: 700, cursor: 'pointer' }}>
-                                {t('nav.logout', 'Log Out')}
-                            </button>
-                        )}
-                    </div>
+                    )}
+                    {currentUser && (
+                        <button
+                            onClick={handleLogout}
+                            style={{
+                                color: '#ef4444',
+                                background: '#fef2f2',
+                                border: '1px solid #fecaca',
+                                borderRadius: '10px',
+                                textAlign: 'center',
+                                padding: '11px 18px',
+                                fontWeight: 700,
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: '8px'
+                            }}
+                        >
+                            <FiLogOut /> {t('nav.logout', 'Log Out')}
+                        </button>
+                    )}
                 </div>
             )}
 
