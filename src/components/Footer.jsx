@@ -51,9 +51,12 @@ export default function Footer() {
                     {/* Column 3: Legal & Policy */}
                     <div className="footer-col">
                         <p style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1e293b', marginBottom: '12px' }}>
-                            Legal &amp; Compliance
+                            <Link to="/legal-compliance" style={{ color: '#1e293b', textDecoration: 'none' }}>
+                                Legal &amp; Compliance
+                            </Link>
                         </p>
                         <ul className="footer-link-list">
+                            <li><Link to="/legal-compliance">Legal &amp; Compliance Hub</Link></li>
                             <li><Link to="/privacy">Privacy Policy</Link></li>
                             <li><Link to="/terms">Terms of Use</Link></li>
                             <li><Link to="/payment-policy">Payment Policy</Link></li>

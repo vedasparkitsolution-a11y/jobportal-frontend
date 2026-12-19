@@ -1,8 +1,9 @@
 import { Link, useLocation } from 'react-router-dom';
-import { FiShield, FiFileText, FiCreditCard, FiRefreshCw, FiMail, FiPhoneCall, FiChevronRight } from 'react-icons/fi';
+import { FiShield, FiFileText, FiCreditCard, FiRefreshCw, FiMail, FiCheckCircle, FiChevronRight } from 'react-icons/fi';
 import SEOHead from './SEOHead';
 
 const POLICY_NAV = [
+    { path: '/legal-compliance', label: 'Legal & Compliance', icon: FiCheckCircle },
     { path: '/privacy', label: 'Privacy Policy', icon: FiShield },
     { path: '/terms', label: 'Terms of Use', icon: FiFileText },
     { path: '/payment-policy', label: 'Payment Policy', icon: FiCreditCard },
@@ -51,11 +52,15 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
                         padding: '6px 14px',
                         borderRadius: '20px'
                     }}>
-                        <Link to="/" style={{ color: '#93c5fd', textDecoration: 'none' }}>Home</Link>
+                        <Link to="/" style={{ color: '#c4b5fd', textDecoration: 'none' }}>Home</Link>
                         <FiChevronRight size={13} />
-                        <span>Legal & Compliance</span>
-                        <FiChevronRight size={13} />
-                        <span style={{ color: '#ffffff', fontWeight: 600 }}>{title}</span>
+                        <Link to="/legal-compliance" style={{ color: '#e2e8f0', textDecoration: 'none' }}>Legal &amp; Compliance</Link>
+                        {location.pathname !== '/legal-compliance' && (
+                            <>
+                                <FiChevronRight size={13} />
+                                <span style={{ color: '#ffffff', fontWeight: 600 }}>{title}</span>
+                            </>
+                        )}
                     </div>
 
                     <h1 style={{ fontSize: '2.4rem', fontWeight: 800, margin: '8px 0 12px', letterSpacing: '-0.02em' }}>
@@ -104,9 +109,9 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
                                         borderRadius: '8px',
                                         fontSize: '0.9rem',
                                         fontWeight: isActive ? 600 : 500,
-                                        color: isActive ? '#4338ca' : '#64748b',
-                                        background: isActive ? '#eef2ff' : 'transparent',
-                                        border: isActive ? '1px solid #c7d2fe' : '1px solid transparent',
+                                        color: isActive ? '#6d28d9' : '#64748b',
+                                        background: isActive ? '#f5f3ff' : 'transparent',
+                                        border: isActive ? '1px solid #ddd6fe' : '1px solid transparent',
                                         textDecoration: 'none',
                                         whiteSpace: 'nowrap',
                                         transition: 'all 0.15s ease'

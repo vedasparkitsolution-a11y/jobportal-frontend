@@ -24,6 +24,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfUse from './pages/TermsOfUse';
 import PaymentPolicy from './pages/PaymentPolicy';
 import ReturnRefundPolicy from './pages/ReturnRefundPolicy';
+import LegalCompliance from './pages/LegalCompliance';
 
 // Job Seeker Pages
 import JobSeekerDashboard from './pages/jobseeker/JobSeekerDashboard';
@@ -118,6 +119,9 @@ function App() {
                         <Route path="/dashboard" element={<DashboardSelection />} />
 
                         {/* Legal & Compliance Routes */}
+                        <Route path="/legal-compliance" element={<LegalCompliance />} />
+                        <Route path="/legal" element={<Navigate to="/legal-compliance" replace />} />
+                        <Route path="/compliance" element={<Navigate to="/legal-compliance" replace />} />
                         <Route path="/privacy" element={<PrivacyPolicy />} />
                         <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
                         <Route path="/terms" element={<TermsOfUse />} />
