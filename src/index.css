@@ -4629,5 +4629,382 @@ tr:last-child td {
   }
 }
 
+/* ========================================
+   Candidate & Company Profile Wizards (Responsive)
+   ======================================== */
+
+.wizard-page-wrap {
+  background: #f8fafc;
+  min-height: 100vh;
+  padding: 40px 20px 80px;
+}
+
+.wizard-container {
+  max-width: 840px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.wizard-hero-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.wizard-hero-header h1 {
+  font-size: 2.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 10px 0 6px;
+}
+
+.wizard-hero-header p {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.wizard-score-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px 24px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  margin-bottom: 24px;
+}
+
+.wizard-score-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.wizard-steps-bar {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.wizard-step-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--font);
+}
+
+.wizard-step-btn.done {
+  background: #f5f3ff;
+  color: #5b21b6;
+}
+
+.wizard-step-btn.active {
+  background: #6d28d9;
+  color: #ffffff;
+  border-color: #6d28d9;
+}
+
+.wizard-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.wizard-step-btn.done .wizard-step-num {
+  background: #ddd6fe;
+  color: #5b21b6;
+}
+
+.wizard-step-btn.active .wizard-step-num {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.wizard-step-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wizard-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 36px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.wizard-step-heading {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wizard-photo-upload {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 28px;
+  background: #f8fafc;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+}
+
+.wizard-photo-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.wizard-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: #ede9fe;
+  color: #5b21b6;
+  border: 1px solid #ddd6fe;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wizard-upload-btn:hover {
+  background: #6d28d9;
+  color: #ffffff;
+  border-color: #6d28d9;
+}
+
+.wizard-resume-upload {
+  background: #f8fafc;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1.5px dashed #6d28d9;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.wizard-form-grid,
+.wizard-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.wizard-form-grid > div,
+.wizard-toggle-grid > div {
+  min-width: 0;
+}
+
+.wizard-col-span-2 {
+  grid-column: span 2;
+}
+
+.wizard-subbox {
+  background: #f8fafc;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 24px;
+}
+
+.wizard-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.wizard-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1200;
+}
+
+.wizard-modal-card {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+}
+
+.wizard-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.wizard-nav-btn {
+  padding: 12px 24px;
+  font-weight: 800;
+  justify-content: center;
+}
+
+.wizard-complete-btn {
+  background: #10b981;
+  font-size: 0.98rem;
+}
+
+.wizard-company-submit-btn {
+  padding: 16px 48px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba(124, 58, 237, 0.3);
+  transition: transform 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .wizard-page-wrap {
+    padding: 20px 12px 48px;
+  }
+
+  .wizard-hero-header h1 {
+    font-size: 1.65rem;
+  }
+
+  .wizard-score-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .wizard-steps-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 10px;
+    gap: 6px;
+    border-radius: 16px;
+  }
+
+  .wizard-step-btn {
+    padding: 8px 6px;
+    font-size: 0.76rem;
+    gap: 5px;
+  }
+
+  .wizard-card {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .wizard-step-heading {
+    font-size: 1.15rem;
+    margin-bottom: 18px;
+  }
+
+  .wizard-photo-upload {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+    padding: 18px 14px;
+    margin-bottom: 22px;
+  }
+
+  .wizard-form-grid,
+  .wizard-toggle-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .wizard-col-span-2 {
+    grid-column: span 1;
+  }
+
+  .wizard-subbox {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+
+  .wizard-add-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .wizard-resume-upload {
+    padding: 20px 14px;
+  }
+
+  .wizard-nav-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    margin-top: 24px;
+  }
+
+  .wizard-nav-spacer {
+    display: none;
+  }
+
+  .wizard-nav-btn,
+  .wizard-company-submit-btn {
+    width: 100%;
+    padding: 13px 18px;
+  }
+
+  .wizard-modal-card {
+    padding: 20px 16px;
+  }
+}
+
+
 
 

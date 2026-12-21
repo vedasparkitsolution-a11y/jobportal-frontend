@@ -348,25 +348,21 @@ export default function CreateCandidateProfile() {
     ];
 
     return (
-        <div style={{ background: '#f8fafc', minHeight: '100vh', padding: '40px 20px 80px' }}>
-            <div style={{ maxWidth: '840px', margin: '0 auto' }}>
+        <div className="wizard-page-wrap">
+            <div className="wizard-container">
 
                 {/* HEADER TITLE */}
-                <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+                <div className="wizard-hero-header">
                     <span style={{ background: '#ede9fe', color: '#5b21b6', padding: '4px 16px', borderRadius: '20px', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                         Candidate Setup
                     </span>
-                    <h1 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#0f172a', margin: '10px 0 6px' }}>
-                        Complete Your Profile
-                    </h1>
-                    <p style={{ color: '#64748b', fontSize: '0.95rem' }}>
-                        Build a professional profile to get matched with top employers & recruiters
-                    </p>
+                    <h1>Complete Your Profile</h1>
+                    <p>Build a professional profile to get matched with top employers &amp; recruiters</p>
                 </div>
 
                 {/* PROFILE COMPLETION SCORE INDICATOR (Requirement 13) */}
-                <div style={{ background: '#ffffff', borderRadius: '20px', padding: '20px 24px', border: '1px solid #e2e8f0', boxShadow: '0 4px 16px rgba(0,0,0,0.02)', marginBottom: '28px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                <div className="wizard-score-card">
+                    <div className="wizard-score-top">
                         <span style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a' }}>
                             Profile Completion: <span style={{ color: '#6d28d9' }}>{completionScore}%</span>
                         </span>
@@ -382,66 +378,22 @@ export default function CreateCandidateProfile() {
                 </div>
 
                 {/* STEP PROGRESS INDICATOR BAR */}
-                <div style={{
-                    background: '#ffffff',
-                    borderRadius: '20px',
-                    padding: '12px 14px',
-                    border: '1px solid #e2e8f0',
-                    boxShadow: '0 4px 16px rgba(0,0,0,0.02)',
-                    marginBottom: '28px',
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(6, 1fr)',
-                    gap: '8px',
-                    alignItems: 'center'
-                }}>
+                <div className="wizard-steps-bar">
                     {steps.map(s => {
-                        const Icon = s.icon;
                         const isActive = currentStep === s.num;
                         const isDone = currentStep > s.num;
                         return (
                             <button
                                 key={s.num}
+                                type="button"
                                 onClick={() => setCurrentStep(s.num)}
                                 title={`Step ${s.num}: ${s.name}`}
-                                style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    gap: '6px',
-                                    padding: '10px 6px',
-                                    borderRadius: '12px',
-                                    border: isActive ? '1.5px solid #6d28d9' : '1px solid transparent',
-                                    background: isActive ? '#6d28d9' : isDone ? '#f5f3ff' : '#f8fafc',
-                                    color: isActive ? '#ffffff' : isDone ? '#5b21b6' : '#64748b',
-                                    fontWeight: 700,
-                                    fontSize: '0.82rem',
-                                    cursor: 'pointer',
-                                    transition: 'all 0.2s ease',
-                                    width: '100%',
-                                    minWidth: 0,
-                                    boxSizing: 'border-box'
-                                }}
+                                className={`wizard-step-btn ${isActive ? 'active' : isDone ? 'done' : ''}`}
                             >
-                                <span style={{
-                                    width: '20px',
-                                    height: '20px',
-                                    borderRadius: '50%',
-                                    background: isActive ? 'rgba(255,255,255,0.25)' : isDone ? '#ddd6fe' : '#e2e8f0',
-                                    color: isActive ? '#ffffff' : isDone ? '#5b21b6' : '#64748b',
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    fontSize: '0.72rem',
-                                    fontWeight: 800,
-                                    flexShrink: 0
-                                }}>
+                                <span className="wizard-step-num">
                                     {isDone ? '✓' : s.num}
                                 </span>
-                                <span style={{
-                                    overflow: 'hidden',
-                                    textOverflow: 'ellipsis',
-                                    whiteSpace: 'nowrap'
-                                }}>
+                                <span className="wizard-step-label">
                                     {s.name}
                                 </span>
                             </button>
@@ -462,27 +414,30 @@ export default function CreateCandidateProfile() {
                 )}
 
                 {/* FORM CONTAINER */}
-                <div style={{ background: '#ffffff', borderRadius: '24px', padding: '36px', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
+                <div className="wizard-card">
 
                     {/* STEP 1: PERSONAL INFORMATION */}
                     {currentStep === 1 && (
                         <div>
-                            <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <FiUser style={{ color: '#6d28d9' }} /> Step 1: Personal Information
+                            <h3 className="wizard-step-heading">
+                                <FiUser style={{ color: '#6d28d9', flexShrink: 0 }} /> Step 1: Personal Information
                             </h3>
 
-                            <div style={{ display: 'flex', gap: '24px', alignItems: 'center', marginBottom: '28px', background: '#f8fafc', padding: '20px', borderRadius: '20px', border: '1px solid #e2e8f0' }}>
+                            <div className="wizard-photo-upload">
                                 <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: '#ede9fe', color: '#6d28d9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '2rem', overflow: 'hidden', flexShrink: 0 }}>
                                     {profilePhoto ? <img src={profilePhoto} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : fullName[0]?.toUpperCase() || 'C'}
                                 </div>
-                                <div>
-                                    <label style={{ fontSize: '0.88rem', fontWeight: 700, color: '#334155', display: 'block', marginBottom: '6px' }}>Upload Profile Photo</label>
-                                    <input type="file" accept="image/*" onChange={handlePhotoUpload} style={{ fontSize: '0.85rem' }} />
-                                    <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'block', marginTop: '4px' }}>PNG, JPG or WEBP (Max 2MB)</span>
+                                <div className="wizard-photo-meta">
+                                    <label style={{ fontSize: '0.88rem', fontWeight: 700, color: '#334155', display: 'block', marginBottom: '8px' }}>Upload Profile Photo</label>
+                                    <label htmlFor="wizard-photo-input" className="wizard-upload-btn">
+                                        <FiUploadCloud /> Choose Photo
+                                    </label>
+                                    <input id="wizard-photo-input" type="file" accept="image/*" onChange={handlePhotoUpload} style={{ display: 'none' }} />
+                                    <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'block', marginTop: '6px' }}>PNG, JPG or WEBP (Max 2MB)</span>
                                 </div>
                             </div>
 
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                            <div className="wizard-form-grid">
                                 <div>
                                     <label style={labelStyle}>Full Name *</label>
                                     <input type="text" value={fullName} onChange={e => setFullName(e.target.value)} placeholder="Enter full name" style={inputStyle} required />
@@ -609,8 +564,8 @@ export default function CreateCandidateProfile() {
                     {/* STEP 2: PROFESSIONAL INFORMATION */}
                     {currentStep === 2 && (
                         <div>
-                            <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <FiBriefcase style={{ color: '#6d28d9' }} /> Step 2: Professional Information
+                            <h3 className="wizard-step-heading">
+                                <FiBriefcase style={{ color: '#6d28d9', flexShrink: 0 }} /> Step 2: Professional Information
                             </h3>
 
                             {/* Candidate Experience Type Toggle */}
@@ -618,7 +573,7 @@ export default function CreateCandidateProfile() {
                                 <label style={{ fontSize: '0.88rem', fontWeight: 800, color: '#334155', marginBottom: '12px', display: 'block' }}>
                                     Are you a Fresher or an Experienced Professional? *
                                 </label>
-                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                                <div className="wizard-toggle-grid">
                                     <div
                                         onClick={() => { setExperienceType('Fresher'); setIsFresher(true); }}
                                         style={{
@@ -659,11 +614,11 @@ export default function CreateCandidateProfile() {
 
                             {/* Dynamic Question Section */}
                             {experienceType === 'Fresher' ? (
-                                <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '20px', border: '1px solid #e2e8f0', marginBottom: '24px' }}>
+                                <div className="wizard-subbox">
                                     <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#5b21b6', margin: '0 0 18px' }}>
                                         Fresher Information
                                     </h4>
-                                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                                    <div className="wizard-form-grid">
                                         <div>
                                             <label style={labelStyle}>Current Academic / Student Status *</label>
                                             <div style={{ position: 'relative' }}>
@@ -690,11 +645,11 @@ export default function CreateCandidateProfile() {
                                     </div>
                                 </div>
                             ) : (
-                                <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '20px', border: '1px solid #e2e8f0', marginBottom: '24px' }}>
+                                <div className="wizard-subbox">
                                     <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#5b21b6', margin: '0 0 18px' }}>
                                         Work Experience Information
                                     </h4>
-                                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                                    <div className="wizard-form-grid">
                                         <div>
                                             <label style={labelStyle}>Current / Most Recent Job Title *</label>
                                             <input
@@ -719,7 +674,7 @@ export default function CreateCandidateProfile() {
                                             />
                                         </div>
 
-                                        <div style={{ gridColumn: 'span 2' }}>
+                                        <div className="wizard-col-span-2">
                                             <label style={labelStyle}>Total Experience *</label>
                                             <div style={{ position: 'relative' }}>
                                                 <select value={totalExperience} onChange={e => setTotalExperience(e.target.value)} style={selectStyle}>
@@ -754,12 +709,12 @@ export default function CreateCandidateProfile() {
                     {/* STEP 3: EDUCATION */}
                     {currentStep === 3 && (
                         <div>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-                                <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                    <FiBookOpen style={{ color: '#6d28d9' }} /> Step 3: Education
+                            <div className="wizard-section-header">
+                                <h3 className="wizard-step-heading" style={{ marginBottom: 0 }}>
+                                    <FiBookOpen style={{ color: '#6d28d9', flexShrink: 0 }} /> Step 3: Education
                                 </h3>
-                                <button className="btn btn-sm btn-primary" onClick={() => setEduModal(true)}>
-                                    <FiPlus /> + Add Education
+                                <button type="button" className="btn btn-sm btn-primary wizard-add-btn" onClick={() => setEduModal(true)}>
+                                    <FiPlus /> Add Education
                                 </button>
                             </div>
 
@@ -786,23 +741,23 @@ export default function CreateCandidateProfile() {
 
                             {/* Add Education Modal */}
                             {eduModal && (
-                                <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1200 }}>
-                                    <div style={{ background: 'white', padding: '32px', borderRadius: '20px', width: '100%', maxWidth: '500px' }}>
+                                <div className="wizard-modal-overlay">
+                                    <div className="wizard-modal-card">
                                         <h4 style={{ margin: '0 0 16px', fontSize: '1.2rem', fontWeight: 800 }}>Add Qualification</h4>
                                         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                                             <input type="text" placeholder="Enter degree / course" value={eduForm.degree} onChange={e => setEduForm({ ...eduForm, degree: e.target.value })} style={inputStyle} />
                                             <input type="text" placeholder="Enter specialization" value={eduForm.specialization} onChange={e => setEduForm({ ...eduForm, specialization: e.target.value })} style={inputStyle} />
                                             <input type="text" placeholder="Enter college / institution name" value={eduForm.institution} onChange={e => setEduForm({ ...eduForm, institution: e.target.value })} style={inputStyle} />
                                             <input type="text" placeholder="Enter university name" value={eduForm.university} onChange={e => setEduForm({ ...eduForm, university: e.target.value })} style={inputStyle} />
-                                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                                            <div className="wizard-form-grid" style={{ gap: '10px' }}>
                                                 <input type="text" placeholder="Enter start year" value={eduForm.start_year} onChange={e => setEduForm({ ...eduForm, start_year: e.target.value })} style={inputStyle} />
                                                 <input type="text" placeholder="Enter end year" value={eduForm.end_year} onChange={e => setEduForm({ ...eduForm, end_year: e.target.value })} style={inputStyle} />
                                             </div>
                                             <input type="text" placeholder="Enter percentage / CGPA" value={eduForm.cgpa} onChange={e => setEduForm({ ...eduForm, cgpa: e.target.value })} style={inputStyle} />
                                         </div>
                                         <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', marginTop: '20px' }}>
-                                            <button className="btn btn-secondary" onClick={() => setEduModal(false)}>Cancel</button>
-                                            <button className="btn btn-primary" onClick={handleAddEducation}>Add Education</button>
+                                            <button type="button" className="btn btn-secondary" onClick={() => setEduModal(false)}>Cancel</button>
+                                            <button type="button" className="btn btn-primary" onClick={handleAddEducation}>Add Education</button>
                                         </div>
                                     </div>
                                 </div>
@@ -813,12 +768,12 @@ export default function CreateCandidateProfile() {
                     {/* STEP 4: WORK EXPERIENCE */}
                     {currentStep === 4 && (
                         <div>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-                                <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                    <FiAward style={{ color: '#6d28d9' }} /> Step 4: Work Experience
+                            <div className="wizard-section-header">
+                                <h3 className="wizard-step-heading" style={{ marginBottom: 0 }}>
+                                    <FiAward style={{ color: '#6d28d9', flexShrink: 0 }} /> Step 4: Work Experience
                                 </h3>
-                                <button className="btn btn-sm btn-primary" onClick={() => setExpModal(true)}>
-                                    <FiPlus /> + Add Experience
+                                <button type="button" className="btn btn-sm btn-primary wizard-add-btn" onClick={() => setExpModal(true)}>
+                                    <FiPlus /> Add Experience
                                 </button>
                             </div>
 
@@ -848,8 +803,8 @@ export default function CreateCandidateProfile() {
 
                             {/* Add Experience Modal */}
                             {expModal && (
-                                <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1200 }}>
-                                    <div style={{ background: 'white', padding: '32px', borderRadius: '20px', width: '100%', maxWidth: '500px' }}>
+                                <div className="wizard-modal-overlay">
+                                    <div className="wizard-modal-card">
                                         <h4 style={{ margin: '0 0 16px', fontSize: '1.2rem', fontWeight: 800 }}>Add Work Experience</h4>
                                         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                                             <input type="text" placeholder="Enter company name" value={expForm.company_name} onChange={e => setExpForm({ ...expForm, company_name: e.target.value })} style={inputStyle} />
@@ -861,7 +816,7 @@ export default function CreateCandidateProfile() {
                                                 <option value="Contract">Contract</option>
                                                 <option value="Freelance">Freelance</option>
                                             </select>
-                                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                                            <div className="wizard-form-grid" style={{ gap: '10px' }}>
                                                 <input type="text" placeholder="Enter start date" value={expForm.start_date} onChange={e => setExpForm({ ...expForm, start_date: e.target.value })} style={inputStyle} />
                                                 <input type="text" placeholder="Enter end date" disabled={expForm.currently_working} value={expForm.currently_working ? 'Present' : expForm.end_date} onChange={e => setExpForm({ ...expForm, end_date: e.target.value })} style={inputStyle} />
                                             </div>
@@ -871,8 +826,8 @@ export default function CreateCandidateProfile() {
                                             <input type="text" placeholder="Enter city / location" value={expForm.location} onChange={e => setExpForm({ ...expForm, location: e.target.value })} style={inputStyle} />
                                         </div>
                                         <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', marginTop: '20px' }}>
-                                            <button className="btn btn-secondary" onClick={() => setExpModal(false)}>Cancel</button>
-                                            <button className="btn btn-primary" onClick={handleAddExperience}>Add Experience</button>
+                                            <button type="button" className="btn btn-secondary" onClick={() => setExpModal(false)}>Cancel</button>
+                                            <button type="button" className="btn btn-primary" onClick={handleAddExperience}>Add Experience</button>
                                         </div>
                                     </div>
                                 </div>
@@ -883,8 +838,8 @@ export default function CreateCandidateProfile() {
                     {/* STEP 5: SKILLS TAG INPUT */}
                     {currentStep === 5 && (
                         <div>
-                            <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <FiStar style={{ color: '#6d28d9' }} /> Step 5: Skills
+                            <h3 className="wizard-step-heading">
+                                <FiStar style={{ color: '#6d28d9', flexShrink: 0 }} /> Step 5: Skills
                             </h3>
 
                             <div style={{ marginBottom: '20px' }}>
@@ -896,9 +851,9 @@ export default function CreateCandidateProfile() {
                                         value={skillInput}
                                         onChange={e => setSkillInput(e.target.value)}
                                         onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); handleAddSkill(); } }}
-                                        style={inputStyle}
+                                        style={{ ...inputStyle, minWidth: 0, flex: 1 }}
                                     />
-                                    <button className="btn btn-primary" onClick={() => handleAddSkill()}>+ Add</button>
+                                    <button type="button" className="btn btn-primary" style={{ flexShrink: 0 }} onClick={() => handleAddSkill()}>+ Add</button>
                                 </div>
                             </div>
 
@@ -933,30 +888,35 @@ export default function CreateCandidateProfile() {
                     {/* STEP 6: RESUME & PREFERENCES */}
                     {currentStep === 6 && (
                         <div>
-                            <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <FiFileText style={{ color: '#6d28d9' }} /> Step 6: Resume & Career Preferences
+                            <h3 className="wizard-step-heading">
+                                <FiFileText style={{ color: '#6d28d9', flexShrink: 0 }} /> Step 6: Resume &amp; Career Preferences
                             </h3>
 
                             {/* RESUME UPLOAD SECTION */}
-                            <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '20px', border: '1.5px dashed #6d28d9', marginBottom: '28px', textAlign: 'center' }}>
+                            <div className="wizard-resume-upload">
                                 <FiUploadCloud size={40} style={{ color: '#6d28d9', marginBottom: '10px' }} />
                                 <h4 style={{ margin: '0 0 4px', fontSize: '1.1rem', fontWeight: 800 }}>Upload Your Resume</h4>
                                 <p style={{ color: '#64748b', fontSize: '0.88rem', marginBottom: '16px' }}>Supported formats: PDF, DOC, DOCX (Max 5MB)</p>
 
                                 {resumeName ? (
-                                    <div style={{ background: '#ffffff', padding: '12px 20px', borderRadius: '12px', border: '1px solid #86efac', display: 'inline-flex', alignItems: 'center', gap: '12px', color: '#166534', fontWeight: 700 }}>
-                                        <FiCheckCircle style={{ color: '#16a34a' }} />
-                                        <span>{resumeName} (Uploaded: {resumeUpdatedAt})</span>
-                                        <button onClick={() => setResumeName('')} style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer' }}>Delete</button>
+                                    <div style={{ background: '#ffffff', padding: '12px 16px', borderRadius: '12px', border: '1px solid #86efac', display: 'inline-flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '10px', color: '#166534', fontWeight: 700, maxWidth: '100%' }}>
+                                        <FiCheckCircle style={{ color: '#16a34a', flexShrink: 0 }} />
+                                        <span style={{ wordBreak: 'break-word' }}>{resumeName} (Uploaded: {resumeUpdatedAt})</span>
+                                        <button type="button" onClick={() => setResumeName('')} style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', fontWeight: 700 }}>Delete</button>
                                     </div>
                                 ) : (
-                                    <input type="file" accept=".pdf,.doc,.docx" onChange={handleResumeUpload} style={{ fontSize: '0.9rem' }} />
+                                    <>
+                                        <label htmlFor="wizard-resume-input" className="wizard-upload-btn">
+                                            <FiUploadCloud /> Choose Resume File
+                                        </label>
+                                        <input id="wizard-resume-input" type="file" accept=".pdf,.doc,.docx" onChange={handleResumeUpload} style={{ display: 'none' }} />
+                                    </>
                                 )}
                             </div>
 
                             {/* CAREER PREFERENCES SECTION */}
                             <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '16px' }}>Career Preferences</h4>
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                            <div className="wizard-form-grid">
                                 <div>
                                     <label style={labelStyle}>Work Mode</label>
                                     <div style={{ position: 'relative' }}>
@@ -1000,19 +960,19 @@ export default function CreateCandidateProfile() {
                     )}
 
                     {/* NAVIGATION BUTTONS */}
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '36px', paddingTop: '20px', borderTop: '1px solid #e2e8f0' }}>
+                    <div className="wizard-nav-footer">
                         {currentStep > 1 ? (
-                            <button className="btn btn-secondary" onClick={() => setCurrentStep(currentStep - 1)} style={{ padding: '12px 24px', fontWeight: 800 }}>
+                            <button type="button" className="btn btn-secondary wizard-nav-btn" onClick={() => setCurrentStep(currentStep - 1)}>
                                 <FiArrowLeft /> Previous Step
                             </button>
-                        ) : <div />}
+                        ) : <div className="wizard-nav-spacer" />}
 
                         {currentStep < 6 ? (
-                            <button className="btn btn-primary" onClick={handleNextStep} style={{ padding: '12px 28px', fontWeight: 800 }}>
+                            <button type="button" className="btn btn-primary wizard-nav-btn" onClick={handleNextStep}>
                                 Next Step <FiArrowRight />
                             </button>
                         ) : (
-                            <button className="btn btn-primary" onClick={handleFinishProfile} disabled={loading} style={{ padding: '14px 36px', fontWeight: 800, background: '#10b981', fontSize: '1rem' }}>
+                            <button type="button" className="btn btn-primary wizard-nav-btn wizard-complete-btn" onClick={handleFinishProfile} disabled={loading}>
                                 {loading ? 'Saving Profile...' : 'Complete Profile 🎉'}
                             </button>
                         )}

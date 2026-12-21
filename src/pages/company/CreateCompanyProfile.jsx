@@ -304,11 +304,11 @@ export default function CreateCompanyProfile() {
     }
 
     return (
-        <div style={{ background: '#f8fafc', minHeight: '100vh', padding: '40px 20px 80px' }}>
-            <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+        <div className="wizard-page-wrap">
+            <div className="wizard-container" style={{ maxWidth: '900px' }}>
                 
                 {/* Header Title Banner */}
-                <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+                <div className="wizard-hero-header">
                     <div style={{
                         display: 'inline-flex', alignItems: 'center', gap: '8px',
                         background: '#f5f3ff', color: '#7c3aed', padding: '6px 16px',
@@ -316,12 +316,8 @@ export default function CreateCompanyProfile() {
                     }}>
                         <FiCheckCircle /> Verified Mobile: {formData.mobileNumber}
                     </div>
-                    <h1 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#0f172a', margin: '0 0 8px' }}>
-                        Create Your Company Profile
-                    </h1>
-                    <p style={{ color: '#64748b', fontSize: '1rem', margin: 0 }}>
-                        Set up your official employer account to post jobs and recruit top candidates
-                    </p>
+                    <h1>Create Your Company Profile</h1>
+                    <p>Set up your official employer account to post jobs and recruit top candidates</p>
                 </div>
 
                 {successMessage && (
@@ -351,11 +347,7 @@ export default function CreateCompanyProfile() {
                 <form onSubmit={handleSubmit}>
                     
                     {/* SECTION 1: COMPANY LOGO UPLOAD (Requirement 5) */}
-                    <div style={{
-                        background: '#ffffff', borderRadius: '20px', padding: '32px',
-                        border: '1px solid #e2e8f0', boxShadow: '0 4px 16px rgba(0,0,0,0.02)',
-                        marginBottom: '32px'
-                    }}>
+                    <div className="wizard-card" style={{ marginBottom: '28px' }}>
                         <h3 style={{ margin: '0 0 16px', fontSize: '1.2rem', fontWeight: 800, color: '#1e293b', display: 'flex', alignItems: 'center', gap: '10px' }}>
                             <FiImage style={{ color: '#7c3aed' }} /> Company Logo
                         </h3>
@@ -430,16 +422,12 @@ export default function CreateCompanyProfile() {
                     </div>
 
                     {/* SECTION 2: COMPANY INFORMATION (Requirement 4) */}
-                    <div style={{
-                        background: '#ffffff', borderRadius: '20px', padding: '32px',
-                        border: '1px solid #e2e8f0', boxShadow: '0 4px 16px rgba(0,0,0,0.02)',
-                        marginBottom: '32px'
-                    }}>
+                    <div className="wizard-card" style={{ marginBottom: '28px' }}>
                         <h3 style={{ margin: '0 0 24px', fontSize: '1.2rem', fontWeight: 800, color: '#1e293b', display: 'flex', alignItems: 'center', gap: '10px' }}>
                             <FiBriefcase style={{ color: '#7c3aed' }} /> Company Details
                         </h3>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '20px' }}>
+                        <div className="wizard-form-grid" style={{ marginBottom: '20px' }}>
                             <div>
                                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                                     Company Name *
@@ -476,7 +464,7 @@ export default function CreateCompanyProfile() {
                             </div>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '20px' }}>
+                        <div className="wizard-form-grid" style={{ marginBottom: '20px' }}>
                             <div>
                                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                                     Company Email
@@ -604,7 +592,7 @@ export default function CreateCompanyProfile() {
                             </div>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '20px' }}>
+                        <div className="wizard-form-grid" style={{ marginBottom: '20px' }}>
                             <div>
                                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                                     Company Registration Number (CIN/LLPIN)
@@ -725,16 +713,12 @@ export default function CreateCompanyProfile() {
                     </div>
 
                     {/* SECTION 3: CONTACT PERSON INFORMATION (Requirement 4) */}
-                    <div style={{
-                        background: '#ffffff', borderRadius: '20px', padding: '32px',
-                        border: '1px solid #e2e8f0', boxShadow: '0 4px 16px rgba(0,0,0,0.02)',
-                        marginBottom: '32px'
-                    }}>
+                    <div className="wizard-card" style={{ marginBottom: '28px' }}>
                         <h3 style={{ margin: '0 0 24px', fontSize: '1.2rem', fontWeight: 800, color: '#1e293b', display: 'flex', alignItems: 'center', gap: '10px' }}>
                             <FiUser style={{ color: '#7c3aed' }} /> Recruiter / Contact Person Details
                         </h3>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '20px' }}>
+                        <div className="wizard-form-grid" style={{ marginBottom: '20px' }}>
                             <div>
                                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                                     Contact Person Name *
@@ -768,7 +752,7 @@ export default function CreateCompanyProfile() {
                             </div>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '20px' }}>
+                        <div className="wizard-form-grid" style={{ marginBottom: '20px' }}>
                             <div>
                                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                                     Mobile Number * <span style={{ color: '#16a34a', fontSize: '0.78rem' }}>(OTP Verified ✓)</span>
@@ -810,7 +794,7 @@ export default function CreateCompanyProfile() {
                             </div>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+                        <div className="wizard-form-grid">
                             <div>
                                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                                     Alternate Phone Number
@@ -859,15 +843,7 @@ export default function CreateCompanyProfile() {
                         <button
                             type="submit"
                             disabled={loading}
-                            style={{
-                                padding: '16px 48px', borderRadius: '16px',
-                                background: 'linear-gradient(135deg, #7c3aed, #6d28d9)',
-                                color: '#ffffff', fontWeight: 800, fontSize: '1.1rem', border: 'none',
-                                cursor: loading ? 'not-allowed' : 'pointer', boxShadow: '0 12px 24px rgba(124, 58, 237, 0.3)',
-                                transition: 'transform 0.2s', display: 'inline-flex', alignItems: 'center', gap: '10px'
-                            }}
-                            onMouseEnter={e => !loading && (e.currentTarget.style.transform = 'translateY(-2px)')}
-                            onMouseLeave={e => !loading && (e.currentTarget.style.transform = 'translateY(0)')}
+                            className="wizard-company-submit-btn"
                         >
                             {loading ? 'Creating Profile...' : 'Create Company Profile'}
                         </button>
