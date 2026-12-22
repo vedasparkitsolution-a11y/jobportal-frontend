@@ -1,7 +1,8 @@
-import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from './contexts/AuthContext';
 import { ToastProvider } from './components/Toast';
 import Layout from './components/Layout';
+import MobileBottomNav, { shouldShowMobileBottomNav } from './components/MobileBottomNav';
 import ProtectedRoute from './components/ProtectedRoute';
 import LoadingSpinner from './components/LoadingSpinner';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -86,6 +87,8 @@ import CreateCompanyProfile from './pages/company/CreateCompanyProfile';
 
 function App() {
     const { loading } = useAuth();
+    const location = useLocation();
+    const showMobileNav = shouldShowMobileBottomNav(location.pathname);
 
     if (loading) {
         return <LoadingSpinner />;
@@ -94,6 +97,7 @@ function App() {
     return (
         <ErrorBoundary>
             <ToastProvider>
+                <div className={showMobileNav ? 'has-mobile-bottom-nav' : ''}>
                 <Routes>
                     {/* Routes with standard top-navbar layout */}
                     <Route element={<Layout><Outlet /></Layout>}>
@@ -198,6 +202,8 @@ function App() {
                     {/* Catch all */}
                     <Route path="*" element={<Navigate to="/" />} />
                 </Routes>
+                <MobileBottomNav />
+                </div>
             </ToastProvider>
         </ErrorBoundary>
     );

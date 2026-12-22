@@ -1,8 +1,6 @@
 // REST Candidate Service — interacts purely with MySQL Backend API
 
-import { API_BASE_URL } from '../config/api';
-
-const API_BASE = `${API_BASE_URL}/api/candidate`;
+const API_BASE = 'http://localhost:5000/api/candidate';
 
 function getAuthHeader() {
     const token = localStorage.getItem('token');
@@ -74,7 +72,7 @@ export async function saveCandidateProfile(profileData) {
     } catch (e) {
         console.error('Error saving candidate profile:', e);
         if (e.message.includes('fetch') || e.name === 'TypeError') {
-            throw new Error(`Backend server is offline or unreachable on ${API_BASE_URL}. Please ensure the backend server is running.`);
+            throw new Error('Backend server is offline or unreachable on http://localhost:5000. Please ensure the backend server is running.');
         }
         throw e;
     }
@@ -95,29 +93,73 @@ export async function getCandidateProfile(candidateId) {
     return null;
 }
 
-export async function toggleSaveJob(candidateId, jobId) {
+const SAVED_JOBS_STORAGE_KEY = 'vedaspark_saved_jobs';
+
+function getLocalSavedJobs(candidateId) {
+    try {
+        const raw = localStorage.getItem(`${SAVED_JOBS_STORAGE_KEY}_${candidateId || 'guest'}`);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
+function setLocalSavedJobs(candidateId, list) {
+    try {
+        localStorage.setItem(`${SAVED_JOBS_STORAGE_KEY}_${candidateId || 'guest'}`, JSON.stringify(list));
+    } catch {
+        // Ignore storage errors
+    }
+}
+
+export async function toggleSaveJob(candidateId, jobOrId) {
+    const jobObj = typeof jobOrId === 'object' && jobOrId !== null ? jobOrId : null;
+    const jobId = jobObj ? (jobObj.job_id || jobObj.jobId || jobObj.id) : jobOrId;
+    if (!jobId) return { isSaved: false, message: 'Invalid job' };
+
     try {
         const currentlySaved = await isJobSaved(candidateId, jobId);
         if (currentlySaved) {
-            const res = await fetch(`${API_BASE}/save-job/${jobId}`, {
-                method: 'DELETE',
-                headers: { ...getAuthHeader() }
-            });
-            if (res.ok) {
-                return { isSaved: false, message: 'Removed from saved jobs' };
+            const localFiltered = getLocalSavedJobs(candidateId).filter(
+                j => String(j.id) !== String(jobId) && String(j.job_id) !== String(jobId) && String(j.jobId) !== String(jobId)
+            );
+            setLocalSavedJobs(candidateId, localFiltered);
+
+            try {
+                const res = await fetch(`${API_BASE}/save-job/${jobId}`, {
+                    method: 'DELETE',
+                    headers: { ...getAuthHeader() }
+                });
+                if (res.ok) {
+                    return { isSaved: false, message: 'Removed from saved jobs' };
+                }
+            } catch {
+                // Fall back to local persistence
             }
+            return { isSaved: false, message: 'Removed from saved jobs' };
         } else {
-            const res = await fetch(`${API_BASE}/save-job`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...getAuthHeader()
-                },
-                body: JSON.stringify({ candidateId, jobId })
-            });
-            if (res.ok) {
-                return { isSaved: true, message: 'Job saved successfully!' };
+            if (jobObj) {
+                const currentLocal = getLocalSavedJobs(candidateId);
+                setLocalSavedJobs(candidateId, [jobObj, ...currentLocal]);
             }
+
+            try {
+                const res = await fetch(`${API_BASE}/save-job`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...getAuthHeader()
+                    },
+                    body: JSON.stringify({ candidateId, jobId })
+                });
+                if (res.ok) {
+                    return { isSaved: true, message: 'Job saved successfully!' };
+                }
+            } catch {
+                // Fall back to local persistence
+            }
+            return { isSaved: true, message: 'Job saved successfully!' };
         }
     } catch (e) {
         console.error('Error toggling saved job:', e);
@@ -126,7 +168,7 @@ export async function toggleSaveJob(candidateId, jobId) {
 }
 
 export async function isJobSaved(candidateId, jobId) {
-    if (!candidateId || !jobId) return false;
+    if (!jobId) return false;
     try {
         const savedJobs = await getSavedJobs(candidateId);
         return savedJobs.some(j => String(j.id) === String(jobId) || String(j.job_id) === String(jobId) || String(j.jobId) === String(jobId));
@@ -136,17 +178,27 @@ export async function isJobSaved(candidateId, jobId) {
 }
 
 export async function getSavedJobs(candidateId) {
-    if (!candidateId) return [];
+    const localSaved = getLocalSavedJobs(candidateId);
+    if (!candidateId) return localSaved;
     try {
         const res = await fetch(`${API_BASE}/saved-jobs/${candidateId}`, {
             headers: { ...getAuthHeader() }
         });
         if (res.ok) {
             const rows = await res.json();
-            if (Array.isArray(rows)) return rows;
+            if (Array.isArray(rows) && rows.length > 0) {
+                const merged = [...rows];
+                localSaved.forEach(lj => {
+                    const ljId = String(lj.id || lj.job_id || lj.jobId);
+                    if (!merged.some(r => String(r.id || r.job_id || r.jobId) === ljId)) {
+                        merged.push(lj);
+                    }
+                });
+                return merged;
+            }
         }
     } catch (e) {
         console.error(`Error fetching saved jobs for candidate ${candidateId}:`, e);
     }
-    return [];
+    return localSaved;
 }

@@ -1,6 +1,10 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FiMapPin, FiBriefcase, FiDollarSign, FiCalendar, FiClock } from 'react-icons/fi';
+import { FiMapPin, FiBriefcase, FiDollarSign, FiCalendar, FiBookmark } from 'react-icons/fi';
 import { format } from 'date-fns';
+import { useAuth } from '../contexts/AuthContext';
+import { isJobSaved, toggleSaveJob } from '../services/candidateService';
+import { useToast } from './Toast';
 
 function parseArray(val) {
     if (!val) return [];
@@ -11,8 +15,35 @@ function parseArray(val) {
     return [String(val)];
 }
 
-export default function JobCard({ job }) {
+export default function JobCard({ job, onSavedToggle }) {
     if (!job) return null;
+
+    const { currentUser, userData } = useAuth();
+    const { addToast } = useToast();
+    const candidateId = currentUser?.uid || userData?.id || 'guest';
+    const jobIdTarget = job.job_id || job.jobId || job.id;
+    const [saved, setSaved] = useState(false);
+
+    useEffect(() => {
+        let active = true;
+        isJobSaved(candidateId, jobIdTarget).then(res => {
+            if (active) setSaved(Boolean(res));
+        });
+        return () => { active = false; };
+    }, [candidateId, jobIdTarget]);
+
+    async function handleToggleSave(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const res = await toggleSaveJob(candidateId, job);
+        setSaved(res.isSaved);
+        if (res.message) {
+            addToast(res.message, res.isSaved ? 'success' : 'info');
+        }
+        if (typeof onSavedToggle === 'function') {
+            onSavedToggle(jobIdTarget, res.isSaved);
+        }
+    }
 
     let deadline = null;
     let isExpired = false;
@@ -28,7 +59,6 @@ export default function JobCard({ job }) {
 
     const skillsList = parseArray(job.required_skills || job.skills);
     const companyInitial = String(job.companyName || job.company_name || 'C').charAt(0).toUpperCase();
-    const jobIdTarget = job.job_id || job.jobId || job.id;
 
     return (
         <div className="job-card">
@@ -85,6 +115,28 @@ export default function JobCard({ job }) {
                     <span className={`job-type-badge ${(job.jobType || job.job_type || 'fulltime')?.toLowerCase().replace(/[\s-]/g, '')}`}>
                         {job.jobType || job.job_type || 'Full Time'}
                     </span>
+                    <button
+                        type="button"
+                        onClick={handleToggleSave}
+                        aria-label={saved ? 'Remove from saved jobs' : 'Save job'}
+                        title={saved ? 'Saved' : 'Save job'}
+                        style={{
+                            width: '34px',
+                            height: '34px',
+                            borderRadius: '10px',
+                            border: saved ? '1.5px solid #6d28d9' : '1px solid #e2e8f0',
+                            background: saved ? '#f5f3ff' : '#ffffff',
+                            color: saved ? '#6d28d9' : '#64748b',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            cursor: 'pointer',
+                            transition: 'all 0.2s ease',
+                            flexShrink: 0
+                        }}
+                    >
+                        <FiBookmark size={16} style={{ fill: saved ? '#6d28d9' : 'none' }} />
+                    </button>
                 </div>
             </div>
 
