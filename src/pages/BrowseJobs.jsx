@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams, useLocation } from 'react-router-dom';
 import { getOpenJobs } from '../services/jobService';
+import { API_BASE_URL } from '../config/api';
 import { useAuth } from '../contexts/AuthContext';
 import JobCard from '../components/JobCard';
 import JobFilterSidebar from '../components/JobFilterSidebar';
@@ -70,7 +71,7 @@ export default function BrowseJobs() {
         try {
             // Load Public System Settings to check Admin permissions for candidate geo-location
             try {
-                const sRes = await fetch('http://localhost:5000/api/settings/public');
+                const sRes = await fetch(`${API_BASE_URL}/api/settings/public`);
                 if (sRes.ok) {
                     const sData = await sRes.json();
                     setGeoSettings({
@@ -98,7 +99,7 @@ export default function BrowseJobs() {
 
     async function fetchJobs(coords = null, radius = selectedRadius) {
         try {
-            let url = 'http://localhost:5000/api/jobs/all';
+            let url = `${API_BASE_URL}/api/jobs/all`;
             if (coords && coords.lat && coords.lng) {
                 url += `?lat=${coords.lat}&lng=${coords.lng}&radius=${radius || 25}`;
             }

@@ -1,15 +1,25 @@
+import { Capacitor } from '@capacitor/core';
+
 // Central API configuration for Frontend
-// In local development, defaults to http://localhost:5000
-// In production (Vercel / live domains), automatically routes to production backend if not set
+// In local browser dev, defaults to http://localhost:5000
+// In production (Vercel / live domains) and Capacitor Android/iOS APK, routes to the public production backend.
+
+const PROD_BACKEND_URL = 'https://job-portal-backend-six-ecru.vercel.app';
 
 const getApiBaseUrl = () => {
     if (import.meta.env.VITE_API_BASE_URL) {
         return import.meta.env.VITE_API_BASE_URL;
     }
+    if (Capacitor.isNativePlatform()) {
+        return PROD_BACKEND_URL;
+    }
     if (typeof window !== 'undefined') {
-        const hostname = window.location.hostname;
+        const { hostname, protocol } = window.location;
+        if (protocol === 'capacitor:' || protocol === 'file:') {
+            return PROD_BACKEND_URL;
+        }
         if (hostname && hostname !== 'localhost' && hostname !== '127.0.0.1') {
-            return 'https://job-portal-backend-vedasparkitsolution-a11y.vercel.app';
+            return PROD_BACKEND_URL;
         }
     }
     return 'http://localhost:5000';

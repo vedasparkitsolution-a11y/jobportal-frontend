@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useSearchParams } from 'react-router-dom';
-import { API_BASE_URL } from '../../config/api';
 import { 
     FiSearch, FiCheckCircle, FiXCircle, FiSlash, FiMail, FiPhone,
     FiSend, FiShield, FiStar, FiFilter, FiUserCheck, FiUsers, FiUserX,
@@ -9,6 +8,7 @@ import {
 } from 'react-icons/fi';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { useToast } from '../../components/Toast';
+import { API_BASE_URL } from '../../config/api';
 
 export default function ManageUsers() {
     const { token } = useAuth();
@@ -158,7 +158,7 @@ export default function ManageUsers() {
     const loadUsers = async () => {
         try {
             const res = await fetch(`${API_BASE_URL}/api/admin/users`, {
-                headers: { 'Authorization': `Bearer ${token || localStorage.getItem('token') || ''}` }
+                headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.ok) {
                 const data = await res.json();
@@ -216,7 +216,7 @@ export default function ManageUsers() {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token || localStorage.getItem('token') || ''}`
+                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify({
                     title: notifyTitle,
@@ -245,7 +245,7 @@ export default function ManageUsers() {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token || localStorage.getItem('token') || ''}`
+                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify({ approved_access: newStatus })
             });

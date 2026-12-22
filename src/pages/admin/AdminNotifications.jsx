@@ -8,6 +8,7 @@ import {
     FiLayers, FiRadio, FiShield, FiArrowRight, FiCheck
 } from 'react-icons/fi';
 import { useToast } from '../../components/Toast';
+import { API_BASE_URL } from '../../config/api';
 
 // â”€â”€ Built-in Initial Notifications â”€â”€
 const INITIAL_NOTIFICATIONS = [
@@ -130,7 +131,7 @@ export default function AdminNotifications() {
     const fetchNotifications = async () => {
         setLoading(true);
         try {
-            const res = await fetch('http://localhost:5000/api/admin/notifications', {
+            const res = await fetch(`${API_BASE_URL}/api/admin/notifications`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.ok) {
@@ -164,7 +165,7 @@ export default function AdminNotifications() {
         if (!composeForm.message.trim()) return toastError('Message content is required');
 
         try {
-            const res = await fetch('http://localhost:5000/api/admin/notifications', {
+            const res = await fetch(`${API_BASE_URL}/api/admin/notifications`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -190,7 +191,7 @@ export default function AdminNotifications() {
         if (!window.confirm(`Are you sure you want to delete "${title}"?`)) return;
 
         try {
-            const res = await fetch(`http://localhost:5000/api/admin/notifications/${id}`, {
+            const res = await fetch(`${API_BASE_URL}/api/admin/notifications/${id}`, {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });

@@ -3,6 +3,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useToast } from '../../components/Toast';
+import { API_BASE_URL } from '../../config/api';
 import { 
     FiSettings, FiUserCheck, FiImage, FiCpu, FiBell, FiDollarSign,
     FiGlobe, FiLayout, FiFileText, FiShare2, FiGrid, FiClock,
@@ -323,7 +324,7 @@ export default function AdminSettings() {
     const fetchSettings = async () => {
         try {
             setLoading(true);
-            const res = await fetch('http://localhost:5000/api/settings/all', {
+            const res = await fetch(`${API_BASE_URL}/api/settings/all`, {
                 headers: token ? { Authorization: `Bearer ${token}` } : {}
             });
             if (res.ok) {
@@ -350,7 +351,7 @@ export default function AdminSettings() {
         if (e) e.preventDefault();
         setSaving(true);
         try {
-            const res = await fetch('http://localhost:5000/api/settings/all', {
+            const res = await fetch(`${API_BASE_URL}/api/settings/all`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -378,7 +379,7 @@ export default function AdminSettings() {
         }
         setTestingEmail(true);
         try {
-            const res = await fetch('http://localhost:5000/api/settings/test-email', {
+            const res = await fetch(`${API_BASE_URL}/api/settings/test-email`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -408,7 +409,7 @@ export default function AdminSettings() {
     const handleTriggerCron = async (cronKey, cronName) => {
         setCronExecuting(prev => ({ ...prev, [cronKey]: true }));
         try {
-            const res = await fetch('http://localhost:5000/api/settings/trigger-cron', {
+            const res = await fetch(`${API_BASE_URL}/api/settings/trigger-cron`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -2385,7 +2386,7 @@ export default function AdminSettings() {
                                                         'Hyderabad': { lat: 17.3850, lng: 78.4867 }
                                                     }[c];
                                                     try {
-                                                        const res = await fetch(`http://localhost:5000/api/jobs/nearby?lat=${coords.lat}&lng=${coords.lng}&radius=${simRadius}`);
+                                                        const res = await fetch(`${API_BASE_URL}/api/jobs/nearby?lat=${coords.lat}&lng=${coords.lng}&radius=${simRadius}`);
                                                         const data = await res.json();
                                                         setSimJobsFound(data.jobs || []);
                                                     } catch (e) {

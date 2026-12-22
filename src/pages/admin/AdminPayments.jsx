@@ -7,6 +7,7 @@ import {
     FiCreditCard, FiCheckSquare, FiFileText
 } from 'react-icons/fi';
 import { useToast } from '../../components/Toast';
+import { API_BASE_URL } from '../../config/api';
 
 export default function AdminPayments() {
     const { token } = useAuth();
@@ -103,7 +104,7 @@ export default function AdminPayments() {
 
     const loadPayments = async () => {
         try {
-            const res = await fetch('http://localhost:5000/api/admin/payments', {
+            const res = await fetch(`${API_BASE_URL}/api/admin/payments`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.ok) {

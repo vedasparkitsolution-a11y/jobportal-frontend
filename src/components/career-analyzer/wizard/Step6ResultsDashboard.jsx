@@ -124,7 +124,7 @@ const Step6ResultsDashboard = ({ formData }) => {
         saveAndAnalyze();
         
         // Fetch candidate subscription plan
-        fetch('/api/subscriptions/plans')
+        fetch(`${API_BASE_URL}/api/subscriptions/plans`)
             .then(res => res.json())
             .then(plans => {
                 const plan = plans.find(p => p.role === 'jobseeker');

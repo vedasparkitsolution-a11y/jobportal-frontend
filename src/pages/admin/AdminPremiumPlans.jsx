@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { API_BASE_URL } from '../../config/api';
 import { 
     FiPlus, FiEdit2, FiTrash2, FiCheck, FiSettings, FiBriefcase, FiTag,
     FiSave, FiUsers, FiStar, FiDatabase, FiCreditCard, FiActivity, FiShield,
@@ -12,6 +11,7 @@ import {
 } from 'react-icons/fi';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { useToast } from '../../components/Toast';
+import { API_BASE_URL } from '../../config/api';
 
 // â”€â”€ Preset Suggested Features for Fast Admin Addition â”€â”€
 const EMPLOYER_FEATURE_PRESETS = [
@@ -50,7 +50,6 @@ const CANDIDATE_FEATURE_PRESETS = [
 
 export default function AdminPremiumPlans() {
     const { token } = useAuth();
-    const activeToken = token || localStorage.getItem('token') || '';
     const { addToast } = useToast();
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -229,7 +228,7 @@ export default function AdminPremiumPlans() {
     const fetchMentors = async () => {
         try {
             const res = await fetch(`${API_BASE_URL}/api/mentors/all`, {
-                headers: { 'Authorization': `Bearer ${activeToken || 'mock_token_admin'}` }
+                headers: { 'Authorization': `Bearer ${token || 'mock_token_admin'}` }
             });
             if (res.ok) {
                 const data = await res.json();
@@ -241,7 +240,7 @@ export default function AdminPremiumPlans() {
     const fetchMentorRequests = async () => {
         try {
             const res = await fetch(`${API_BASE_URL}/api/mentors/requests`, {
-                headers: { 'Authorization': `Bearer ${activeToken || 'mock_token_admin'}` }
+                headers: { 'Authorization': `Bearer ${token || 'mock_token_admin'}` }
             });
             if (res.ok) {
                 const data = await res.json();
@@ -253,7 +252,7 @@ export default function AdminPremiumPlans() {
     const fetchSubscriptions = async () => {
         try {
             const res = await fetch(`${API_BASE_URL}/api/subscriptions/active-list`, {
-                headers: { 'Authorization': `Bearer ${activeToken || 'mock_token_admin'}` }
+                headers: { 'Authorization': `Bearer ${token || 'mock_token_admin'}` }
             });
             if (res.ok) {
                 const data = await res.json();
@@ -265,7 +264,7 @@ export default function AdminPremiumPlans() {
     const fetchAuditLogs = async () => {
         try {
             const res = await fetch(`${API_BASE_URL}/api/admin/audit-logs`, {
-                headers: { 'Authorization': `Bearer ${activeToken || 'mock_token_admin'}` }
+                headers: { 'Authorization': `Bearer ${token || 'mock_token_admin'}` }
             });
             if (res.ok) {
                 const data = await res.json();
@@ -442,7 +441,7 @@ export default function AdminPremiumPlans() {
                 method,
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${activeToken || 'mock_token_admin'}`
+                    'Authorization': `Bearer ${token || 'mock_token_admin'}`
                 },
                 body: JSON.stringify(payload)
             });
@@ -469,7 +468,7 @@ export default function AdminPremiumPlans() {
         try {
             const res = await fetch(`${API_BASE_URL}/api/plans/${planId}`, {
                 method: 'DELETE',
-                headers: { 'Authorization': `Bearer ${activeToken || 'mock_token_admin'}` }
+                headers: { 'Authorization': `Bearer ${token || 'mock_token_admin'}` }
             });
 
             if (!res.ok) {
@@ -491,7 +490,7 @@ export default function AdminPremiumPlans() {
         try {
             const res = await fetch(`${API_BASE_URL}/api/plans/${planId}/duplicate`, {
                 method: 'POST',
-                headers: { 'Authorization': `Bearer ${activeToken || 'mock_token_admin'}` }
+                headers: { 'Authorization': `Bearer ${token || 'mock_token_admin'}` }
             });
 
             if (!res.ok) throw new Error('Failed to duplicate plan');
@@ -512,7 +511,7 @@ export default function AdminPremiumPlans() {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${activeToken || 'mock_token_admin'}`
+                    'Authorization': `Bearer ${token || 'mock_token_admin'}`
                 },
                 body: JSON.stringify({ status: nextStatus })
             });

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import { API_BASE_URL } from '../../config/api';
 import { 
     FiUsers, FiBriefcase, FiFileText, FiShield, FiCheckCircle, FiClock,
     FiPlusCircle, FiStar, FiDatabase, FiDollarSign, FiTrendingUp, FiActivity,
@@ -36,13 +37,13 @@ export default function AdminDashboard() {
     async function loadDashboardData() {
         try {
             const [summaryRes, usersRes, jobsRes] = await Promise.all([
-                fetch('http://localhost:5000/api/admin/analytics-summary', {
+                fetch(`${API_BASE_URL}/api/admin/analytics-summary`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 }).catch(() => null),
-                fetch('http://localhost:5000/api/admin/users', {
+                fetch(`${API_BASE_URL}/api/admin/users`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 }).catch(() => null),
-                fetch('http://localhost:5000/api/jobs').catch(() => null)
+                fetch(`${API_BASE_URL}/api/jobs`).catch(() => null)
             ]);
 
             if (summaryRes && summaryRes.ok) {

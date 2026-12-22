@@ -1,6 +1,8 @@
 // REST Candidate Service — interacts purely with MySQL Backend API
 
-const API_BASE = 'http://localhost:5000/api/candidate';
+import { API_BASE_URL } from '../config/api';
+
+const API_BASE = `${API_BASE_URL}/api/candidate`;
 
 function getAuthHeader() {
     const token = localStorage.getItem('token');
@@ -72,7 +74,7 @@ export async function saveCandidateProfile(profileData) {
     } catch (e) {
         console.error('Error saving candidate profile:', e);
         if (e.message.includes('fetch') || e.name === 'TypeError') {
-            throw new Error('Backend server is offline or unreachable on http://localhost:5000. Please ensure the backend server is running.');
+            throw new Error(`Unable to reach backend server (${API_BASE_URL}). Please check your internet connection and try again.`);
         }
         throw e;
     }
