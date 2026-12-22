@@ -1,27 +1,28 @@
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useLocation } from 'react-router-dom';
 import { getOpenJobs } from '../services/jobService';
+import { useAuth } from '../contexts/AuthContext';
 import JobCard from '../components/JobCard';
 import JobFilterSidebar from '../components/JobFilterSidebar';
 import LoadingSpinner from '../components/LoadingSpinner';
 import SEOHead from '../components/SEOHead';
+import MobileFindJobs from '../components/jobs/MobileFindJobs';
+import {
+    CITY_COORDINATES,
+    parseAnnualSalaryINR,
+    getJobDistanceKm,
+    matchesPopularCategory,
+    computeCandidateMatchScore
+} from '../utils/jobHelpers';
 import { 
     FiBriefcase, FiSearch, FiMapPin, FiX, FiNavigation, 
     FiCompass, FiMap, FiCheck, FiSliders, FiExternalLink 
 } from 'react-icons/fi';
 
-const CITY_COORDINATES = {
-    'Bangalore': { lat: 12.9716, lng: 77.5946 },
-    'Mumbai': { lat: 19.0760, lng: 72.8777 },
-    'Delhi NCR': { lat: 28.6139, lng: 77.2090 },
-    'Chennai': { lat: 13.0827, lng: 80.2707 },
-    'Hyderabad': { lat: 17.3850, lng: 78.4867 },
-    'Pune': { lat: 18.5204, lng: 73.8567 },
-    'Kolkata': { lat: 22.5726, lng: 88.3639 }
-};
-
 export default function BrowseJobs() {
     const [searchParams] = useSearchParams();
+    const location = useLocation();
+    const { userData } = useAuth();
     const [jobs, setJobs] = useState([]);
     const [filtered, setFiltered] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -40,6 +41,12 @@ export default function BrowseJobs() {
     const [geoStatusMsg, setGeoStatusMsg] = useState('');
     const [showMapModal, setShowMapModal] = useState(false);
 
+    // Mobile Find Jobs Enhanced States (strictly used in <= 767px view + shared filter logic)
+    const [mobileTab, setMobileTab] = useState('near_you');
+    const [selectedOtherCities, setSelectedOtherCities] = useState([]);
+    const [popularCategory, setPopularCategory] = useState(searchParams.get('category') || '');
+    const [sortBy, setSortBy] = useState('recommended');
+
     const [filters, setFilters] = useState({
         keyword: searchParams.get('keyword') || '',
         location: searchParams.get('location') || '',
@@ -57,7 +64,7 @@ export default function BrowseJobs() {
 
     useEffect(() => {
         applyFilters();
-    }, [filters, jobs, userCoordinates, selectedRadius]);
+    }, [filters, jobs, userCoordinates, selectedRadius, mobileTab, selectedOtherCities, popularCategory, sortBy]);
 
     async function loadGeoSettingsAndJobs() {
         try {
@@ -99,13 +106,38 @@ export default function BrowseJobs() {
             if (res.ok) {
                 const data = await res.json();
                 setJobs(data || []);
-            } else {
-                const fb = await getOpenJobs();
-                setJobs(fb);
+                return;
             }
         } catch (err) {
+            // Fall through to service/local fallback below
+        }
+
+        try {
             const fb = await getOpenJobs();
-            setJobs(fb);
+            if (Array.isArray(fb) && fb.length > 0) {
+                setJobs(fb);
+                return;
+            }
+        } catch {
+            // Ignore fallback error
+        }
+
+        try {
+            const localSeed = JSON.parse(localStorage.getItem('mock_jobs') || '[]');
+            if (Array.isArray(localSeed) && localSeed.length > 0) {
+                setJobs(localSeed.map((j) => ({
+                    ...j,
+                    job_id: j.job_id || j.id,
+                    companyName: j.companyName || j.company_name || j.company || 'Verified Employer',
+                    company_name: j.company_name || j.companyName || j.company || 'Verified Employer',
+                    jobType: j.jobType || j.job_type || j.type || 'Full-Time',
+                    job_type: j.job_type || j.jobType || j.type || 'Full-Time',
+                    skills: j.skills || j.required_skills || j.requirements || '',
+                    required_skills: j.required_skills || j.skills || j.requirements || ''
+                })));
+            }
+        } catch {
+            setJobs([]);
         }
     }
 
@@ -164,9 +196,21 @@ export default function BrowseJobs() {
         setFilters(prev => ({ ...prev, [key]: value }));
     }
 
+    function handleToggleOtherCity(cityName) {
+        setSelectedOtherCities((prev) =>
+            prev.some((c) => c.toLowerCase() === cityName.toLowerCase())
+                ? prev.filter((c) => c.toLowerCase() !== cityName.toLowerCase())
+                : [...prev, cityName]
+        );
+    }
+
     function handleClearAll() {
         setUserCoordinates(null);
         setGeoStatusMsg('');
+        setMobileTab('near_you');
+        setSelectedOtherCities([]);
+        setPopularCategory('');
+        setSortBy('recommended');
         setFilters({
             keyword: '',
             location: '',
@@ -219,11 +263,25 @@ export default function BrowseJobs() {
         }
 
         if (filters.jobType) {
-            result = result.filter(j => (j.jobType || j.job_type || '').toLowerCase() === filters.jobType.toLowerCase());
+            const wantedType = filters.jobType.toLowerCase().replace(/[\s-]/g, '');
+            result = result.filter(j => (j.jobType || j.job_type || '').toLowerCase().replace(/[\s-]/g, '') === wantedType);
         }
 
         if (filters.workMode) {
             result = result.filter(j => (j.workMode || j.location_type || '').toLowerCase().includes(filters.workMode.toLowerCase()));
+        }
+
+        if (filters.salary) {
+            result = result.filter(j => {
+                const { minAnnual, maxAnnual } = parseAnnualSalaryINR(j);
+                const refSalary = maxAnnual || minAnnual;
+                if (!refSalary) return false;
+                if (filters.salary === 'up_to_3l') return refSalary <= 300000;
+                if (filters.salary === '3l_6l') return refSalary >= 300000 && (minAnnual || refSalary) <= 600000;
+                if (filters.salary === '6l_12l') return refSalary >= 600000 && (minAnnual || refSalary) <= 1200000;
+                if (filters.salary === 'above_12l') return refSalary >= 1200000;
+                return true;
+            });
         }
 
         if (filters.datePosted) {
@@ -240,10 +298,48 @@ export default function BrowseJobs() {
             result = result.filter(j => (j.education || '').toLowerCase().includes(eduReq) || (j.description || '').toLowerCase().includes(eduReq));
         }
 
-        // Filter by GPS radius if active
-        if (userCoordinates && selectedRadius) {
+        if (mobileTab === 'other_cities' && selectedOtherCities.length > 0) {
+            result = result.filter(j => {
+                const loc = `${j.location || ''} ${j.job_location || ''} ${j.city || ''}`.toLowerCase();
+                return selectedOtherCities.some(city => {
+                    const token = city.toLowerCase().replace(' ncr', '');
+                    return loc.includes(token);
+                });
+            });
+        }
+
+        if (popularCategory) {
+            result = result.filter(j => matchesPopularCategory(j, popularCategory, userCoordinates));
+        }
+
+        // Filter by GPS radius if active (skipped when explicitly viewing Other Cities)
+        if (mobileTab !== 'other_cities' && userCoordinates && selectedRadius) {
             const maxR = parseFloat(selectedRadius);
-            result = result.filter(j => j.distance_km === null || j.distance_km === undefined || j.distance_km <= maxR);
+            result = result.filter(j => {
+                const dist = getJobDistanceKm(j, userCoordinates);
+                return dist === null || dist === undefined || dist <= maxR;
+            });
+        }
+
+        if (sortBy === 'latest') {
+            result.sort((a, b) => new Date(b.createdAt || b.posted_at || 0) - new Date(a.createdAt || a.posted_at || 0));
+        } else if (sortBy === 'salary_desc') {
+            result.sort((a, b) => {
+                const sB = parseAnnualSalaryINR(b);
+                const sA = parseAnnualSalaryINR(a);
+                return (sB.maxAnnual || sB.minAnnual) - (sA.maxAnnual || sA.minAnnual);
+            });
+        } else if (sortBy === 'nearest') {
+            result.sort((a, b) => {
+                const dA = getJobDistanceKm(a, userCoordinates);
+                const dB = getJobDistanceKm(b, userCoordinates);
+                if (dA !== null && dB !== null) return dA - dB;
+                if (dA !== null) return -1;
+                if (dB !== null) return 1;
+                return 0;
+            });
+        } else if (sortBy === 'recommended') {
+            result.sort((a, b) => computeCandidateMatchScore(b, userData) - computeCandidateMatchScore(a, userData));
         }
 
         setFiltered(result);
@@ -274,13 +370,48 @@ export default function BrowseJobs() {
     };
 
     return (
-        <div className="browse-jobs" style={{ paddingBottom: '60px' }}>
+        <div className="browse-jobs">
             <SEOHead
                 title="Browse All Verified Job Vacancies | Vedaspark.pro"
                 description="Explore thousands of active job listings across Tech, IT, Sales, Marketing, HR & Management in India. Filter by city, salary, skills, or GPS distance."
                 keywords="browse jobs, tech job vacancies, full time jobs, remote work india, software engineer jobs, sales hiring"
                 jsonLd={breadcrumbSchema}
             />
+
+            {/* Mobile-Only Find Jobs Experience (<= 767px) */}
+            <MobileFindJobs
+                allJobs={jobs}
+                filteredJobs={filtered}
+                filters={filters}
+                sortBy={sortBy}
+                activeTab={mobileTab}
+                selectedOtherCities={selectedOtherCities}
+                popularCategory={popularCategory}
+                userCoordinates={userCoordinates}
+                selectedRadius={selectedRadius}
+                detectingLocation={detectingLocation}
+                activeFilterCount={activeFilterCount}
+                isStandalone={location.pathname.startsWith('/jobseeker')}
+                onFilterChange={handleFilterChange}
+                onSortChange={setSortBy}
+                onTabChange={setMobileTab}
+                onToggleOtherCity={handleToggleOtherCity}
+                onClearOtherCities={() => setSelectedOtherCities([])}
+                onSelectPopularCategory={setPopularCategory}
+                onDetectLocation={handleDetectCurrentLocation}
+                onSelectCityPreset={handleSelectCityPreset}
+                onClearGeoLocation={handleClearGeoLocation}
+                onRadiusChange={async (r) => {
+                    setSelectedRadius(r);
+                    if (userCoordinates) {
+                        await fetchJobs(userCoordinates, r);
+                    }
+                }}
+                onClearAll={handleClearAll}
+            />
+
+            {/* Desktop & Tablet Find Jobs View (Unchanged on >= 768px) */}
+            <div className="browse-jobs-desktop-tablet" style={{ paddingBottom: '60px' }}>
             <div className="container">
                 <div className="page-header" style={{ marginBottom: '20px' }}>
                     <h1>Browse Jobs</h1>
@@ -637,6 +768,7 @@ export default function BrowseJobs() {
                     </div>
                 </div>
             )}
+            </div>
         </div>
     );
 }
