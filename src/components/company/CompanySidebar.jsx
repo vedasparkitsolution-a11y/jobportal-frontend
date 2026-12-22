@@ -104,7 +104,10 @@ export default function CompanySidebar({ onClose }) {
                 {/* Quick Action Buttons */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px' }}>
                     <button 
-                        onClick={() => navigate('/company/post-job')}
+                        onClick={() => {
+                            navigate('/company/post-job');
+                            if (onClose && typeof window !== 'undefined' && window.innerWidth < 992) onClose();
+                        }}
                         style={{
                             background: 'linear-gradient(135deg, #7c3aed, #a855f7)',
                             border: 'none',
@@ -135,6 +138,9 @@ export default function CompanySidebar({ onClose }) {
                             key={link.to}
                             to={link.to} 
                             end={link.end}
+                            onClick={() => {
+                                if (onClose && typeof window !== 'undefined' && window.innerWidth < 992) onClose();
+                            }}
                             style={({isActive}) => ({
                                 display: 'flex',
                                 alignItems: 'center',

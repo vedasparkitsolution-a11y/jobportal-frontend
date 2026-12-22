@@ -15,7 +15,7 @@ export default function CompanyHeader({ toggleSidebar, isSidebarOpen }) {
     };
 
     return (
-        <header style={{
+        <header className="company-topbar" style={{
             height: '72px',
             background: '#ffffff',
             borderBottom: '1px solid #e2e8f0',
@@ -27,7 +27,7 @@ export default function CompanyHeader({ toggleSidebar, isSidebarOpen }) {
             top: 0,
             zIndex: 100
         }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
                 <button 
                     onClick={toggleSidebar}
                     title={isSidebarOpen ? 'Collapse Navigation' : 'Open Navigation'}
@@ -43,7 +43,8 @@ export default function CompanyHeader({ toggleSidebar, isSidebarOpen }) {
                         cursor: 'pointer',
                         color: '#475569',
                         transition: 'all 0.2s',
-                        fontSize: '1.15rem'
+                        fontSize: '1.15rem',
+                        flexShrink: 0
                     }}
                     onMouseEnter={e => {
                         e.currentTarget.style.background = '#ede9fe';
@@ -73,12 +74,13 @@ export default function CompanyHeader({ toggleSidebar, isSidebarOpen }) {
                     <img 
                         src="/images/vedaspark-logo.png" 
                         alt="Vedaspark.pro" 
+                        className="company-topbar-logo"
                         style={{ height: '36px', maxWidth: '180px', objectFit: 'contain', display: 'block' }} 
                     />
                 </Link>
             </div>
             
-            <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+            <div className="company-topbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '20px', flexShrink: 0 }}>
                 <NotificationsPanel companyId={userData?.uid} />
                 
                 <div style={{ position: 'relative' }} onMouseLeave={() => setDropdownOpen(false)}>

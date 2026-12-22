@@ -25,31 +25,31 @@ export default function CompanySettings() {
     };
 
     return (
-        <div>
+        <div className="cs-settings-page">
             <h2 style={{ marginBottom: '24px' }}>Settings</h2>
 
-            <div style={{ display: 'flex', gap: '32px' }}>
+            <div className="cs-settings-layout" style={{ display: 'flex', gap: '32px' }}>
                 {/* Tabs vertical */}
-                <div style={{ width: '250px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div className="cs-tabs-col" style={{ width: '250px', display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
                     <button 
                         onClick={() => setActiveTab('profile')} 
-                        style={{ padding: '12px 16px', textAlign: 'left', background: activeTab === 'profile' ? 'var(--primary)' : 'var(--bg-card)', color: activeTab === 'profile' ? 'white' : 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)', cursor: 'pointer' }}>
+                        style={{ padding: '12px 16px', textAlign: 'left', background: activeTab === 'profile' ? 'var(--primary)' : 'var(--bg-card)', color: activeTab === 'profile' ? 'white' : 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                         Company Profile
                     </button>
                     <button 
                         onClick={() => setActiveTab('security')} 
-                        style={{ padding: '12px 16px', textAlign: 'left', background: activeTab === 'security' ? 'var(--primary)' : 'var(--bg-card)', color: activeTab === 'security' ? 'white' : 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)', cursor: 'pointer' }}>
+                        style={{ padding: '12px 16px', textAlign: 'left', background: activeTab === 'security' ? 'var(--primary)' : 'var(--bg-card)', color: activeTab === 'security' ? 'white' : 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                         Security & Password
                     </button>
                     <button 
                         onClick={() => setActiveTab('notifications')} 
-                        style={{ padding: '12px 16px', textAlign: 'left', background: activeTab === 'notifications' ? 'var(--primary)' : 'var(--bg-card)', color: activeTab === 'notifications' ? 'white' : 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)', cursor: 'pointer' }}>
+                        style={{ padding: '12px 16px', textAlign: 'left', background: activeTab === 'notifications' ? 'var(--primary)' : 'var(--bg-card)', color: activeTab === 'notifications' ? 'white' : 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                         Notification Preferences
                     </button>
                 </div>
 
                 {/* Tab Content */}
-                <div style={{ flex: 1, backgroundColor: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '32px' }}>
+                <div className="cs-content-card" style={{ flex: 1, minWidth: 0, backgroundColor: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '32px' }}>
                     {activeTab === 'profile' && (
                         <div>
                             <h3 style={{ marginBottom: '24px' }}>Update Profile</h3>

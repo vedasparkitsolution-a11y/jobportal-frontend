@@ -528,15 +528,15 @@ export default function PostJob() {
     }
 
     return (
-        <div style={{ background: '#f8fafc', minHeight: '100vh', padding: '30px 20px 80px' }}>
-            <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+        <div className="pj-page-wrap" style={{ background: '#f8fafc', minHeight: '100vh', padding: '30px 20px 80px' }}>
+            <div style={{ maxWidth: '1000px', margin: '0 auto', minWidth: 0 }}>
 
                 {/* Back Button & Page Header */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '16px' }}>
+                <div className="pj-action-bar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '16px' }}>
                     <button className="btn btn-secondary btn-sm" onClick={() => navigate('/company/manage-jobs')} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                         <FiArrowLeft /> Back to Dashboard
                     </button>
-                    <div style={{ display: 'flex', gap: '12px' }}>
+                    <div className="pj-action-buttons" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                         <button type="button" onClick={handleSaveDraft} className="btn btn-secondary" disabled={loading} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                             <FiSave /> Save as Draft
                         </button>
@@ -556,7 +556,7 @@ export default function PostJob() {
                 </div>
 
                 {/* Job Quota & Subscription Status Banner */}
-                <div style={{
+                <div className="pj-quota-banner" style={{
                     background: (quotaData && !quotaData.canPostMore) 
                         ? 'linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%)' 
                         : 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
@@ -701,7 +701,7 @@ export default function PostJob() {
                                     borderRadius: '6px',
                                     textTransform: 'uppercase'
                                 }}>
-                                    â˜… Next Recommended Package
+                                    ★ Next Recommended Package
                                 </span>
                                 <span style={{ fontSize: '0.88rem', color: '#1e293b', fontWeight: 600 }}>
                                     <strong>{quotaData.nextPlan.name}</strong> ({quotaData.nextPlan.posting_limit === -1 ? 'Unlimited Jobs' : `${quotaData.nextPlan.posting_limit} Jobs`} • ₹{Number(quotaData.nextPlan.price).toLocaleString()})
@@ -725,7 +725,7 @@ export default function PostJob() {
                     )}
                 </div>
 
-                <div style={{ background: '#ffffff', borderRadius: '20px', padding: '32px', border: '1px solid #e2e8f0', boxShadow: '0 4px 16px rgba(0,0,0,0.02)', marginBottom: '28px' }}>
+                <div className="pj-title-card" style={{ background: '#ffffff', borderRadius: '20px', padding: '32px', border: '1px solid #e2e8f0', boxShadow: '0 4px 16px rgba(0,0,0,0.02)', marginBottom: '28px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '12px' }}>
                         <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'linear-gradient(135deg, #7c3aed, #6d28d9)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
                             <FiBriefcase />
@@ -1004,7 +1004,7 @@ export default function PostJob() {
 
                             {/* Conditional Min & Max Experience Range */}
                             {experienceType === 'Experienced Only' && (
-                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginTop: '14px', background: '#f8fafc', padding: '16px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+                                <div className="pj-two-col-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginTop: '14px', background: '#f8fafc', padding: '16px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
                                     <div>
                                         <label style={labelStyle}>Minimum Experience (Years)</label>
                                         <input type="number" min="0" style={inputStyle} value={minExperience} onChange={e => setMinExperience(e.target.value)} placeholder="e.g. 2" />
@@ -1468,7 +1468,7 @@ export default function PostJob() {
                                         </button>
                                     </div>
 
-                                    <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '12px', marginBottom: '12px' }}>
+                                    <div className="pj-question-grid" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '12px', marginBottom: '12px' }}>
                                         <div>
                                             <label style={{ ...labelStyle, fontSize: '0.78rem' }}>Question Text *</label>
                                             <input
@@ -1619,12 +1619,12 @@ export default function PostJob() {
                     </div>
 
                     {/* SECTION 10: ACTION BUTTONS (Requirement 13, 14, 15) */}
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', background: '#ffffff', padding: '24px', borderRadius: '20px', border: '1px solid #e2e8f0' }}>
+                    <div className="pj-bottom-actions" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', background: '#ffffff', padding: '24px', borderRadius: '20px', border: '1px solid #e2e8f0' }}>
                         <button type="button" onClick={handleSaveDraft} className="btn btn-secondary" disabled={loading} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                             <FiSave /> Save as Draft
                         </button>
 
-                        <div style={{ display: 'flex', gap: '12px' }}>
+                        <div className="pj-bottom-buttons" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                             <button type="button" onClick={() => setIsPreviewOpen(true)} className="btn btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#f3e8ff', color: '#7e22ce', borderColor: '#d8b4fe' }}>
                                 <FiEye /> Preview Job
                             </button>

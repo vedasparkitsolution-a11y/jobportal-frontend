@@ -6535,6 +6535,144 @@ tr:last-child td {
   }
 }
 
+/* =========================================================
+   MOBILE ALIGNMENT FIXES: EMPLOYER PORTAL (<= 767px)
+   Desktop & Tablet (>= 768px) layouts remain completely unchanged.
+   ========================================================= */
+@media (max-width: 767px) {
+  .company-topbar {
+    padding: 0 12px !important;
+  }
+
+  .company-topbar-logo {
+    height: 30px !important;
+    max-width: 130px !important;
+  }
+
+  .company-topbar-actions {
+    gap: 8px !important;
+  }
+
+  .company-content {
+    padding: 14px 12px 24px !important;
+    overflow-x: clip !important;
+  }
+
+  /* Company Settings & Profile */
+  .cs-settings-page h2 {
+    font-size: 1.4rem !important;
+    margin-bottom: 14px !important;
+  }
+
+  .cs-settings-layout {
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  .cs-tabs-col {
+    width: 100% !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    gap: 8px !important;
+    padding-bottom: 4px !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .cs-tabs-col::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cs-tabs-col button {
+    flex-shrink: 0 !important;
+    padding: 9px 14px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .cs-content-card {
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .cp-section-box {
+    padding: 16px !important;
+    margin-bottom: 18px !important;
+  }
+
+  /* PostJob Mobile Layout */
+  .pj-page-wrap {
+    padding: 4px 0 40px !important;
+  }
+
+  .pj-action-bar {
+    gap: 10px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .pj-action-buttons,
+  .pj-bottom-buttons {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .pj-action-buttons .btn,
+  .pj-bottom-buttons .btn,
+  .pj-bottom-actions > .btn {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 10px 12px !important;
+    font-size: 0.85rem !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  .pj-action-buttons .btn:last-child:nth-child(odd),
+  .pj-bottom-buttons .btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+
+  .pj-bottom-actions {
+    padding: 16px !important;
+    gap: 10px !important;
+  }
+
+  .pj-quota-banner,
+  .pj-title-card {
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .pj-two-col-grid,
+  .pj-question-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* CompanyDashboard Mobile Layout */
+  .cd-container {
+    padding: 0 4px !important;
+  }
+
+  .cd-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .cd-plans-grid,
+  .cd-recent-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .cd-section-card {
+    padding: 18px 14px !important;
+    border-radius: 18px !important;
+  }
+}
+
+
 
 
 

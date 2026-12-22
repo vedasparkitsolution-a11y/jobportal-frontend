@@ -5,7 +5,9 @@ import { ToastProvider } from '../Toast';
 import './CompanyLayout.css';
 
 export default function CompanyLayout({ children }) {
-    const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [sidebarOpen, setSidebarOpen] = useState(() =>
+        typeof window !== 'undefined' ? window.innerWidth >= 992 : true
+    );
 
     const toggleSidebar = () => {
         setSidebarOpen(prev => !prev);
@@ -23,7 +25,6 @@ export default function CompanyLayout({ children }) {
                     <div 
                         className="company-dashboard-backdrop d-lg-none" 
                         onClick={closeSidebar}
-                        style={{ display: 'none' }}
                     />
                 )}
 

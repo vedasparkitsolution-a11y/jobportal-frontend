@@ -206,8 +206,8 @@ export default function CompanyDashboard() {
     } : null);
 
     return (
-        <div style={{ background: '#f8fafc', minHeight: '100vh', paddingBottom: '60px' }}>
-            <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
+        <div className="cd-page-wrap" style={{ background: '#f8fafc', minHeight: '100vh', paddingBottom: '60px' }}>
+            <div className="container cd-container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
                 
                 {/* â”€â”€ HEADER â”€â”€ */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '36px', paddingTop: '28px', flexWrap: 'wrap', gap: '16px' }}>
@@ -594,8 +594,8 @@ export default function CompanyDashboard() {
                     )}
                 </div>
 
-                {/* â”€â”€ STATS GRID â”€â”€ */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '16px', marginBottom: '40px' }}>
+                {/* STATS GRID */}
+                <div className="cd-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '16px', marginBottom: '40px' }}>
                     {[
                         { label: 'Total Jobs', value: stats.jobs, color: '#64748b', icon: <FiBriefcase /> },
                         { label: 'Active Jobs', value: stats.active, color: '#7c3aed', icon: <FiBriefcase /> },
@@ -615,8 +615,8 @@ export default function CompanyDashboard() {
                     ))}
                 </div>
 
-                {/* â”€â”€ DYNAMIC EMPLOYER SUBSCRIPTION PLANS (Posted by Admin) â”€â”€ */}
-                <div style={{
+                {/* DYNAMIC EMPLOYER SUBSCRIPTION PLANS (Posted by Admin) */}
+                <div className="cd-section-card" style={{
                     marginBottom: '44px',
                     padding: '32px',
                     background: '#ffffff',
@@ -641,7 +641,7 @@ export default function CompanyDashboard() {
                         </Link>
                     </div>
 
-                    <div style={{
+                    <div className="cd-plans-grid" style={{
                         display: 'grid',
                         gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
                         gap: '20px'
@@ -748,23 +748,23 @@ export default function CompanyDashboard() {
                     </div>
                 </div>
 
-                {/* â”€â”€ RECENT JOBS & APPLICANTS â”€â”€ */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '24px', marginBottom: '40px' }}>
+                {/* RECENT JOBS & APPLICANTS */}
+                <div className="cd-recent-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: '24px', marginBottom: '40px' }}>
                     {/* Recent Jobs */}
-                    <div style={{ backgroundColor: 'white', borderRadius: '24px', padding: '32px', border: '1px solid #e2e8f0' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+                    <div className="cd-section-card" style={{ backgroundColor: 'white', borderRadius: '24px', padding: '32px', border: '1px solid #e2e8f0', minWidth: 0 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '24px' }}>
                             <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, color: '#1e293b' }}>Recent Postings</h3>
-                            <Link to="/company/manage-jobs" style={{ fontSize: '0.85rem', color: '#7c3aed', fontWeight: 700, textDecoration: 'none' }}>View All →</Link>
+                            <Link to="/company/manage-jobs" style={{ fontSize: '0.85rem', color: '#7c3aed', fontWeight: 700, textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0 }}>View All →</Link>
                         </div>
                         {recentJobs.length === 0 ? <p style={{ color: '#94a3b8' }}>No jobs posted yet.</p> : (
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                                 {recentJobs.map(job => (
-                                    <div key={job.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '16px', borderBottom: '1px solid #f1f5f9' }}>
-                                        <div>
-                                            <div style={{ fontWeight: 700, color: '#1e293b', fontSize: '0.95rem' }}>{job.title}</div>
+                                    <div key={job.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', paddingBottom: '16px', borderBottom: '1px solid #f1f5f9' }}>
+                                        <div style={{ minWidth: 0 }}>
+                                            <div style={{ fontWeight: 700, color: '#1e293b', fontSize: '0.95rem', overflowWrap: 'anywhere' }}>{job.title}</div>
                                             <div style={{ fontSize: '0.8rem', color: '#64748b' }}>{job.jobType} • {job.location}</div>
                                         </div>
-                                        <span style={{ fontSize: '0.75rem', padding: '4px 12px', borderRadius: '20px', background: job.status === 'open' ? '#f0fdf4' : '#fef2f2', color: job.status === 'open' ? '#16a34a' : '#dc2626', fontWeight: 700, textTransform: 'capitalize' }}>
+                                        <span style={{ fontSize: '0.75rem', padding: '4px 12px', borderRadius: '20px', background: job.status === 'open' ? '#f0fdf4' : '#fef2f2', color: job.status === 'open' ? '#16a34a' : '#dc2626', fontWeight: 700, textTransform: 'capitalize', flexShrink: 0 }}>
                                             {job.status}
                                         </span>
                                     </div>
@@ -774,10 +774,10 @@ export default function CompanyDashboard() {
                     </div>
 
                     {/* Latest Applicants */}
-                    <div style={{ backgroundColor: 'white', borderRadius: '24px', padding: '32px', border: '1px solid #e2e8f0' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+                    <div className="cd-section-card" style={{ backgroundColor: 'white', borderRadius: '24px', padding: '32px', border: '1px solid #e2e8f0', minWidth: 0 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '24px' }}>
                             <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700, color: '#1e293b' }}>Latest Applicants</h3>
-                            <Link to="/company/applicants" style={{ fontSize: '0.85rem', color: '#7c3aed', fontWeight: 700, textDecoration: 'none' }}>View All →</Link>
+                            <Link to="/company/applicants" style={{ fontSize: '0.85rem', color: '#7c3aed', fontWeight: 700, textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0 }}>View All →</Link>
                         </div>
                         {recentApps.length === 0 ? <p style={{ color: '#94a3b8' }}>No applicants yet.</p> : (
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>

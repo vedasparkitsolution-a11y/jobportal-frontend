@@ -106,9 +106,9 @@ export default function CompanyProfile({ embedded = false }) {
                         {userData?.companyName?.charAt(0) || 'C'}
                     </div>
                 )}
-                <div>
-                    <h2 style={{ margin: '0 0 4px', fontSize: '1.5rem', fontWeight: 800 }}>{userData?.companyName || 'Company Profile'}</h2>
-                    <p style={{ margin: '0 0 6px', color: '#64748b', fontSize: '0.95rem' }}>{userData?.email}</p>
+                <div style={{ minWidth: 0, width: '100%' }}>
+                    <h2 style={{ margin: '0 0 4px', fontSize: '1.5rem', fontWeight: 800, overflowWrap: 'anywhere' }}>{userData?.companyName || 'Company Profile'}</h2>
+                    <p style={{ margin: '0 0 6px', color: '#64748b', fontSize: '0.95rem', overflowWrap: 'anywhere', wordBreak: 'break-word' }}>{userData?.email}</p>
                     <span className="status-badge approved" style={{ background: '#f0fdf4', color: '#166534', fontWeight: 700, padding: '4px 12px', borderRadius: '20px', fontSize: '0.8rem' }}>
                         Active Employer ✓
                     </span>
@@ -123,7 +123,7 @@ export default function CompanyProfile({ embedded = false }) {
 
             <form onSubmit={handleSubmit}>
                 {/* COMPANY PROFILE DETAILS (Requirement 10) */}
-                <div style={{ background: '#f8fafc', borderRadius: '16px', padding: '24px', marginBottom: '28px', border: '1px solid #e2e8f0' }}>
+                <div className="cp-section-box" style={{ background: '#f8fafc', borderRadius: '16px', padding: '24px', marginBottom: '28px', border: '1px solid #e2e8f0' }}>
                     <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1e293b', marginTop: 0, marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <FiBriefcase style={{ color: '#7c3aed' }} /> Company Profile Details
                     </h3>
@@ -173,12 +173,12 @@ export default function CompanyProfile({ embedded = false }) {
                     </div>
                     <div className="form-group">
                         <label><FiImage /> Update Company Logo</label>
-                        <input type="file" accept="image/*" onChange={e => setLogo(e.target.files[0])} />
+                        <input type="file" accept="image/*" style={{ width: '100%', maxWidth: '100%' }} onChange={e => setLogo(e.target.files[0])} />
                     </div>
                 </div>
 
                 {/* CONTACT PERSON DETAILS (Requirement 10) */}
-                <div style={{ background: '#f8fafc', borderRadius: '16px', padding: '24px', marginBottom: '28px', border: '1px solid #e2e8f0' }}>
+                <div className="cp-section-box" style={{ background: '#f8fafc', borderRadius: '16px', padding: '24px', marginBottom: '28px', border: '1px solid #e2e8f0' }}>
                     <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1e293b', marginTop: 0, marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <FiUser style={{ color: '#7c3aed' }} /> Contact Person Information
                     </h3>
@@ -198,12 +198,12 @@ export default function CompanyProfile({ embedded = false }) {
                             <input type="email" name="email" value={formData.email} onChange={handleChange} required placeholder="Enter email address" />
                         </div>
                         <div className="form-group">
-                            <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '4px' }}>
                                 <span>Mobile Number (Verified)</span>
                                 <button
                                     type="button"
                                     onClick={handleMobileChangeClick}
-                                    style={{ background: 'none', border: 'none', color: '#7c3aed', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}
+                                    style={{ background: 'none', border: 'none', color: '#7c3aed', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', padding: 0 }}
                                 >
                                     Change & Verify via OTP
                                 </button>
