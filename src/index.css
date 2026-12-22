@@ -6343,6 +6343,194 @@ tr:last-child td {
   }
 }
 
+/* =========================================================
+   MOBILE ALIGNMENT FIXES: LOGGED-IN NAVBAR & CANDIDATE PROFILE (<= 767px)
+   Desktop & Tablet (>= 768px) layouts remain completely unchanged.
+   ========================================================= */
+@media (max-width: 767px) {
+  .navbar-container {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    gap: 6px !important;
+  }
+
+  .navbar-brand-link {
+    flex-shrink: 0 !important;
+  }
+
+  .navbar-brand-logo {
+    height: 32px !important;
+    width: auto !important;
+    max-width: 132px !important;
+  }
+
+  .navbar-right-actions {
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .navbar-candidate-profile-text,
+  .navbar-candidate-profile-chevron {
+    display: none !important;
+  }
+
+  .navbar-candidate-profile-btn {
+    padding: 2px !important;
+    border-radius: 50% !important;
+    gap: 0 !important;
+  }
+
+  .navbar-candidate-avatar {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.88rem !important;
+  }
+
+  .navbar-profile-dropdown {
+    width: min(280px, calc(100vw - 24px)) !important;
+    right: -40px !important;
+  }
+
+  /* Candidate Portal & JobSeekerProfile responsive container */
+  .candidate-topbar {
+    padding: 12px 14px !important;
+  }
+
+  .candidate-content {
+    padding: 14px 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: clip !important;
+  }
+
+  .jsp-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+
+  .jsp-hero-card {
+    grid-template-columns: 1fr !important;
+    padding: 18px 16px !important;
+    gap: 16px !important;
+    justify-items: center !important;
+    text-align: center !important;
+    margin-bottom: 16px !important;
+  }
+
+  .jsp-hero-info {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .jsp-hero-name-row {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+
+  .jsp-hero-name-row h2 {
+    font-size: 1.35rem !important;
+    word-break: break-word !important;
+  }
+
+  .jsp-hero-meta,
+  .jsp-hero-contacts {
+    justify-content: center !important;
+    gap: 10px 14px !important;
+  }
+
+  .jsp-missing-widget {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 14px 16px !important;
+    text-align: left !important;
+  }
+
+  .jsp-tabs-bar {
+    margin-bottom: 16px !important;
+  }
+
+  .jsp-tabs-bar button {
+    flex: 1 1 0 !important;
+    justify-content: center !important;
+    padding: 11px 10px !important;
+    font-size: 0.92rem !important;
+  }
+
+  .jsp-view-edit-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .jsp-quick-links {
+    position: static !important;
+    padding: 12px !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+  }
+
+  .jsp-quick-links-title {
+    margin-bottom: 8px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .jsp-quick-links-list {
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    gap: 8px !important;
+    padding-bottom: 2px !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .jsp-quick-links-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jsp-quick-links-list button {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #f8fafc !important;
+    padding: 7px 12px !important;
+    font-size: 0.8rem !important;
+  }
+
+  .jsp-two-col-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .jsp-activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar-brand-logo {
+    height: 28px !important;
+    max-width: 118px !important;
+  }
+
+  .lang-switcher-compact {
+    padding: 4px 7px !important;
+    font-size: 0.72rem !important;
+    gap: 4px !important;
+  }
+
+  .navbar-hamburger {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .jsp-activity-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
 
 
 

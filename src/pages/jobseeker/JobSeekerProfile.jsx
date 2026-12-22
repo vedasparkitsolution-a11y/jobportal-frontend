@@ -254,10 +254,10 @@ export default function JobSeekerProfile() {
 
     return (
         <CandidateSidebar>
-            <div style={{ maxWidth: '1120px', margin: '0 auto', paddingBottom: '60px' }}>
+            <div className="jsp-wrap" style={{ maxWidth: '1120px', margin: '0 auto', paddingBottom: '60px' }}>
                 
-                {/* â”€â”€ TOP HEADER CARD (PROFILE HERO) â”€â”€ */}
-                <div style={{
+                {/* TOP HEADER CARD (PROFILE HERO) */}
+                <div className="jsp-hero-card" style={{
                     background: '#ffffff',
                     borderRadius: '20px',
                     padding: '28px',
@@ -271,7 +271,7 @@ export default function JobSeekerProfile() {
                 }}>
 
                     {/* Circular Avatar + SVG Progress Ring */}
-                    <div style={{ position: 'relative', width: '120px', height: '120px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div className="jsp-avatar-ring" style={{ position: 'relative', width: '120px', height: '120px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <svg width="120" height="120" viewBox="0 0 120 120" style={{ transform: 'rotate(-90deg)' }}>
                             <circle cx="60" cy="60" r="52" fill="none" stroke="#f1f5f9" strokeWidth="8" />
                             <circle
@@ -322,8 +322,8 @@ export default function JobSeekerProfile() {
                     </div>
 
                     {/* Candidate Central Info */}
-                    <div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
+                    <div className="jsp-hero-info" style={{ minWidth: 0 }}>
+                        <div className="jsp-hero-name-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
                             <h2 style={{ margin: 0, fontSize: '1.6rem', fontWeight: 800, color: '#0f172a' }}>{profile.name}</h2>
                             <button
                                 onClick={() => openModal('personal', 'Personal Details', { name: profile.name, department: profile.department, college: profile.college, address: profile.address, gender: profile.gender, dob: profile.dob, phone: profile.phone })}
@@ -340,7 +340,7 @@ export default function JobSeekerProfile() {
                             {profile.college}
                         </p>
 
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '0.85rem', color: '#475569' }}>
+                        <div className="jsp-hero-meta" style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '0.85rem', color: '#475569' }}>
                             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                                 <FiMapPin style={{ color: '#6d28d9' }} /> {profile.address}
                             </span>
@@ -352,16 +352,16 @@ export default function JobSeekerProfile() {
                             </span>
                         </div>
 
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '0.85rem', marginTop: '8px' }}>
+                        <div className="jsp-hero-contacts" style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '0.85rem', marginTop: '8px' }}>
                             <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0f172a', fontWeight: 600 }}>
                                 <FiPhone style={{ color: '#64748b' }} /> {profile.phone}
                                 <span style={{ color: '#10b981', display: 'inline-flex', alignItems: 'center', gap: '2px', fontSize: '0.75rem' }}>
                                     <FiCheckCircle /> Verified
                                 </span>
                             </span>
-                            <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0f172a', fontWeight: 600 }}>
-                                <FiMail style={{ color: '#64748b' }} /> {profile.email}
-                                <span style={{ color: '#10b981', display: 'inline-flex', alignItems: 'center', gap: '2px', fontSize: '0.75rem' }}>
+                            <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0f172a', fontWeight: 600, minWidth: 0, overflowWrap: 'anywhere' }}>
+                                <FiMail style={{ color: '#64748b', flexShrink: 0 }} /> <span style={{ overflowWrap: 'anywhere' }}>{profile.email}</span>
+                                <span style={{ color: '#10b981', display: 'inline-flex', alignItems: 'center', gap: '2px', fontSize: '0.75rem', flexShrink: 0 }}>
                                     <FiCheckCircle /> Verified
                                 </span>
                             </span>
@@ -369,7 +369,7 @@ export default function JobSeekerProfile() {
                     </div>
 
                     {/* Right Side: Missing Details Widget */}
-                    <div style={{
+                    <div className="jsp-missing-widget" style={{
                         background: 'linear-gradient(135deg, #fffbeb, #fef3c7)',
                         borderRadius: '16px',
                         padding: '16px 20px',
@@ -428,8 +428,8 @@ export default function JobSeekerProfile() {
                     </div>
                 )}
 
-                {/* â”€â”€ PROFILE TAB BAR â”€â”€ */}
-                <div style={{ display: 'flex', borderBottom: '2px solid #e2e8f0', marginBottom: '24px' }}>
+                {/* PROFILE TAB BAR */}
+                <div className="jsp-tabs-bar" style={{ display: 'flex', borderBottom: '2px solid #e2e8f0', marginBottom: '24px' }}>
                     <button
                         onClick={() => setActiveTab('view_edit')}
                         style={{
@@ -465,12 +465,12 @@ export default function JobSeekerProfile() {
                     </button>
                 </div>
 
-                {/* â”€â”€ TAB 1: VIEW & EDIT â”€â”€ */}
+                {/* TAB 1: VIEW & EDIT */}
                 {activeTab === 'view_edit' && (
-                    <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: '28px', alignItems: 'start' }}>
+                    <div className="jsp-view-edit-grid" style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: '28px', alignItems: 'start' }}>
 
                         {/* STICKY QUICK LINKS SIDEBAR */}
-                        <div style={{
+                        <div className="jsp-quick-links" style={{
                             position: 'sticky',
                             top: '90px',
                             background: '#ffffff',
@@ -479,8 +479,8 @@ export default function JobSeekerProfile() {
                             border: '1px solid #e2e8f0',
                             boxShadow: '0 4px 12px rgba(0,0,0,0.02)'
                         }}>
-                            <h4 style={{ margin: '0 0 14px 0', fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>Quick links</h4>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                            <h4 className="jsp-quick-links-title" style={{ margin: '0 0 14px 0', fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>Quick links</h4>
+                            <div className="jsp-quick-links-list" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                 {quickLinks.map(link => (
                                     <button
                                         key={link.id}
@@ -507,7 +507,7 @@ export default function JobSeekerProfile() {
                         </div>
 
                         {/* RIGHT SECTION CARDS */}
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+                        <div className="jsp-cards-col" style={{ display: 'flex', flexDirection: 'column', gap: '24px', minWidth: 0 }}>
 
                             {/* 1. CAREER PREFERENCE */}
                             <div id="preference" style={cardStyle}>
@@ -517,7 +517,7 @@ export default function JobSeekerProfile() {
                                         <FiEdit2 size={16} />
                                     </button>
                                 </div>
-                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                                <div className="jsp-two-col-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                                     <div>
                                         <span style={labelSubStyle}>Preferred job type</span>
                                         <p style={valueStyle}>{profile.preferences?.preferredJobType || 'Jobs, Internships'}</p>
@@ -768,14 +768,16 @@ export default function JobSeekerProfile() {
                                 </p>
 
                                 {profile.resumeURL ? (
-                                    <div style={{
+                                    <div className="jsp-resume-card" style={{
                                         background: '#f8fafc',
                                         padding: '16px',
                                         borderRadius: '12px',
                                         border: '1px solid #e2e8f0',
                                         display: 'flex',
                                         alignItems: 'center',
-                                        justify: 'space-between'
+                                        justifyContent: 'space-between',
+                                        flexWrap: 'wrap',
+                                        gap: '12px'
                                     }}>
                                         <div>
                                             <h4 style={{ margin: '0 0 4px 0', fontSize: '0.92rem', fontWeight: 700, color: '#0f172a' }}>
@@ -815,10 +817,10 @@ export default function JobSeekerProfile() {
                     </div>
                 )}
 
-                {/* â”€â”€ TAB 2: ACTIVITY INSIGHTS â”€â”€ */}
+                {/* TAB 2: ACTIVITY INSIGHTS */}
                 {activeTab === 'activity' && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
+                        <div className="jsp-activity-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
                             <div style={statCardStyle}>
                                 <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>Profile Views</span>
                                 <h3 style={{ margin: '8px 0 0 0', fontSize: '1.8rem', fontWeight: 800, color: '#6d28d9' }}>148</h3>

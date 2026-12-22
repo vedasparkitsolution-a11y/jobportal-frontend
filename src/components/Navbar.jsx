@@ -150,9 +150,10 @@ export default function Navbar() {
 
                     {/* CANDIDATE PROFILE ICON - ONLY WHEN CANDIDATE IS LOGGED IN */}
                     {isCandidate && (
-                        <div ref={dropdownRef} style={{ position: 'relative' }}>
+                        <div ref={dropdownRef} className="navbar-candidate-profile" style={{ position: 'relative' }}>
                             <button
                                 onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+                                className="navbar-candidate-profile-btn"
                                 style={{
                                     display: 'flex',
                                     alignItems: 'center',
@@ -166,13 +167,14 @@ export default function Navbar() {
                                     boxShadow: profileDropdownOpen ? '0 0 0 3px rgba(109, 40, 217, 0.2)' : 'none'
                                 }}
                             >
-                                <div style={{
+                                <div className="navbar-candidate-avatar" style={{
                                     width: '36px', height: '36px', borderRadius: '50%',
                                     background: 'linear-gradient(135deg, #6d28d9, #5b21b6)',
                                     color: 'white', fontWeight: 800, fontSize: '1rem',
                                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                                     overflow: 'hidden', border: '2px solid #ffffff',
-                                    boxShadow: '0 2px 6px rgba(109, 40, 217, 0.3)'
+                                    boxShadow: '0 2px 6px rgba(109, 40, 217, 0.3)',
+                                    flexShrink: 0
                                 }}>
                                     {userData?.profilePictureURL ? (
                                         <img src={userData.profilePictureURL} alt="User Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -180,7 +182,7 @@ export default function Navbar() {
                                         (userData?.name || currentUser?.email || 'U').charAt(0).toUpperCase()
                                     )}
                                 </div>
-                                <div style={{ textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
+                                <div className="navbar-candidate-profile-text" style={{ textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
                                     <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0f172a', lineHeight: 1.1 }}>
                                         {userData?.name ? (userData.name.length > 12 ? userData.name.substring(0, 12) + '...' : userData.name) : 'My Profile'}
                                     </span>
@@ -188,12 +190,12 @@ export default function Navbar() {
                                         <FiCheckCircle size={10} /> Profile {profileStrength}%
                                     </span>
                                 </div>
-                                <FiChevronDown style={{ color: '#64748b', fontSize: '1rem', transform: profileDropdownOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
+                                <FiChevronDown className="navbar-candidate-profile-chevron" style={{ color: '#64748b', fontSize: '1rem', transform: profileDropdownOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
                             </button>
 
                             {/* DROPDOWN MENU */}
                             {profileDropdownOpen && (
-                                <div style={{
+                                <div className="navbar-profile-dropdown" style={{
                                     position: 'absolute', top: '50px', right: 0,
                                     width: '280px', background: '#ffffff', borderRadius: '16px',
                                     boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05)',
