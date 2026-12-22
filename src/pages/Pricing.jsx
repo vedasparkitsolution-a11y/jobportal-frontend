@@ -209,9 +209,9 @@ export default function Pricing() {
                 {loading ? (
                     <div style={{ padding: '60px 0' }}><LoadingSpinner /></div>
                 ) : (
-                    <div style={{
+                    <div className="sub-plans-grid" style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
                         gap: '28px',
                         textAlign: 'left',
                         alignItems: 'stretch'

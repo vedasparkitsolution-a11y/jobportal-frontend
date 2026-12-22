@@ -6670,6 +6670,34 @@ tr:last-child td {
     padding: 18px 14px !important;
     border-radius: 18px !important;
   }
+
+  /* Subscription Plan Cards Border & Alignment Fix */
+  .sub-plans-wrap {
+    padding: 12px 4px 36px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .sub-plans-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    width: 100% !important;
+  }
+
+  .sub-plan-card {
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 26px 18px !important;
+    border-radius: 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  .sub-enterprise-banner {
+    padding: 22px 18px !important;
+    border-radius: 18px !important;
+  }
 }
 
 

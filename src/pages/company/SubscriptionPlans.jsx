@@ -210,7 +210,7 @@ export default function SubscriptionPlans() {
     }
 
     return (
-        <div style={{ maxWidth: '1360px', margin: '0 auto', padding: '36px 24px', fontFamily: 'Inter, -apple-system, sans-serif' }}>
+        <div className="sub-plans-wrap" style={{ maxWidth: '1360px', margin: '0 auto', padding: '36px 24px', fontFamily: 'Inter, -apple-system, sans-serif' }}>
             
             {/* â”€â”€ HEADER SECTION â”€â”€ */}
             <div style={{ textAlign: 'center', marginBottom: '32px' }}>
@@ -338,9 +338,10 @@ export default function SubscriptionPlans() {
             ) : (
                 <div
                     ref={scrollContainerRef}
+                    className="sub-plans-grid"
                     style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
                         gap: '28px',
                         alignItems: 'stretch',
                         marginBottom: '48px'
@@ -358,6 +359,7 @@ export default function SubscriptionPlans() {
                         return (
                             <div
                                 key={plan.id}
+                                className="sub-plan-card"
                                 style={{
                                     background: isActivePlan ? '#f0fdf4' : '#ffffff',
                                     borderRadius: '24px',
@@ -436,7 +438,7 @@ export default function SubscriptionPlans() {
                                         💼 {plan.posting_limit === -1 ? 'Unlimited' : plan.posting_limit} {plan.posting_limit === 1 ? 'Job Posting' : 'Job Postings'}
                                     </span>
                                     <span style={{ fontSize: '0.8rem', fontWeight: 700, background: '#f8fafc', color: '#475569', padding: '5px 12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                                        â° {plan.duration}
+                                        ⏱ {plan.duration}
                                     </span>
                                     {(plan.candidate_views_limit !== undefined || plan.contact_views !== undefined) && (
                                         <span style={{ fontSize: '0.8rem', fontWeight: 800, background: '#f0fdf4', color: '#15803d', padding: '5px 12px', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
@@ -533,8 +535,8 @@ export default function SubscriptionPlans() {
                 </div>
             )}
 
-            {/* â”€â”€ ENTERPRISE & CUSTOM TALENT BANNER â”€â”€ */}
-            <div style={{
+            {/* ENTERPRISE & CUSTOM TALENT BANNER */}
+            <div className="sub-enterprise-banner" style={{
                 background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
                 borderRadius: '24px',
                 padding: '40px',

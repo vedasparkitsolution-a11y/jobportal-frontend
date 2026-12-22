@@ -442,9 +442,10 @@ export default function CandidateSubscriptions() {
                 ) : (
                     <div
                         ref={scrollRef}
+                        className="sub-plans-grid"
                         style={{
                             display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
                             gap: '24px',
                             alignItems: 'stretch',
                             marginBottom: '48px'
@@ -459,6 +460,7 @@ export default function CandidateSubscriptions() {
                             return (
                                 <div
                                     key={plan.id}
+                                    className="sub-plan-card"
                                     style={{
                                         background: '#ffffff',
                                         borderRadius: '24px',
