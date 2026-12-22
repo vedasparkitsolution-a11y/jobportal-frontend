@@ -226,27 +226,6 @@ export default function Home() {
                             <FiBriefcase /> {t('home.ctaEmployerBtn', 'Post Jobs as Employer')}
                         </button>
                     </motion.div>
-
-                    {/* 3-Column Metrics Strip */}
-                    <motion.div
-                        className="hero-stats"
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.45 }}
-                    >
-                        <div className="hero-stat">
-                            <div className="stat-number">500+</div>
-                            <div className="stat-label">{t('home.statsJobs', 'Active Jobs')}</div>
-                        </div>
-                        <div className="hero-stat">
-                            <div className="stat-number">200+</div>
-                            <div className="stat-label">{t('home.statsCompanies', 'Top Companies')}</div>
-                        </div>
-                        <div className="hero-stat">
-                            <div className="stat-number">10K+</div>
-                            <div className="stat-label">{t('home.statsCandidates', 'Happy Candidates')}</div>
-                        </div>
-                    </motion.div>
                 </div>
             </section>
 
