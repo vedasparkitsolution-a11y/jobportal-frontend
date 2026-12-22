@@ -10,7 +10,9 @@ import {
 export default function CandidateSidebar({ children }) {
     const { currentUser, userData, logout } = useAuth();
     const navigate = useNavigate();
-    const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [sidebarOpen, setSidebarOpen] = useState(() =>
+        typeof window !== 'undefined' ? window.innerWidth >= 992 : true
+    );
     const [dropdownOpen, setDropdownOpen] = useState(false);
 
     async function handleLogout() {
@@ -41,11 +43,10 @@ export default function CandidateSidebar({ children }) {
                 <div 
                     className="dashboard-backdrop d-lg-none" 
                     onClick={() => setSidebarOpen(false)}
-                    style={{ display: 'none' }}
                 />
             )}
 
-            {/* â”€â”€ WHITE & SKYBLUE SIDEBAR â”€â”€ */}
+            {/* WHITE & VIOLET SIDEBAR */}
             <div className={`candidate-sidebar-wrapper ${sidebarOpen ? 'open' : 'closed'}`}>
                 <aside className="candidate-sidebar" style={{ padding: 0, display: 'flex', flexDirection: 'column', height: '100vh', boxSizing: 'border-box' }}>
                     {/* Header Brand (72px aligned with Topbar) */}
@@ -103,12 +104,17 @@ export default function CandidateSidebar({ children }) {
                     </div>
 
                     {/* Navigation Menu */}
-                    <nav className="sidebar-nav" style={{ flex: 1, padding: '16px 14px', display: 'flex', flexDirection: 'column', gap: '3px', overflowY: 'auto' }}>
+                    <nav className="sidebar-nav" style={{ flex: 1, padding: '16px 14px', display: 'flex', flexDirection: 'column', flexWrap: 'nowrap', gap: '3px', overflowY: 'auto', overflowX: 'hidden' }}>
                         {menuItems.map(item => (
                             <NavLink
                                 key={item.to}
                                 to={item.to}
                                 end={item.end}
+                                onClick={() => {
+                                    if (typeof window !== 'undefined' && window.innerWidth < 992) {
+                                        setSidebarOpen(false);
+                                    }
+                                }}
                                 className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
                             >
                                 <span style={{ fontSize: '1.2rem' }}>{item.icon}</span>

@@ -2914,22 +2914,23 @@ tr:last-child td {
     font-size: 0.85rem;
   }
 
-  /* Mobile Sidebar */
+  /* Mobile Sidebar (Single-Column Slide-Over Drawer) */
   .candidate-layout {
     flex-direction: column;
   }
 
   .candidate-sidebar {
-    width: 100%;
-    min-width: 100%;
-    height: auto;
-    position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
-    padding: 16px;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-    overflow-x: auto;
+    width: 280px;
+    min-width: 280px;
+    max-width: 84vw;
+    height: 100vh;
+    position: relative;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    padding: 0;
+    border-right: 1px solid var(--border);
+    border-bottom: none;
+    overflow: hidden;
   }
 
   .sidebar-user-info {
@@ -2945,16 +2946,20 @@ tr:last-child td {
   }
 
   .sidebar-nav {
-    display: flex;
-    flex-wrap: wrap;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
     gap: 4px;
-    padding: 0;
+    padding: 14px 12px;
     width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .sidebar-link {
-    padding: 8px 12px;
-    font-size: 0.82rem;
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 0.92rem;
     white-space: nowrap;
   }
 
@@ -2969,7 +2974,7 @@ tr:last-child td {
   }
 
   .candidate-main {
-    padding: 20px 16px;
+    padding: 0;
   }
 
   .container {
