@@ -58,10 +58,19 @@ export default function AdminSidebar({ onClose }) {
     const settingsTabParam = currentSearch.get('tab');
 
     // Helper for rendering sub-navigation links in White + Blue theme
+    const handleMobileClose = () => {
+        if (onClose && typeof window !== 'undefined' && window.innerWidth < 992) {
+            onClose();
+        }
+    };
+
     const renderSubItem = (label, isSelected, onClick, Icon = null) => (
         <button
             key={label}
-            onClick={onClick}
+            onClick={() => {
+                onClick();
+                handleMobileClose();
+            }}
             style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -194,6 +203,7 @@ export default function AdminSidebar({ onClose }) {
                 <NavLink 
                     to="/admin" 
                     end
+                    onClick={handleMobileClose}
                     style={({isActive}) => ({
                         display: 'flex',
                         alignItems: 'center',

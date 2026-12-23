@@ -675,10 +675,10 @@ export default function AdminSettings() {
             </div>
 
             {/* Quick 19-Tab Navigation Card Layout */}
-            <div style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: '26px', alignItems: 'start' }}>
+            <div className="as-settings-grid" style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: '26px', alignItems: 'start' }}>
                 
                 {/* Left Navigation Sidebar (19 Options) */}
-                <div style={{
+                <div className="as-nav-card" style={{
                     background: '#ffffff',
                     borderRadius: '16px',
                     border: '1px solid #e2e8f0',

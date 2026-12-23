@@ -6700,6 +6700,133 @@ tr:last-child td {
   }
 }
 
+/* =========================================================
+   RESPONSIVE DATA TABLES & ADMIN PORTAL MOBILE FIXES (<= 767px)
+   Desktop & Tablet (>= 768px) layouts remain completely unchanged.
+   ========================================================= */
+.table-responsive {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 767px) {
+  .admin-topbar {
+    padding: 0 12px !important;
+  }
+
+  .admin-topbar-logo {
+    height: 30px !important;
+    max-width: 130px !important;
+  }
+
+  .admin-topbar-actions {
+    gap: 8px !important;
+  }
+
+  .admin-content {
+    padding: 14px 12px 28px !important;
+    overflow-x: clip !important;
+    min-width: 0 !important;
+  }
+
+  .admin-content > div {
+    padding: 4px 0 24px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .admin-content h1 {
+    font-size: 1.55rem !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Responsive horizontal scroll for Admin tables */
+  .table-responsive table {
+    min-width: 680px !important;
+  }
+
+  .table-responsive td[colspan] {
+    text-align: left !important;
+    padding: 24px 16px !important;
+  }
+
+  /* Admin Dashboard Grids */
+  .ad-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .ad-two-col-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Admin Premium Plans & Modal Feature Builder */
+  .app-page-wrap {
+    padding: 8px 0 32px !important;
+  }
+
+  .app-tabs-bar {
+    gap: 4px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .app-tabs-bar button {
+    padding: 10px 14px !important;
+    font-size: 0.86rem !important;
+  }
+
+  .app-plans-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  .app-plan-card {
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+    box-sizing: border-box !important;
+  }
+
+  .app-modal-card {
+    padding: 18px 14px !important;
+    border-radius: 18px !important;
+  }
+
+  .app-feature-row {
+    grid-template-columns: 1fr 1fr 38px !important;
+    gap: 8px !important;
+    padding: 10px !important;
+  }
+
+  .app-feature-name {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Admin Settings Layout & Form Grids */
+  .as-settings-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .as-nav-card {
+    position: static !important;
+    max-height: 280px !important;
+  }
+
+  .admin-content form [style*="grid-template-columns"],
+  .admin-content [style*="minmax(400px"],
+  .admin-content [style*="minmax(340px"],
+  .admin-content [style*="1fr 1fr"],
+  .admin-content [style*="2fr 1fr"],
+  .admin-content [style*="320px 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
 
 
 

@@ -5,7 +5,9 @@ import { ToastProvider } from '../Toast';
 import './AdminLayout.css';
 
 export default function AdminLayout({ children }) {
-    const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [sidebarOpen, setSidebarOpen] = useState(() =>
+        typeof window !== 'undefined' ? window.innerWidth >= 992 : true
+    );
 
     const toggleSidebar = () => {
         setSidebarOpen(prev => !prev);
@@ -23,7 +25,6 @@ export default function AdminLayout({ children }) {
                     <div 
                         className="dashboard-backdrop d-lg-none" 
                         onClick={closeSidebar}
-                        style={{ display: 'none' }} // Controlled by CSS media queries or className
                     />
                 )}
 

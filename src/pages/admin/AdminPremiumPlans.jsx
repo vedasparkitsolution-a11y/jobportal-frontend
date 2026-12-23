@@ -531,7 +531,7 @@ export default function AdminPremiumPlans() {
     const candidatePlansList = plans.filter(p => p.plan_type === 'candidate');
 
     return (
-        <div style={{ padding: '32px 40px', maxWidth: '1440px', margin: '0 auto', fontFamily: 'Inter, -apple-system, sans-serif' }}>
+        <div className="app-page-wrap" style={{ padding: '32px 40px', maxWidth: '1440px', margin: '0 auto', fontFamily: 'Inter, -apple-system, sans-serif' }}>
             
             {/* â”€â”€ TOP HEADER & ACTIONS â”€â”€ */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '28px', flexWrap: 'wrap', gap: '20px' }}>
@@ -586,8 +586,8 @@ export default function AdminPremiumPlans() {
                 </div>
             </div>
 
-            {/* â”€â”€ NAVIGATION TABS â”€â”€ */}
-            <div style={{ display: 'flex', gap: '10px', borderBottom: '2px solid #e2e8f0', marginBottom: '28px', overflowX: 'auto', paddingBottom: '2px' }}>
+            {/* NAVIGATION TABS */}
+            <div className="app-tabs-bar" style={{ display: 'flex', gap: '10px', borderBottom: '2px solid #e2e8f0', marginBottom: '28px', overflowX: 'auto', paddingBottom: '2px' }}>
                 <button
                     onClick={() => { setActiveTab('employer_plans'); setSearchParams({ tab: 'employer_plans' }); }}
                     style={{
@@ -601,7 +601,9 @@ export default function AdminPremiumPlans() {
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '8px'
+                        gap: '8px',
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0
                     }}
                 >
                     <FiBriefcase /> Employer Plans ({employerPlansList.length})
@@ -620,7 +622,9 @@ export default function AdminPremiumPlans() {
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '8px'
+                        gap: '8px',
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0
                     }}
                 >
                     <FiUsers /> Candidate Plans ({candidatePlansList.length})
@@ -639,17 +643,19 @@ export default function AdminPremiumPlans() {
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '8px'
+                        gap: '8px',
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0
                     }}
                 >
                     <FiActivity /> Active Subscriptions ({subscriptions.length})
                 </button>
             </div>
 
-            {/* â”€â”€ TAB 1: EMPLOYER PLANS â”€â”€ */}
+            {/* TAB 1: EMPLOYER PLANS */}
             {activeTab === 'employer_plans' && (
                 <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                    <div className="app-tab-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
                         <div>
                             <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#0f172a', fontWeight: 800 }}>Employer Hiring Packages</h3>
                             <p style={{ margin: '4px 0 0', color: '#64748b', fontSize: '0.88rem' }}>
@@ -677,7 +683,7 @@ export default function AdminPremiumPlans() {
                             </button>
                         </div>
                     ) : (
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '26px' }}>
+                        <div className="app-plans-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '26px' }}>
                             {employerPlansList.map(plan => (
                                 <PlanCard
                                     key={plan.id}
@@ -694,10 +700,10 @@ export default function AdminPremiumPlans() {
                 </div>
             )}
 
-            {/* â”€â”€ TAB 2: CANDIDATE PLANS â”€â”€ */}
+            {/* TAB 2: CANDIDATE PLANS */}
             {activeTab === 'candidate_plans' && (
                 <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                    <div className="app-tab-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
                         <div>
                             <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#0f172a', fontWeight: 800 }}>Candidate Premium Packages</h3>
                             <p style={{ margin: '4px 0 0', color: '#64748b', fontSize: '0.88rem' }}>
@@ -725,7 +731,7 @@ export default function AdminPremiumPlans() {
                             </button>
                         </div>
                     ) : (
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '26px' }}>
+                        <div className="app-plans-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '26px' }}>
                             {candidatePlansList.map(plan => (
                                 <PlanCard
                                     key={plan.id}
@@ -795,7 +801,7 @@ export default function AdminPremiumPlans() {
                     backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center',
                     justifyContent: 'center', zIndex: 1100, padding: '20px'
                 }}>
-                    <div style={{
+                    <div className="app-modal-card" style={{
                         background: '#ffffff', width: '100%', maxWidth: '860px',
                         borderRadius: '24px', padding: '32px', maxHeight: '92vh',
                         overflowY: 'auto', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
@@ -1122,7 +1128,7 @@ export default function AdminPremiumPlans() {
                                             onChange={e => setPlanForm({ ...planForm, recommended: e.target.checked })}
                                             style={{ width: '16px', height: '16px', accentColor: '#f59e0b' }}
                                         />
-                                        â­ Recommended Plan
+                                        ★ Recommended Plan
                                     </label>
 
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1198,6 +1204,7 @@ export default function AdminPremiumPlans() {
                                     {planForm.features.map((feat, idx) => (
                                         <div
                                             key={idx}
+                                            className="app-feature-row"
                                             style={{
                                                 display: 'grid',
                                                 gridTemplateColumns: '1fr 140px 140px 42px',
@@ -1211,7 +1218,7 @@ export default function AdminPremiumPlans() {
                                             }}
                                         >
                                             {/* 1. Feature Name */}
-                                            <div>
+                                            <div className="app-feature-name">
                                                 <input
                                                     type="text"
                                                     required
@@ -1418,7 +1425,7 @@ function PlanCard({ plan, onEdit, onDuplicate, onToggleStatus, onDelete, onPrevi
     const features = plan.features || [];
 
     return (
-        <div style={{
+        <div className="app-plan-card" style={{
             background: '#ffffff',
             borderRadius: '24px',
             border: isPopular ? '2px solid #f59e0b' : (isRecommended ? '2px solid #3b82f6' : '1px solid #e2e8f0'),
@@ -1436,7 +1443,7 @@ function PlanCard({ plan, onEdit, onDuplicate, onToggleStatus, onDelete, onPrevi
                     background: plan.status === 'active' ? '#dcfce7' : '#fee2e2',
                     color: plan.status === 'active' ? '#15803d' : '#b91c1c'
                 }}>
-                    â— {plan.status}
+                    ● {plan.status}
                 </span>
 
                 {(isPopular || isRecommended || plan.badge_text) && (
@@ -1478,7 +1485,7 @@ function PlanCard({ plan, onEdit, onDuplicate, onToggleStatus, onDelete, onPrevi
             {/* Quota Tags */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '18px' }}>
                 <span style={{ fontSize: '0.78rem', fontWeight: 700, background: '#f8fafc', color: '#334155', padding: '4px 10px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-                    â° {plan.duration}
+                    ⏱ {plan.duration}
                 </span>
                 <span style={{ fontSize: '0.78rem', fontWeight: 700, background: '#eff6ff', color: '#1d4ed8', padding: '4px 10px', borderRadius: '8px', border: '1px solid #bfdbfe' }}>
                     🎯 {plan.posting_limit === -1 ? 'Unlimited' : plan.posting_limit} {plan.plan_type === 'employer' ? 'Job Postings' : 'Applications'}

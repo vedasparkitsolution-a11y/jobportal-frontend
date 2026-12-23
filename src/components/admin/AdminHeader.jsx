@@ -14,7 +14,7 @@ export default function AdminHeader({ toggleSidebar, isSidebarOpen }) {
     };
 
     return (
-        <header style={{
+        <header className="admin-topbar" style={{
             height: '72px',
             background: '#ffffff',
             borderBottom: '1px solid #e2e8f0',
@@ -26,7 +26,7 @@ export default function AdminHeader({ toggleSidebar, isSidebarOpen }) {
             top: 0,
             zIndex: 100
         }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
                 <button 
                     onClick={toggleSidebar}
                     title={isSidebarOpen ? 'Collapse Navigation' : 'Open Navigation'}
@@ -42,7 +42,8 @@ export default function AdminHeader({ toggleSidebar, isSidebarOpen }) {
                         cursor: 'pointer',
                         color: '#475569',
                         transition: 'all 0.2s',
-                        fontSize: '1.15rem'
+                        fontSize: '1.15rem',
+                        flexShrink: 0
                     }}
                     onMouseEnter={e => {
                         e.currentTarget.style.background = '#ede9fe';
@@ -72,12 +73,13 @@ export default function AdminHeader({ toggleSidebar, isSidebarOpen }) {
                     <img 
                         src="/images/vedaspark-logo.png" 
                         alt="Vedaspark.pro" 
+                        className="admin-topbar-logo"
                         style={{ height: '36px', maxWidth: '180px', objectFit: 'contain', display: 'block' }} 
                     />
                 </Link>
             </div>
             
-            <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+            <div className="admin-topbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '20px', flexShrink: 0 }}>
                 <button style={{
                     background: '#f8fafc', border: '1px solid #e2e8f0', width: '40px', height: '40px',
                     borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center',
