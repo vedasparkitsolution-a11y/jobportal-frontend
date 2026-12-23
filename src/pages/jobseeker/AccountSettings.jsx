@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import CandidateSidebar from '../../components/CandidateSidebar';
+import PasswordInput from '../../components/PasswordInput';
 import { FiLock, FiBell, FiTrash2, FiSave } from 'react-icons/fi';
 
 export default function AccountSettings() {
@@ -31,11 +32,11 @@ export default function AccountSettings() {
                 </div>
                 <div className="form-group">
                     <label><FiLock /> Change Password</label>
-                    <input type="password" placeholder="New password" />
+                    <PasswordInput placeholder="New password" />
                 </div>
                 <div className="form-group">
                     <label><FiLock /> Confirm New Password</label>
-                    <input type="password" placeholder="Confirm new password" />
+                    <PasswordInput placeholder="Confirm new password" />
                 </div>
                 <button className="btn btn-primary">
                     <FiSave /> Update Password

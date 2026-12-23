@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import PasswordInput from '../components/PasswordInput';
 import { FiUser, FiMail, FiPhone, FiLock } from 'react-icons/fi';
 
 export default function RegisterJobSeeker() {
@@ -102,11 +103,11 @@ export default function RegisterJobSeeker() {
                     <div className="form-row">
                         <div className="form-group">
                             <label><FiLock /> Password</label>
-                            <input name="password" type="password" value={formData.password} onChange={handleChange} placeholder="Min 6 characters" required />
+                            <PasswordInput name="password" value={formData.password} onChange={handleChange} placeholder="Min 6 characters" required />
                         </div>
                         <div className="form-group">
                             <label><FiLock /> Confirm Password</label>
-                            <input name="confirmPassword" type="password" value={formData.confirmPassword} onChange={handleChange} placeholder="Re-enter password" required />
+                            <PasswordInput name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} placeholder="Re-enter password" required />
                         </div>
                     </div>
                     <button type="submit" className="btn btn-primary btn-lg" style={{ width: '100%' }} disabled={loading}>

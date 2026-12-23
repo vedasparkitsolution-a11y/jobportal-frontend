@@ -251,6 +251,11 @@ img {
   outline: none;
 }
 
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {

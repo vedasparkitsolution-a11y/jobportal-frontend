@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import PasswordInput from '../../components/PasswordInput';
 import { 
     FiBriefcase, FiUser, FiMail, FiPhone, FiGlobe, 
     FiMapPin, FiUploadCloud, FiCheckCircle, FiLock, 
@@ -820,15 +821,14 @@ export default function CreateCompanyProfile() {
                                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '6px' }}>
                                     Account Password *
                                 </label>
-                                <input 
-                                    type="password"
+                                <PasswordInput
                                     name="password"
                                     value={formData.password}
                                     onChange={handleChange}
                                     placeholder="Enter account password"
                                     required
                                     style={{
-                                        width: '100%', padding: '12px', borderRadius: '12px',
+                                        width: '100%', padding: '12px 44px 12px 14px', borderRadius: '12px',
                                         border: errors.password ? '1.5px solid #ef4444' : '1.5px solid #cbd5e1',
                                         fontSize: '0.95rem', fontWeight: 600, outline: 'none'
                                     }}

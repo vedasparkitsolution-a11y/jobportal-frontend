@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import CompanyProfile from './CompanyProfile';
 import { useToast } from '../../components/Toast';
+import PasswordInput from '../../components/PasswordInput';
 
 export default function CompanySettings() {
     const [activeTab, setActiveTab] = useState('profile');
@@ -63,15 +64,15 @@ export default function CompanySettings() {
                             <form onSubmit={handlePasswordChange}>
                                 <div className="form-group">
                                     <label>Current Password</label>
-                                    <input type="password" value={passwords.current} onChange={e => setPasswords({...passwords, current: e.target.value})} required />
+                                    <PasswordInput value={passwords.current} onChange={e => setPasswords({...passwords, current: e.target.value})} required />
                                 </div>
                                 <div className="form-group">
                                     <label>New Password</label>
-                                    <input type="password" value={passwords.new} onChange={e => setPasswords({...passwords, new: e.target.value})} required />
+                                    <PasswordInput value={passwords.new} onChange={e => setPasswords({...passwords, new: e.target.value})} required />
                                 </div>
                                 <div className="form-group">
                                     <label>Confirm New Password</label>
-                                    <input type="password" value={passwords.confirm} onChange={e => setPasswords({...passwords, confirm: e.target.value})} required />
+                                    <PasswordInput value={passwords.confirm} onChange={e => setPasswords({...passwords, confirm: e.target.value})} required />
                                 </div>
                                 <button type="submit" className="btn btn-primary">Update Password</button>
                             </form>

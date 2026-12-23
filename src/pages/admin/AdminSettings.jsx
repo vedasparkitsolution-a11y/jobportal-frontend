@@ -4,6 +4,7 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useToast } from '../../components/Toast';
 import { API_BASE_URL } from '../../config/api';
+import PasswordInput from '../../components/PasswordInput';
 import { 
     FiSettings, FiUserCheck, FiImage, FiCpu, FiBell, FiDollarSign,
     FiGlobe, FiLayout, FiFileText, FiShare2, FiGrid, FiClock,
@@ -565,27 +566,52 @@ export default function AdminSettings() {
                         {prefix}
                     </span>
                 )}
-                <input 
-                    type={type}
-                    value={settings[key] || ''}
-                    onChange={e => handleSettingChange(key, e.target.value)}
-                    placeholder={placeholder}
-                    style={{
-                        width: '100%',
-                        minWidth: 0,
-                        boxSizing: 'border-box',
-                        padding: '10px 14px',
-                        borderRadius: prefix ? '0 10px 10px 0' : '10px',
-                        border: '1px solid #cbd5e1',
-                        fontSize: '0.9rem',
-                        color: '#0f172a',
-                        outline: 'none',
-                        transition: 'border 0.2s',
-                        background: '#ffffff'
-                    }}
-                    onFocus={e => e.target.style.borderColor = '#2563eb'}
-                    onBlur={e => e.target.style.borderColor = '#cbd5e1'}
-                />
+                {type === 'password' ? (
+                    <PasswordInput
+                        containerStyle={{ flex: 1, minWidth: 0 }}
+                        value={settings[key] || ''}
+                        onChange={e => handleSettingChange(key, e.target.value)}
+                        placeholder={placeholder}
+                        iconSize={16}
+                        style={{
+                            width: '100%',
+                            minWidth: 0,
+                            boxSizing: 'border-box',
+                            padding: '10px 42px 10px 14px',
+                            borderRadius: prefix ? '0 10px 10px 0' : '10px',
+                            border: '1px solid #cbd5e1',
+                            fontSize: '0.9rem',
+                            color: '#0f172a',
+                            outline: 'none',
+                            transition: 'border 0.2s',
+                            background: '#ffffff'
+                        }}
+                        onFocus={e => e.target.style.borderColor = '#2563eb'}
+                        onBlur={e => e.target.style.borderColor = '#cbd5e1'}
+                    />
+                ) : (
+                    <input 
+                        type={type}
+                        value={settings[key] || ''}
+                        onChange={e => handleSettingChange(key, e.target.value)}
+                        placeholder={placeholder}
+                        style={{
+                            width: '100%',
+                            minWidth: 0,
+                            boxSizing: 'border-box',
+                            padding: '10px 14px',
+                            borderRadius: prefix ? '0 10px 10px 0' : '10px',
+                            border: '1px solid #cbd5e1',
+                            fontSize: '0.9rem',
+                            color: '#0f172a',
+                            outline: 'none',
+                            transition: 'border 0.2s',
+                            background: '#ffffff'
+                        }}
+                        onFocus={e => e.target.style.borderColor = '#2563eb'}
+                        onBlur={e => e.target.style.borderColor = '#cbd5e1'}
+                    />
+                )}
             </div>
             {help && <p style={{ margin: '4px 0 0', fontSize: '0.78rem', color: '#64748b' }}>{help}</p>}
         </div>

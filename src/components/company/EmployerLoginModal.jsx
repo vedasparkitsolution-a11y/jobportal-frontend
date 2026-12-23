@@ -3,10 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { 
     FiX, FiSmartphone, FiMail, FiLock, FiArrowLeft, FiCheckCircle, 
-    FiAlertCircle, FiUserPlus, FiLogIn, FiEye, FiEyeOff, FiArrowRight,
+    FiAlertCircle, FiUserPlus, FiLogIn, FiArrowRight,
     FiCheck, FiBriefcase
 } from 'react-icons/fi';
 import { FcGoogle } from 'react-icons/fc';
+import PasswordInput from '../PasswordInput';
 
 const COUNTRY_CODES = [
     { code: '+91', name: 'India', flag: '🇮🇳' },
@@ -30,7 +31,6 @@ export default function EmployerLoginModal({ isOpen, onClose }) {
     const [otp, setOtp] = useState(['', '', '', '', '', '']);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [showPassword, setShowPassword] = useState(false);
 
     // Timer & Status
     const [countdown, setCountdown] = useState(30);
@@ -49,7 +49,6 @@ export default function EmployerLoginModal({ isOpen, onClose }) {
             setOtp(['', '', '', '', '', '']);
             setEmail('');
             setPassword('');
-            setShowPassword(false);
         }
     }, [isOpen]);
 
@@ -583,25 +582,17 @@ export default function EmployerLoginModal({ isOpen, onClose }) {
                                         </label>
                                     </div>
                                     <div style={{ position: 'relative' }}>
-                                        <input 
-                                            type={showPassword ? 'text' : 'password'}
+                                        <PasswordInput
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
                                             placeholder="••••••••"
                                             required
+                                            leftIcon={<FiLock style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8', fontSize: '1.1rem', zIndex: 2 }} />}
                                             style={{
                                                 width: '100%', padding: '12px 44px 12px 40px', borderRadius: '12px',
                                                 border: '1.5px solid #cbd5e1', fontSize: '0.95rem', fontWeight: 600, outline: 'none'
                                             }}
                                         />
-                                        <FiLock style={{ position: 'absolute', left: '14px', top: '14px', color: '#94a3b8', fontSize: '1.1rem' }} />
-                                        <button
-                                            type="button"
-                                            onClick={() => setShowPassword(!showPassword)}
-                                            style={{ position: 'absolute', right: '14px', top: '14px', background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8' }}
-                                        >
-                                            {showPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
-                                        </button>
                                     </div>
                                 </div>
 
