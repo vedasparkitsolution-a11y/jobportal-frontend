@@ -491,15 +491,15 @@ export default function AdminSettings() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                padding: '14px 18px',
+                padding: '14px 16px',
                 background: '#f8fafc',
                 borderRadius: '12px',
                 border: '1px solid #e2e8f0',
                 marginBottom: '12px',
-                gap: '16px'
+                gap: '12px'
             }}>
-                <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div style={{ minWidth: 0, flex: 1 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                         <span style={{ fontSize: '0.92rem', fontWeight: 700, color: '#1e293b' }}>{label}</span>
                         {badge && (
                             <span style={{ fontSize: '0.7rem', fontWeight: 800, padding: '2px 7px', borderRadius: '6px', background: '#eff6ff', color: '#2563eb' }}>
@@ -572,6 +572,8 @@ export default function AdminSettings() {
                     placeholder={placeholder}
                     style={{
                         width: '100%',
+                        minWidth: 0,
+                        boxSizing: 'border-box',
                         padding: '10px 14px',
                         borderRadius: prefix ? '0 10px 10px 0' : '10px',
                         border: '1px solid #cbd5e1',
@@ -590,10 +592,10 @@ export default function AdminSettings() {
     );
 
     return (
-        <div style={{ padding: '28px 36px 80px', maxWidth: '1600px', margin: '0 auto', fontFamily: 'Inter, -apple-system, sans-serif' }}>
+        <div className="as-page-wrap" style={{ padding: '28px 36px 80px', maxWidth: '1600px', margin: '0 auto', fontFamily: 'Inter, -apple-system, sans-serif' }}>
             
             {/* Page Header */}
-            <div style={{
+            <div className="as-top-header" style={{
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -601,7 +603,7 @@ export default function AdminSettings() {
                 flexWrap: 'wrap',
                 gap: '16px'
             }}>
-                <div>
+                <div style={{ minWidth: 0, flex: '1 1 280px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                         <span style={{
                             background: '#eff6ff',
@@ -626,7 +628,7 @@ export default function AdminSettings() {
                 </div>
 
                 {/* Header Action Buttons */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                     <button
                         onClick={fetchSettings}
                         style={{
@@ -792,23 +794,26 @@ export default function AdminSettings() {
                 </div>
 
                 {/* Right Content Editor Card */}
-                <div style={{
+                <div className="as-main-card" style={{
                     background: '#ffffff',
                     borderRadius: '20px',
                     border: '1px solid #e2e8f0',
                     boxShadow: '0 4px 25px rgba(0,0,0,0.03)',
-                    padding: '30px 36px'
+                    padding: '30px 36px',
+                    minWidth: 0
                 }}>
                     {/* Header for Current Active Tab */}
-                    <div style={{
+                    <div className="as-main-header" style={{
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '12px',
                         marginBottom: '26px',
                         paddingBottom: '18px',
                         borderBottom: '1px solid #f1f5f9'
                     }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0, flex: '1 1 220px' }}>
                             <div style={{
                                 width: '46px',
                                 height: '46px',
@@ -852,7 +857,9 @@ export default function AdminSettings() {
                                 display: 'flex',
                                 alignItems: 'center',
                                 gap: '6px',
-                                cursor: 'pointer'
+                                cursor: 'pointer',
+                                flexShrink: 0,
+                                whiteSpace: 'nowrap'
                             }}
                         >
                             <FiCheck size={14} /> Quick Save
@@ -1011,7 +1018,7 @@ export default function AdminSettings() {
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
                                 {/* Main Light Logo */}
                                 <div style={{ border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px', background: '#ffffff' }}>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
                                         <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>Primary Header Logo (Light Theme)</h4>
                                         <span style={{ fontSize: '0.72rem', background: '#f1f5f9', padding: '2px 8px', borderRadius: '6px', color: '#64748b' }}>Rec: 220x60 PNG</span>
                                     </div>
@@ -1037,7 +1044,7 @@ export default function AdminSettings() {
 
                                 {/* Dark Mode Logo */}
                                 <div style={{ border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px', background: '#ffffff' }}>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
                                         <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>Dark Mode Logo</h4>
                                         <span style={{ fontSize: '0.72rem', background: '#0f172a', padding: '2px 8px', borderRadius: '6px', color: '#ffffff' }}>Dark Navbar</span>
                                     </div>
@@ -1063,7 +1070,7 @@ export default function AdminSettings() {
 
                                 {/* Favicon Icon */}
                                 <div style={{ border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px', background: '#ffffff' }}>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
                                         <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>Browser Favicon Icon</h4>
                                         <span style={{ fontSize: '0.72rem', background: '#eff6ff', padding: '2px 8px', borderRadius: '6px', color: '#2563eb' }}>32x32 .ico/.png</span>
                                     </div>
@@ -1362,7 +1369,7 @@ export default function AdminSettings() {
                     {/* ========================================================================= */}
                     {activeTab === 'pages' && (
                         <div>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '12px' }}>
                                 <div>
                                     <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>Platform Pages Directory</h3>
                                     <p style={{ margin: '3px 0 0', fontSize: '0.85rem', color: '#64748b' }}>Manage dynamic content, navigation routes, and custom landing pages.</p>
@@ -1387,7 +1394,7 @@ export default function AdminSettings() {
                                 </button>
                             </div>
 
-                            <div style={{ border: '1px solid #e2e8f0', borderRadius: '14px', overflow: 'hidden' }}>
+                            <div className="table-responsive" style={{ border: '1px solid #e2e8f0', borderRadius: '14px', overflowX: 'auto' }}>
                                 <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
                                     <thead style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
                                         <tr>
@@ -1483,9 +1490,9 @@ export default function AdminSettings() {
                                     {renderInput('google_client_id', 'Google Client ID', 'text', '1082...apps.googleusercontent.com')}
                                     {renderInput('google_client_secret', 'Google Client Secret', 'password', 'GOCSPX-...')}
                                 </div>
-                                <div style={{ background: '#f8fafc', padding: '10px 14px', borderRadius: '8px', fontSize: '0.8rem', color: '#64748b', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                    <span>Authorized Redirect URI: <strong>http://localhost:5000/api/auth/google/callback</strong></span>
-                                    <button onClick={() => { navigator.clipboard.writeText('http://localhost:5000/api/auth/google/callback'); addToast('Callback URL copied', 'info'); }} style={{ background: 'white', border: '1px solid #cbd5e1', padding: '4px 8px', borderRadius: '6px', cursor: 'pointer', fontSize: '0.75rem' }}>Copy</button>
+                                <div style={{ background: '#f8fafc', padding: '10px 14px', borderRadius: '8px', fontSize: '0.8rem', color: '#64748b', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+                                    <span style={{ minWidth: 0, wordBreak: 'break-all' }}>Authorized Redirect URI: <strong>{`${API_BASE_URL}/auth/google/callback`}</strong></span>
+                                    <button onClick={() => { navigator.clipboard.writeText(`${API_BASE_URL}/auth/google/callback`); addToast('Callback URL copied', 'info'); }} style={{ background: 'white', border: '1px solid #cbd5e1', padding: '4px 10px', borderRadius: '6px', cursor: 'pointer', fontSize: '0.75rem', flexShrink: 0 }}>Copy</button>
                                 </div>
                             </div>
 
@@ -1890,7 +1897,7 @@ export default function AdminSettings() {
                     {activeTab === 'policy_pages' && (
                         <div>
                             {/* Sub-tabs for each policy */}
-                            <div style={{ display: 'flex', gap: '10px', marginBottom: '18px', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px' }}>
+                            <div className="as-subtabs-bar" style={{ display: 'flex', gap: '10px', marginBottom: '18px', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px', flexWrap: 'wrap' }}>
                                 {[
                                     { id: 'privacy', label: 'Privacy Policy' },
                                     { id: 'terms', label: 'Terms & Conditions' },
@@ -1916,7 +1923,7 @@ export default function AdminSettings() {
                                 ))}
                             </div>
 
-                            <div style={{ marginBottom: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <div style={{ marginBottom: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
                                 <label style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>
                                     Policy Content (Markdown & HTML Supported)
                                 </label>
@@ -1999,7 +2006,7 @@ export default function AdminSettings() {
                         <div>
                             {/* Live Cookie Banner Preview */}
                             <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px', marginBottom: '24px' }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
                                     <strong style={{ fontSize: '0.88rem', color: '#1e293b' }}>Live Cookie Banner Preview</strong>
                                     <span style={{ fontSize: '0.72rem', background: '#eff6ff', color: '#2563eb', padding: '2px 8px', borderRadius: '6px', fontWeight: 800 }}>Preview</span>
                                 </div>
@@ -2046,7 +2053,7 @@ export default function AdminSettings() {
                     {activeTab === 'custom_css' && (
                         <div>
                             <div style={{ marginBottom: '22px' }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
                                     <label style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>
                                         1. Custom Global Header CSS (Injected into &lt;head&gt;)
                                     </label>
@@ -2062,7 +2069,7 @@ export default function AdminSettings() {
                             </div>
 
                             <div style={{ marginBottom: '22px' }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
                                     <label style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>
                                         2. Custom Footer JavaScript (Injected before &lt;/body&gt;)
                                     </label>
@@ -2098,13 +2105,13 @@ export default function AdminSettings() {
                     {activeTab === 'sitemap_xml' && (
                         <div>
                             <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px', marginBottom: '22px' }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                        <FiMap color="#2563eb" />
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '12px' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                                        <FiMap color="#2563eb" style={{ flexShrink: 0 }} />
                                         <strong style={{ fontSize: '0.95rem', color: '#0f172a' }}>Live XML Sitemap Public Endpoint</strong>
                                     </div>
                                     <a 
-                                        href="http://localhost:5000/sitemap.xml" 
+                                        href={`${API_BASE_URL.replace(/\/api$/, '')}/sitemap.xml`}
                                         target="_blank" 
                                         rel="noreferrer"
                                         style={{
@@ -2118,7 +2125,8 @@ export default function AdminSettings() {
                                             borderRadius: '8px',
                                             fontSize: '0.8rem',
                                             fontWeight: 700,
-                                            textDecoration: 'none'
+                                            textDecoration: 'none',
+                                            flexShrink: 0
                                         }}
                                     >
                                         <FiExternalLink /> View sitemap.xml
@@ -2174,13 +2182,13 @@ export default function AdminSettings() {
                     {activeTab === 'robots_txt' && (
                         <div>
                             <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px', marginBottom: '22px' }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                        <FiTerminal color="#2563eb" />
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '12px' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                                        <FiTerminal color="#2563eb" style={{ flexShrink: 0 }} />
                                         <strong style={{ fontSize: '0.95rem', color: '#0f172a' }}>Live Robots.txt Public Directive</strong>
                                     </div>
                                     <a 
-                                        href="http://localhost:5000/robots.txt" 
+                                        href={`${API_BASE_URL.replace(/\/api$/, '')}/robots.txt`}
                                         target="_blank" 
                                         rel="noreferrer"
                                         style={{
@@ -2194,7 +2202,8 @@ export default function AdminSettings() {
                                             borderRadius: '8px',
                                             fontSize: '0.8rem',
                                             fontWeight: 700,
-                                            textDecoration: 'none'
+                                            textDecoration: 'none',
+                                            flexShrink: 0
                                         }}
                                     >
                                         <FiExternalLink /> View robots.txt
@@ -2206,10 +2215,10 @@ export default function AdminSettings() {
                             </div>
 
                             {/* Preset Templates */}
-                            <div style={{ display: 'flex', gap: '10px', marginBottom: '14px', alignItems: 'center' }}>
+                            <div style={{ display: 'flex', gap: '8px', marginBottom: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
                                 <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#475569' }}>Quick Presets:</span>
                                 <button
-                                    onClick={() => handleSettingChange('robots_txt_content', 'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /company/messages/\nDisallow: /jobseeker/messages/\n\nSitemap: http://localhost:5000/sitemap.xml')}
+                                    onClick={() => handleSettingChange('robots_txt_content', `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /company/messages/\nDisallow: /jobseeker/messages/\n\nSitemap: ${API_BASE_URL.replace(/\/api$/, '')}/sitemap.xml`)}
                                     style={{ background: '#eff6ff', color: '#2563eb', border: '1px solid #bfdbfe', padding: '5px 10px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}
                                 >
                                     Standard Job Portal
@@ -2413,7 +2422,7 @@ export default function AdminSettings() {
                                 </div>
 
                                 <div style={{ background: '#ffffff', borderRadius: '12px', padding: '16px', border: '1px solid #e2e8f0' }}>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
                                         <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#334155' }}>
                                             Simulated Center: <strong>{simCity}</strong> (Radius: {simRadius} km)
                                         </span>
