@@ -79,7 +79,43 @@ export default function CreateCandidateProfile() {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [mobileNumber, setMobileNumber] = useState(initialPhone);
-    const [dateOfBirth, setDateOfBirth] = useState('');
+    const [dateOfBirth, setDateOfBirth] = useState(() => {
+        const raw = userData?.date_of_birth || userData?.dob || '';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+            const [y, m, d] = raw.split('-');
+            return `${d}/${m}/${y}`;
+        }
+        return raw;
+    });
+
+    function handleDobChange(val) {
+        const digits = val.replace(/\D/g, '').slice(0, 8);
+        let formatted = digits;
+        if (digits.length > 4) {
+            formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+        } else if (digits.length > 2) {
+            formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+        }
+        setDateOfBirth(formatted);
+    }
+
+    function parseDobToIso(dobStr) {
+        if (!dobStr || !dobStr.trim()) return '';
+        const match = dobStr.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        if (!match) return null;
+        const day = parseInt(match[1], 10);
+        const month = parseInt(match[2], 10);
+        const year = parseInt(match[3], 10);
+        const currentYear = new Date().getFullYear();
+        if (year < 1940 || year > currentYear || month < 1 || month > 12 || day < 1 || day > 31) {
+            return null;
+        }
+        const testDate = new Date(year, month - 1, day);
+        if (testDate.getFullYear() !== year || testDate.getMonth() !== month - 1 || testDate.getDate() !== day) {
+            return null;
+        }
+        return `${match[3]}-${match[2]}-${match[1]}`;
+    }
     const [gender, setGender] = useState('Male');
     const [city, setCity] = useState(userData?.city || '');
     const [state, setState] = useState(userData?.state || '');
@@ -254,6 +290,10 @@ export default function CreateCandidateProfile() {
                 setError('Passwords do not match. Please re-enter.');
                 return;
             }
+            if (dateOfBirth.trim() && !parseDobToIso(dateOfBirth)) {
+                setError('Please enter a valid Date of Birth in DD/MM/YYYY format (e.g. 15/08/1998).');
+                return;
+            }
         }
         setCurrentStep(prev => prev + 1);
     }
@@ -276,6 +316,13 @@ export default function CreateCandidateProfile() {
             return;
         }
 
+        const isoDob = dateOfBirth.trim() ? parseDobToIso(dateOfBirth) : '';
+        if (dateOfBirth.trim() && !isoDob) {
+            setError('Please enter a valid Date of Birth in DD/MM/YYYY format (e.g. 15/08/1998).');
+            setCurrentStep(1);
+            return;
+        }
+
         setLoading(true);
         setError('');
 
@@ -287,7 +334,7 @@ export default function CreateCandidateProfile() {
             password: password || 'password',
             mobile_number: mobileNumber,
             mobile_verified: 1,
-            date_of_birth: dateOfBirth,
+            date_of_birth: isoDob,
             gender,
             city,
             state,
@@ -505,7 +552,15 @@ export default function CreateCandidateProfile() {
 
                                 <div>
                                     <label style={labelStyle}>Date of Birth</label>
-                                    <input type="date" value={dateOfBirth} onChange={e => setDateOfBirth(e.target.value)} style={inputStyle} />
+                                    <input
+                                        type="text"
+                                        inputMode="numeric"
+                                        maxLength={10}
+                                        value={dateOfBirth}
+                                        onChange={e => handleDobChange(e.target.value)}
+                                        placeholder="DD/MM/YYYY (e.g. 15/08/1998)"
+                                        style={inputStyle}
+                                    />
                                 </div>
 
                                 <div>
