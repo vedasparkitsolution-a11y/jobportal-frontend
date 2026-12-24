@@ -61,6 +61,7 @@ export default function Footer() {
                             <li><Link to="/terms">Terms of Use</Link></li>
                             <li><Link to="/payment-policy">Payment Policy</Link></li>
                             <li><Link to="/refund-policy">Return &amp; Refund Policy</Link></li>
+                            <li><Link to="/delete-account">Delete Account</Link></li>
                         </ul>
                     </div>
                 </div>

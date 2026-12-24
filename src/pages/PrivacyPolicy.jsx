@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import PolicyLayout from '../components/PolicyLayout';
 
 export default function PrivacyPolicy() {
@@ -116,7 +117,7 @@ export default function PrivacyPolicy() {
                     <ul style={{ paddingLeft: '24px' }}>
                         <li><strong>Access &amp; Edit:</strong> Update your profile, resume, or contact details anytime from your dashboard.</li>
                         <li><strong>Visibility Controls:</strong> Choose whether your resume is visible in general recruiter searches.</li>
-                        <li><strong>Account Deletion:</strong> Request full permanent deletion of your profile and data by emailing <code style={{ wordBreak: 'break-word' }}>vedasparkitsolution@gmail.com</code>.</li>
+                        <li><strong>Account Deletion:</strong> Request full permanent deletion of your profile and data anytime via our <Link to="/delete-account" style={{ color: '#4338ca', fontWeight: 600 }}>Delete Account page</Link> or by emailing <code style={{ wordBreak: 'break-word' }}>vedasparkitsolution@gmail.com</code>.</li>
                     </ul>
                 </section>
 

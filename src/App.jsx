@@ -26,6 +26,7 @@ import TermsOfUse from './pages/TermsOfUse';
 import PaymentPolicy from './pages/PaymentPolicy';
 import ReturnRefundPolicy from './pages/ReturnRefundPolicy';
 import LegalCompliance from './pages/LegalCompliance';
+import DeleteAccount from './pages/DeleteAccount';
 
 // Job Seeker Pages
 import JobSeekerDashboard from './pages/jobseeker/JobSeekerDashboard';
@@ -134,6 +135,8 @@ function App() {
                         <Route path="/payment-policy" element={<PaymentPolicy />} />
                         <Route path="/refund-policy" element={<ReturnRefundPolicy />} />
                         <Route path="/return-refund-policy" element={<Navigate to="/refund-policy" replace />} />
+                        <Route path="/delete-account" element={<DeleteAccount />} />
+                        <Route path="/account-deletion" element={<Navigate to="/delete-account" replace />} />
                         <Route path="/refund" element={<Navigate to="/refund-policy" replace />} />
                         <Route path="/cancellation-policy" element={<Navigate to="/refund-policy" replace />} />
 

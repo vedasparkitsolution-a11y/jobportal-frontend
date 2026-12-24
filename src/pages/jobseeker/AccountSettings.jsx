@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import CandidateSidebar from '../../components/CandidateSidebar';
 import PasswordInput from '../../components/PasswordInput';
@@ -87,7 +88,9 @@ export default function AccountSettings() {
                 <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
                     Once you delete your account, there is no going back. Please be certain.
                 </p>
-                <button className="btn btn-sm btn-danger">Delete Account</button>
+                <Link to="/delete-account" className="btn btn-sm btn-danger" style={{ display: 'inline-block', textDecoration: 'none' }}>
+                    Delete Account
+                </Link>
             </div>
         </CandidateSidebar>
     );

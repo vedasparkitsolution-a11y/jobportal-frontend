@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { FiShield, FiFileText, FiCreditCard, FiRefreshCw, FiMail, FiCheckCircle, FiChevronRight, FiPhone } from 'react-icons/fi';
+import { FiShield, FiFileText, FiCreditCard, FiRefreshCw, FiMail, FiCheckCircle, FiChevronRight, FiPhone, FiTrash2 } from 'react-icons/fi';
 import SEOHead from './SEOHead';
 
 const POLICY_NAV = [
@@ -8,6 +8,7 @@ const POLICY_NAV = [
     { path: '/terms', label: 'Terms of Use', icon: FiFileText },
     { path: '/payment-policy', label: 'Payment Policy', icon: FiCreditCard },
     { path: '/refund-policy', label: 'Return & Refund Policy', icon: FiRefreshCw },
+    { path: '/delete-account', label: 'Delete Account', icon: FiTrash2 },
 ];
 
 export default function PolicyLayout({ title, subtitle, lastUpdated, children }) {
