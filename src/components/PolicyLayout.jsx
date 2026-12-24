@@ -14,7 +14,7 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
     const location = useLocation();
 
     return (
-        <div style={{ minHeight: '100vh', background: '#f8fafc', paddingBottom: '60px' }}>
+        <div style={{ minHeight: '100vh', background: '#f8fafc', paddingBottom: '60px', overflowX: 'clip' }}>
             <SEOHead 
                 title={`${title} | Vedaspark.pro`} 
                 description={`${title} for Vedaspark.pro - Leading Job Portal, HR Consultancy & Career Placement Platform.`} 
@@ -43,30 +43,33 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
                 <div className="container" style={{ maxWidth: '900px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
                     <div style={{ 
                         display: 'inline-flex', 
+                        flexWrap: 'wrap',
+                        justifyContent: 'center',
                         alignItems: 'center', 
-                        gap: '8px', 
+                        gap: '6px 8px', 
                         fontSize: '0.82rem', 
                         color: '#cbd5e1', 
                         marginBottom: '14px',
                         background: 'rgba(255,255,255,0.08)',
                         padding: '6px 14px',
-                        borderRadius: '20px'
+                        borderRadius: '20px',
+                        maxWidth: '100%'
                     }}>
-                        <Link to="/" style={{ color: '#c4b5fd', textDecoration: 'none' }}>Home</Link>
-                        <FiChevronRight size={13} />
-                        <Link to="/legal-compliance" style={{ color: '#e2e8f0', textDecoration: 'none' }}>Legal &amp; Compliance</Link>
+                        <Link to="/" style={{ color: '#c4b5fd', textDecoration: 'none', whiteSpace: 'nowrap' }}>Home</Link>
+                        <FiChevronRight size={13} style={{ flexShrink: 0 }} />
+                        <Link to="/legal-compliance" style={{ color: '#e2e8f0', textDecoration: 'none', whiteSpace: 'nowrap' }}>Legal &amp; Compliance</Link>
                         {location.pathname !== '/legal-compliance' && (
                             <>
-                                <FiChevronRight size={13} />
-                                <span style={{ color: '#ffffff', fontWeight: 600 }}>{title}</span>
+                                <FiChevronRight size={13} style={{ flexShrink: 0 }} />
+                                <span style={{ color: '#ffffff', fontWeight: 600, whiteSpace: 'nowrap' }}>{title}</span>
                             </>
                         )}
                     </div>
 
-                    <h1 style={{ fontSize: '2.4rem', fontWeight: 800, margin: '8px 0 12px', letterSpacing: '-0.02em' }}>
+                    <h1 style={{ fontSize: 'clamp(1.7rem, 5vw, 2.4rem)', fontWeight: 800, margin: '8px 0 12px', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
                         {title}
                     </h1>
-                    <p style={{ fontSize: '1.05rem', color: '#cbd5e1', maxWidth: '640px', margin: '0 auto 16px', lineHeight: 1.5 }}>
+                    <p style={{ fontSize: 'clamp(0.92rem, 2.5vw, 1.05rem)', color: '#cbd5e1', maxWidth: '640px', margin: '0 auto 16px', lineHeight: 1.5 }}>
                         {subtitle}
                     </p>
                     {lastUpdated && (
@@ -127,7 +130,7 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
             </div>
 
             {/* Main Content Layout */}
-            <div className="container" style={{ maxWidth: '1100px', margin: '36px auto 0', padding: '0 20px' }}>
+            <div className="container" style={{ maxWidth: '1100px', margin: '28px auto 0', padding: '0 16px', width: '100%', boxSizing: 'border-box' }}>
                 <div className="policy-layout-grid">
                     {/* Content Paper */}
                     <div className="policy-paper">
@@ -135,7 +138,7 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
                     </div>
 
                     {/* Sidebar Help Card */}
-                    <aside style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                    <aside style={{ display: 'flex', flexDirection: 'column', gap: '20px', minWidth: 0, width: '100%' }}>
                         <div style={{
                             background: '#ffffff',
                             borderRadius: '14px',

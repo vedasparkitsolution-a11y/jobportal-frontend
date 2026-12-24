@@ -3286,6 +3286,8 @@ tr:last-child td {
   grid-template-columns: minmax(0, 1fr) 280px;
   gap: 32px;
   align-items: start;
+  width: 100%;
+  min-width: 0;
 }
 
 .policy-paper {
@@ -3296,16 +3298,28 @@ tr:last-child td {
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
   line-height: 1.7;
   color: #334155;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 @media (max-width: 991px) {
   .policy-layout-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
   .policy-paper {
-    padding: 24px 20px;
+    padding: 24px 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .policy-paper {
+    padding: 20px 16px;
+    border-radius: 12px;
   }
 }
 

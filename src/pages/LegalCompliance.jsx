@@ -90,7 +90,7 @@ export default function LegalCompliance() {
                         1. Platform Governance &amp; Entity Details
                     </h2>
                     <p style={{ marginBottom: '14px' }}>
-                        <strong>Vedaspark.pro</strong> (operated by <strong>Vedaspark IT &amp; HR Solutions</strong>) is a Job Portal, HR Consultancy, Skill Assessment, and Career Placement platform operating from Tamil Nadu, India and accessible at <code>https://www.vedaspark.pro</code>.
+                        <strong>Vedaspark.pro</strong> (operated by <strong>Vedaspark IT &amp; HR Solutions</strong>) is a Job Portal, HR Consultancy, Skill Assessment, and Career Placement platform operating from Tamil Nadu, India and accessible at <code style={{ wordBreak: 'break-word' }}>https://www.vedaspark.pro</code>.
                     </p>
                     <p style={{ marginBottom: '16px' }}>
                         We maintain strict legal, data protection, and recruitment integrity standards in accordance with the <strong>Information Technology Act, 2000</strong>, the <strong>Information Technology (Intermediary Guidelines) Rules</strong>, and the <strong>Digital Personal Data Protection Act (DPDP Act, 2023)</strong>.
@@ -98,12 +98,12 @@ export default function LegalCompliance() {
 
                     <div style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                        gap: '12px',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
+                        gap: '14px',
                         background: '#f5f3ff',
                         border: '1px solid #ddd6fe',
                         borderRadius: '12px',
-                        padding: '18px 20px'
+                        padding: '18px 16px'
                     }}>
                         <div>
                             <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6d28d9', textTransform: 'uppercase' }}>
@@ -143,7 +143,7 @@ export default function LegalCompliance() {
 
                     <div style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
                         gap: '16px'
                     }}>
                         {POLICY_CARDS.map((card) => {
@@ -272,32 +272,48 @@ export default function LegalCompliance() {
                     </p>
                     <div style={{
                         background: '#f8fafc',
-                        padding: '18px 22px',
+                        padding: '18px 16px',
                         borderRadius: '12px',
                         border: '1px solid #e2e8f0',
-                        lineHeight: 1.8
+                        lineHeight: 1.7,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '8px'
                     }}>
-                        <strong>Grievance &amp; Compliance Officer</strong><br />
-                        Vedaspark.pro (Vedaspark IT &amp; HR Solutions)<br />
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                            <FiMail size={14} color="#6d28d9" />
-                            Privacy &amp; Legal:{' '}
-                            <a href="mailto:privacy@vedaspark.pro" style={{ color: '#6d28d9', fontWeight: 600 }}>
-                                privacy@vedaspark.pro
-                            </a>
-                        </span><br />
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                            <FiCheckCircle size={14} color="#6d28d9" />
-                            Platform Support:{' '}
-                            <a href="mailto:support@vedaspark.pro" style={{ color: '#6d28d9', fontWeight: 600 }}>
-                                support@vedaspark.pro
-                            </a>{' '}
-                            | Billing:{' '}
-                            <a href="mailto:billing@vedaspark.pro" style={{ color: '#6d28d9', fontWeight: 600 }}>
-                                billing@vedaspark.pro
-                            </a>
-                        </span><br />
-                        Operating Jurisdiction: Tamil Nadu, India.
+                        <div>
+                            <strong>Grievance &amp; Compliance Officer</strong><br />
+                            Vedaspark.pro (Vedaspark IT &amp; HR Solutions)
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', flexWrap: 'wrap' }}>
+                            <FiMail size={15} color="#6d28d9" style={{ flexShrink: 0, marginTop: '4px' }} />
+                            <span style={{ wordBreak: 'break-word' }}>
+                                Privacy &amp; Legal:{' '}
+                                <a href="mailto:privacy@vedaspark.pro" style={{ color: '#6d28d9', fontWeight: 600 }}>
+                                    privacy@vedaspark.pro
+                                </a>
+                            </span>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', flexWrap: 'wrap' }}>
+                            <FiCheckCircle size={15} color="#6d28d9" style={{ flexShrink: 0, marginTop: '4px' }} />
+                            <span style={{ wordBreak: 'break-word' }}>
+                                Platform Support:{' '}
+                                <a href="mailto:support@vedaspark.pro" style={{ color: '#6d28d9', fontWeight: 600 }}>
+                                    support@vedaspark.pro
+                                </a>
+                            </span>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', flexWrap: 'wrap' }}>
+                            <FiCreditCard size={15} color="#6d28d9" style={{ flexShrink: 0, marginTop: '4px' }} />
+                            <span style={{ wordBreak: 'break-word' }}>
+                                Billing:{' '}
+                                <a href="mailto:billing@vedaspark.pro" style={{ color: '#6d28d9', fontWeight: 600 }}>
+                                    billing@vedaspark.pro
+                                </a>
+                            </span>
+                        </div>
+                        <div style={{ fontSize: '0.9rem', color: '#475569' }}>
+                            Operating Jurisdiction: Tamil Nadu, India.
+                        </div>
                     </div>
                 </section>
             </div>
