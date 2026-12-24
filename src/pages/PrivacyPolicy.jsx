@@ -116,7 +116,7 @@ export default function PrivacyPolicy() {
                     <ul style={{ paddingLeft: '24px' }}>
                         <li><strong>Access &amp; Edit:</strong> Update your profile, resume, or contact details anytime from your dashboard.</li>
                         <li><strong>Visibility Controls:</strong> Choose whether your resume is visible in general recruiter searches.</li>
-                        <li><strong>Account Deletion:</strong> Request full permanent deletion of your profile and data by emailing <code>privacy@vedaspark.pro</code>.</li>
+                        <li><strong>Account Deletion:</strong> Request full permanent deletion of your profile and data by emailing <code style={{ wordBreak: 'break-word' }}>vedasparkitsolution@gmail.com</code>.</li>
                     </ul>
                 </section>
 
@@ -127,10 +127,11 @@ export default function PrivacyPolicy() {
                     <p style={{ marginBottom: '12px' }}>
                         In accordance with the Information Technology Act 2000 and rules made thereunder, if you have any questions or complaints regarding this Privacy Policy, please contact our Grievance Officer:
                     </p>
-                    <div style={{ background: '#f8fafc', padding: '16px 20px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                    <div style={{ background: '#f8fafc', padding: '16px 18px', borderRadius: '10px', border: '1px solid #e2e8f0', wordBreak: 'break-word', lineHeight: 1.75 }}>
                         <strong>Grievance &amp; Compliance Officer</strong><br />
                         Vedaspark.pro (Vedaspark IT &amp; HR Solutions)<br />
-                        Email: <a href="mailto:privacy@vedaspark.pro" style={{ color: '#4338ca', fontWeight: 600 }}>privacy@vedaspark.pro</a> / <a href="mailto:support@vedaspark.pro" style={{ color: '#4338ca', fontWeight: 600 }}>support@vedaspark.pro</a><br />
+                        Email: <a href="mailto:vedasparkitsolution@gmail.com" style={{ color: '#4338ca', fontWeight: 600 }}>vedasparkitsolution@gmail.com</a><br />
+                        Contact No: <a href="tel:+917448601203" style={{ color: '#4338ca', fontWeight: 600 }}>+91 7448601203</a><br />
                         Website: <code>https://vedaspark.pro</code><br />
                         Operating Jurisdiction: Tamil Nadu, India.
                     </div>

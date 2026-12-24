@@ -10,7 +10,8 @@ import {
     FiMail,
     FiMapPin,
     FiArrowRight,
-    FiAward
+    FiAward,
+    FiPhone
 } from 'react-icons/fi';
 import PolicyLayout from '../components/PolicyLayout';
 
@@ -53,7 +54,7 @@ const COMPLIANCE_PILLARS = [
             '256-bit SSL/TLS encryption for all traffic across web and mobile applications.',
             'Industry-standard Bcrypt salted password hashing and strict role-based access control.',
             'Zero sale or third-party advertising rental of candidate resumes or personal data.',
-            'Right to access, update visibility, or request permanent account deletion via privacy@vedaspark.pro.'
+            'Right to access, update visibility, or request permanent account deletion via vedasparkitsolution@gmail.com.'
         ]
     },
     {
@@ -254,8 +255,12 @@ export default function LegalCompliance() {
                             </h3>
                             <p style={{ margin: 0, fontSize: '0.9rem', color: '#78350f', lineHeight: 1.6 }}>
                                 Vedaspark.pro strictly prohibits employers from charging registration, training, or placement fees to job applicants. If any listing requests upfront money or suspicious credentials, report it immediately to{' '}
-                                <a href="mailto:support@vedaspark.pro" style={{ color: '#b45309', fontWeight: 700 }}>
-                                    support@vedaspark.pro
+                                <a href="mailto:vedasparkitsolution@gmail.com" style={{ color: '#b45309', fontWeight: 700, wordBreak: 'break-word' }}>
+                                    vedasparkitsolution@gmail.com
+                                </a>{' '}
+                                or call{' '}
+                                <a href="tel:+917448601203" style={{ color: '#b45309', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                                    +91 7448601203
                                 </a>.
                             </p>
                         </div>
@@ -287,27 +292,18 @@ export default function LegalCompliance() {
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', flexWrap: 'wrap' }}>
                             <FiMail size={15} color="#6d28d9" style={{ flexShrink: 0, marginTop: '4px' }} />
                             <span style={{ wordBreak: 'break-word' }}>
-                                Privacy &amp; Legal:{' '}
-                                <a href="mailto:privacy@vedaspark.pro" style={{ color: '#6d28d9', fontWeight: 600 }}>
-                                    privacy@vedaspark.pro
+                                Support &amp; Grievance Email:{' '}
+                                <a href="mailto:vedasparkitsolution@gmail.com" style={{ color: '#6d28d9', fontWeight: 600 }}>
+                                    vedasparkitsolution@gmail.com
                                 </a>
                             </span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', flexWrap: 'wrap' }}>
-                            <FiCheckCircle size={15} color="#6d28d9" style={{ flexShrink: 0, marginTop: '4px' }} />
+                            <FiPhone size={15} color="#6d28d9" style={{ flexShrink: 0, marginTop: '4px' }} />
                             <span style={{ wordBreak: 'break-word' }}>
-                                Platform Support:{' '}
-                                <a href="mailto:support@vedaspark.pro" style={{ color: '#6d28d9', fontWeight: 600 }}>
-                                    support@vedaspark.pro
-                                </a>
-                            </span>
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', flexWrap: 'wrap' }}>
-                            <FiCreditCard size={15} color="#6d28d9" style={{ flexShrink: 0, marginTop: '4px' }} />
-                            <span style={{ wordBreak: 'break-word' }}>
-                                Billing:{' '}
-                                <a href="mailto:billing@vedaspark.pro" style={{ color: '#6d28d9', fontWeight: 600 }}>
-                                    billing@vedaspark.pro
+                                Contact No:{' '}
+                                <a href="tel:+917448601203" style={{ color: '#6d28d9', fontWeight: 600 }}>
+                                    +91 7448601203
                                 </a>
                             </span>
                         </div>

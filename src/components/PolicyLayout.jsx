@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { FiShield, FiFileText, FiCreditCard, FiRefreshCw, FiMail, FiCheckCircle, FiChevronRight } from 'react-icons/fi';
+import { FiShield, FiFileText, FiCreditCard, FiRefreshCw, FiMail, FiCheckCircle, FiChevronRight, FiPhone } from 'react-icons/fi';
 import SEOHead from './SEOHead';
 
 const POLICY_NAV = [
@@ -155,7 +155,7 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
 
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                                 <a 
-                                    href="mailto:support@vedaspark.pro"
+                                    href="mailto:vedasparkitsolution@gmail.com"
                                     style={{
                                         display: 'flex',
                                         alignItems: 'center',
@@ -164,16 +164,17 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
                                         background: '#f1f5f9',
                                         borderRadius: '8px',
                                         color: '#0f172a',
-                                        fontSize: '0.85rem',
+                                        fontSize: '0.84rem',
                                         fontWeight: 500,
-                                        textDecoration: 'none'
+                                        textDecoration: 'none',
+                                        wordBreak: 'break-all'
                                     }}
                                 >
-                                    <FiMail style={{ color: '#4f46e5' }} size={16} />
-                                    <span>support@vedaspark.pro</span>
+                                    <FiMail style={{ color: '#4f46e5', flexShrink: 0 }} size={16} />
+                                    <span>vedasparkitsolution@gmail.com</span>
                                 </a>
                                 <a 
-                                    href="mailto:billing@vedaspark.pro"
+                                    href="tel:+917448601203"
                                     style={{
                                         display: 'flex',
                                         alignItems: 'center',
@@ -187,8 +188,8 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
                                         textDecoration: 'none'
                                     }}
                                 >
-                                    <FiCreditCard style={{ color: '#059669' }} size={16} />
-                                    <span>billing@vedaspark.pro</span>
+                                    <FiPhone style={{ color: '#059669', flexShrink: 0 }} size={16} />
+                                    <span>+91 7448601203</span>
                                 </a>
                             </div>
 

@@ -26,7 +26,7 @@ export default function ReturnRefundPolicy() {
                         2. Subscription Cancellation Policy
                     </h2>
                     <ul style={{ paddingLeft: '24px' }}>
-                        <li><strong>Cancel Anytime:</strong> Users may cancel their recurring subscription at any time prior to the next billing cycle directly through their Account Settings or by emailing <code>support@vedaspark.pro</code>.</li>
+                        <li><strong>Cancel Anytime:</strong> Users may cancel their recurring subscription at any time prior to the next billing cycle directly through their Account Settings or by emailing <code style={{ wordBreak: 'break-word' }}>vedasparkitsolution@gmail.com</code>.</li>
                         <li><strong>Continued Access:</strong> If you cancel your subscription, your account will remain active with full premium privileges until the end of the current paid billing period. No future charges will be levied.</li>
                     </ul>
                 </section>
@@ -82,7 +82,7 @@ export default function ReturnRefundPolicy() {
                         To be considered, eligible refund claims must be initiated within <strong>72 hours (3 business days)</strong> of the transaction timestamp.
                     </p>
                     <p style={{ marginBottom: '12px' }}>
-                        To submit a refund request, please send an email to <a href="mailto:billing@vedaspark.pro" style={{ color: '#4338ca', fontWeight: 600 }}>billing@vedaspark.pro</a> with the subject line <code>&ldquo;Refund Request - [Your Razorpay Payment ID]&rdquo;</code> and include:
+                        To submit a refund request, please send an email to <a href="mailto:vedasparkitsolution@gmail.com" style={{ color: '#4338ca', fontWeight: 600, wordBreak: 'break-word' }}>vedasparkitsolution@gmail.com</a> with the subject line <code>&ldquo;Refund Request - [Your Razorpay Payment ID]&rdquo;</code> and include:
                     </p>
                     <ol style={{ paddingLeft: '24px' }}>
                         <li>Your Full Name and Registered Email Address / Mobile Number.</li>
@@ -126,10 +126,11 @@ export default function ReturnRefundPolicy() {
                     <p style={{ marginBottom: '12px' }}>
                         If you have any pending queries regarding refunds, cancellations, or payment verification:
                     </p>
-                    <div style={{ background: '#f8fafc', padding: '16px 20px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                    <div style={{ background: '#f8fafc', padding: '16px 18px', borderRadius: '10px', border: '1px solid #e2e8f0', wordBreak: 'break-word', lineHeight: 1.75 }}>
                         <strong>Billing &amp; Refund Support Team</strong><br />
                         Vedaspark.pro (Vedaspark IT &amp; HR Solutions)<br />
-                        Email: <a href="mailto:billing@vedaspark.pro" style={{ color: '#4338ca', fontWeight: 600 }}>billing@vedaspark.pro</a> / <a href="mailto:support@vedaspark.pro" style={{ color: '#4338ca', fontWeight: 600 }}>support@vedaspark.pro</a><br />
+                        Email: <a href="mailto:vedasparkitsolution@gmail.com" style={{ color: '#4338ca', fontWeight: 600 }}>vedasparkitsolution@gmail.com</a><br />
+                        Contact No: <a href="tel:+917448601203" style={{ color: '#4338ca', fontWeight: 600 }}>+91 7448601203</a><br />
                         Operating Hours: Monday – Saturday, 9:30 AM to 6:30 PM IST<br />
                         Website: <code>https://vedaspark.pro</code>
                     </div>

@@ -104,9 +104,10 @@ export default function TermsOfUse() {
                     <p style={{ marginBottom: '12px' }}>
                         These Terms shall be interpreted and governed by the laws of India. Any legal dispute, claim, or controversy arising out of or related to these Terms or the use of Vedaspark.pro shall be subject to the exclusive jurisdiction of the competent courts in Tamil Nadu, India.
                     </p>
-                    <div style={{ background: '#f8fafc', padding: '16px 20px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                    <div style={{ background: '#f8fafc', padding: '16px 18px', borderRadius: '10px', border: '1px solid #e2e8f0', wordBreak: 'break-word', lineHeight: 1.75 }}>
                         <strong>Legal &amp; Compliance Inquiries:</strong><br />
-                        Email: <a href="mailto:legal@vedaspark.pro" style={{ color: '#4338ca', fontWeight: 600 }}>legal@vedaspark.pro</a> / <a href="mailto:support@vedaspark.pro" style={{ color: '#4338ca', fontWeight: 600 }}>support@vedaspark.pro</a><br />
+                        Email: <a href="mailto:vedasparkitsolution@gmail.com" style={{ color: '#4338ca', fontWeight: 600 }}>vedasparkitsolution@gmail.com</a><br />
+                        Contact No: <a href="tel:+917448601203" style={{ color: '#4338ca', fontWeight: 600 }}>+91 7448601203</a><br />
                         Vedaspark.pro | Vedaspark IT &amp; HR Solutions
                     </div>
                 </section>

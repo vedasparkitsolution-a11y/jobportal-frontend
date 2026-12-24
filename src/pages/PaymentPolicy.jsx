@@ -133,7 +133,7 @@ export default function PaymentPolicy() {
                         </p>
                     </div>
                     <p>
-                        If your plan is not activated and the amount has not been refunded after 48 hours, please write to our dedicated billing team at <a href="mailto:billing@vedaspark.pro" style={{ color: '#4338ca', fontWeight: 600 }}>billing@vedaspark.pro</a> along with:
+                        If your plan is not activated and the amount has not been refunded after 48 hours, please write to our dedicated billing &amp; support team at <a href="mailto:vedasparkitsolution@gmail.com" style={{ color: '#4338ca', fontWeight: 600, wordBreak: 'break-word' }}>vedasparkitsolution@gmail.com</a> or call <a href="tel:+917448601203" style={{ color: '#4338ca', fontWeight: 600, whiteSpace: 'nowrap' }}>+91 7448601203</a> along with:
                     </p>
                     <ul style={{ paddingLeft: '24px' }}>
                         <li>Registered Email ID and Phone Number</li>
