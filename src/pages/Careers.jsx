@@ -316,7 +316,7 @@ export default function Careers() {
             addToast(`Application submitted for ${activeRole.title}!`, 'success');
             setActiveRole(null);
         } catch {
-            addToast('Unable to save your application right now. Please email support@vedaspark.pro.', 'error');
+            addToast('Unable to save your application right now. Please email vedasparkitsolution@gmail.com.', 'error');
         } finally {
             setSubmitting(false);
         }
@@ -597,7 +597,7 @@ export default function Careers() {
                             >
                                 <FiSend /> Submit General Application
                             </button>
-                            <a href="mailto:support@vedaspark.pro" className="btn btn-secondary">
+                            <a href="mailto:vedasparkitsolution@gmail.com" className="btn btn-secondary">
                                 Email Our Hiring Team
                             </a>
                         </div>

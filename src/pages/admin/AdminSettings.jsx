@@ -46,7 +46,7 @@ export default function AdminSettings() {
         // 1. General setting
         site_title: 'Vedaspark.pro',
         site_tagline: 'JOB | CONSULTANCY | PLACEMENT',
-        site_email: 'support@vedaspark.pro',
+        site_email: 'vedasparkitsolution@gmail.com',
         site_phone: '+91 98765 43210',
         currency_symbol: '₹',
         currency_code: 'INR',
@@ -900,7 +900,7 @@ export default function AdminSettings() {
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '18px' }}>
                                 {renderInput('site_title', 'Platform Title / Name *', 'text', 'e.g. Vedaspark.pro')}
                                 {renderInput('site_tagline', 'Site Tagline / Slogan', 'text', 'e.g. JOB | CONSULTANCY | PLACEMENT')}
-                                {renderInput('site_email', 'Official Support Email', 'email', 'support@vedaspark.pro')}
+                                {renderInput('site_email', 'Official Support Email', 'email', 'vedasparkitsolution@gmail.com')}
                                 {renderInput('site_phone', 'Support Phone / Helpline', 'text', '+91 98765 43210')}
                                 {renderInput('currency_symbol', 'Currency Symbol', 'text', '₹ or $')}
                                 {renderInput('currency_code', 'Currency ISO Code', 'text', 'INR or USD')}

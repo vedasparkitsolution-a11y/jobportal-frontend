@@ -15,7 +15,8 @@ import {
     FiMapPin,
     FiArrowRight,
     FiLayers,
-    FiLock
+    FiLock,
+    FiPhone
 } from 'react-icons/fi';
 import SEOHead from '../components/SEOHead';
 
@@ -114,7 +115,8 @@ export default function About() {
             name: 'Vedaspark.pro',
             legalName: 'Vedaspark IT & HR Solutions',
             url: 'https://www.vedaspark.pro',
-            email: 'support@vedaspark.pro',
+            email: 'vedasparkitsolution@gmail.com',
+            telephone: '+91 7448601203',
             areaServed: 'India'
         }
     };
@@ -366,11 +368,11 @@ export default function About() {
                                 <span>
                                     <FiMapPin /> Tamil Nadu, India
                                 </span>
-                                <a href="mailto:support@vedaspark.pro">
-                                    <FiMail /> support@vedaspark.pro
+                                <a href="mailto:vedasparkitsolution@gmail.com">
+                                    <FiMail /> vedasparkitsolution@gmail.com
                                 </a>
-                                <a href="mailto:billing@vedaspark.pro">
-                                    <FiMail /> billing@vedaspark.pro
+                                <a href="tel:+917448601203">
+                                    <FiPhone /> +91 7448601203
                                 </a>
                             </div>
                         </div>
